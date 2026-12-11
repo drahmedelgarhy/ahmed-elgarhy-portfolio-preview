@@ -12,7 +12,6 @@ import {
   GraduationCap,
   Layers,
   MessageSquareQuote,
-  Sparkles,
   TrendingUp,
 } from "lucide-react";
 import {
@@ -532,7 +531,7 @@ export function HomeClient() {
           <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-8">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold">
-                <Sparkles className="h-3.5 w-3.5" />
+                <Award className="h-3.5 w-3.5" />
                 <span>{dict.home.ctaEyebrow}</span>
               </div>
               <h2 className="text-2xl font-extrabold sm:text-4xl">{dict.home.ctaTitle}</h2>

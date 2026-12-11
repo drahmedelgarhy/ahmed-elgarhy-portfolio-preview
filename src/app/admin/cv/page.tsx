@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Download, ExternalLink, Eye, FileBadge2, Save, Sparkles } from "lucide-react";
+import { Download, ExternalLink, Eye, FileBadge2, Save } from "lucide-react";
 import { DEFAULT_OWNER_PROFILE } from "@/data/verified-content";
 import { useLocale } from "@/i18n/LocaleContext";
 import { useAuth } from "@/lib/firebase/auth-context";
@@ -58,11 +58,11 @@ export default function AdminCvPage() {
       </div>
 
       {/* Live Dynamic CV Engine Quick Actions */}
-      <GlassCard strong className="border-[#1250C2]/25 bg-gradient-to-br from-white to-[#F2F6FE] space-y-4">
+      <GlassCard strong className="border-[#071F49]/15 bg-white space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1250C2]">
-              <Sparkles className="h-4 w-4" />
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#071F49]">
+              <FileBadge2 className="h-4 w-4" />
               <span>{locale === "ar" ? "محرك السيرة الذاتية النشط" : "Active Dynamic CV Engine"}</span>
             </div>
             <h2 className="text-lg font-extrabold text-[#071F49]">

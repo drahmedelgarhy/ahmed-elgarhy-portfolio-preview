@@ -351,24 +351,23 @@ html[lang="en"] body {
 }
 
 .hero-btn-primary {
-  background: linear-gradient(135deg, #071F49 0%, #1250C2 58%, #0A2A66 100%);
+  background: #071F49;
   color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
-    0 12px 28px -10px rgba(18, 80, 194, 0.44),
-    0 4px 12px -4px rgba(7, 31, 73, 0.30),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    0 12px 26px -10px rgba(7, 31, 73, 0.45),
+    0 4px 10px -4px rgba(7, 31, 73, 0.28);
   transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 200ms ease,
+    background-color 200ms ease,
     box-shadow 200ms ease;
 }
 
 .hero-btn-primary:hover {
   transform: translateY(-1px);
-  filter: brightness(1.07);
+  background: #0D2C66;
   box-shadow:
-    0 16px 32px -10px rgba(18, 80, 194, 0.52),
-    0 6px 14px -4px rgba(7, 31, 73, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    0 16px 32px -10px rgba(7, 31, 73, 0.55),
+    0 6px 14px -4px rgba(7, 31, 73, 0.34);
 }
 
 .hero-btn-secondary {

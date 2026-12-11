@@ -334,7 +334,7 @@ export function ExecutiveHero({
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:mt-6 sm:gap-2.5 lg:flex-nowrap">
             <Link
               href="/contact"
-              className="hero-btn-primary inline-flex min-h-[46px] items-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-br from-[#071F49] via-[#0E367D] to-[#1250C2] px-4 py-2.5 text-xs font-extrabold tracking-wide text-white shadow-[0_14px_28px_-10px_rgba(7,31,73,0.55)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1250C2] sm:px-5 sm:text-[13px]"
+              className="hero-btn-primary inline-flex min-h-[46px] items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#071F49] px-4 py-2.5 text-xs font-extrabold tracking-wide text-white shadow-[0_14px_28px_-10px_rgba(7,31,73,0.48)] transition hover:bg-[#0D2C66] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#071F49] sm:px-5 sm:text-[13px]"
             >
               <span>
                 {locale === "ar" ? "احجز استشارة / اطلب خدمة" : "Book Consultation / Hire Me"}
