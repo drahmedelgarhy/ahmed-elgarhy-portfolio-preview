@@ -24,27 +24,22 @@ import {
   UPGRADED_HERO_SERVICES,
   type HeroServiceId,
 } from "@/data/hero-services";
-import {
-  InteractiveServiceShowcaseInline,
-  InteractiveServiceShowcaseModal,
-} from "@/components/home/InteractiveServiceShowcase";
+import { InteractiveServiceShowcaseModal } from "@/components/home/InteractiveServiceShowcase";
 
 export default function HeroPreviewPage() {
   const { locale, dir, dict } = useLocale();
   const { downloadCvNow, openCvPreview, isGeneratingCv } = useCvEngine();
   const [hoveredId, setHoveredId] = useState<HeroServiceId | null>(null);
   const [modalServiceId, setModalServiceId] = useState<HeroServiceId | null>(null);
-  const [inlineServiceId, setInlineServiceId] = useState<HeroServiceId>("software");
 
   const DirectionalArrow = locale === "ar" ? ArrowLeft : ArrowRight;
 
   const openShowcase = (id: HeroServiceId) => {
-    setInlineServiceId(id);
     setModalServiceId(id);
   };
 
   return (
-    <div className="pb-20">
+    <div>
       {/* Top Preview Banner */}
       <div className="border-b border-[#1250C2]/25 bg-[#071F49] px-4 py-2.5 text-center text-xs font-semibold text-white">
         {locale === "ar"
@@ -300,40 +295,11 @@ export default function HeroPreviewPage() {
       {/* FULL-SCREEN INTERACTIVE STUDIO MODAL (Triggered by clicking ANY of the 6 Icons) */}
       <InteractiveServiceShowcaseModal
         openId={modalServiceId}
-        onSelect={(id) => {
-          setModalServiceId(id);
-          setInlineServiceId(id);
-        }}
+        onSelect={(id) => setModalServiceId(id)}
         onClose={() => setModalServiceId(null)}
         locale={locale}
         dir={dir}
       />
-
-      {/* INLINE LIVE INTERACTIVE STUDIO DECK BELOW HERO SO USER CAN ALSO TEST ALL 6 IMMEDIATELY */}
-      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:px-8">
-        <div className="mb-6 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1250C2]/25 bg-[#1250C2]/8 px-3.5 py-1 text-xs font-extrabold text-[#1250C2]">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>
-              {locale === "ar"
-                ? "استوديو التجارب الحية — جميع التخصصات الـ 6"
-                : "Executive Interactive Studio — All 6 Live Experiences"}
-            </span>
-          </span>
-          <h2 className="mt-2 text-2xl font-black text-[#071F49] sm:text-3xl">
-            {locale === "ar"
-              ? "جرّب كل تخصص بنفسك كما سيبهر المستثمرين وأصحاب الأعمال"
-              : "Experience Every Discipline Live — Built to Impress Decision Makers"}
-          </h2>
-        </div>
-
-        <InteractiveServiceShowcaseInline
-          activeId={inlineServiceId}
-          onSelect={(id) => setInlineServiceId(id)}
-          locale={locale}
-          dir={dir}
-        />
-      </section>
     </div>
   );
 }
