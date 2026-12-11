@@ -1,0 +1,9 @@
+:HL["/ahmed-elgarhy-portfolio-preview/_next/static/chunks/0zpz4lywxadot.css","style"]
+:HL["/ahmed-elgarhy-portfolio-preview/_next/static/media/06265ba6950e841c-s.p.1rne3a59172go.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/ahmed-elgarhy-portfolio-preview/_next/static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/ahmed-elgarhy-portfolio-preview/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/ahmed-elgarhy-portfolio-preview/_next/static/media/ae8a6189deba2b59-s.p.29a202atpp3ye.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/ahmed-elgarhy-portfolio-preview/_next/static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"offline","h":64,"c":"$Q2"}]]
+0:{"b":"InpHSJ_J3kDpqxRxBqfgg","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
