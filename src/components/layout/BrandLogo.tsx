@@ -35,9 +35,9 @@ export function BrandLogo({ className, size = "md", src }: BrandLogoProps) {
   return (
     <img
       src={resolveOfficialLogoSrc(src)}
-      alt="Ahmed Elgarhy Official AE Emblem"
-      width={872}
-      height={649}
+      alt="Ahmed Elgarhy Official AE Eagle Emblem"
+      width={440}
+      height={340}
       className={cn(
         dimensions,
         "object-contain select-none shrink-0 drop-shadow-[0_4px_10px_rgba(7,31,73,0.12)]",

@@ -206,11 +206,11 @@ export function InteractiveBrandLockup({
           >
             <img
               src={withBasePath("/brand/ae-infinity.png")}
-              alt="Ahmed Elgarhy Official AE Emblem"
-              width={872}
-              height={649}
+              alt="Ahmed Elgarhy Official AE Eagle Emblem"
+              width={440}
+              height={340}
               fetchPriority="high"
-              className="hero-logo-3d-shadow-emblem h-[54px] w-auto select-none object-contain sm:h-[72px] lg:h-[96px] xl:h-[104px]"
+              className="hero-logo-3d-shadow-emblem h-[62px] w-auto select-none object-contain sm:h-[82px] lg:h-[108px] xl:h-[116px]"
             />
             {!reducedMotion && (
               <div

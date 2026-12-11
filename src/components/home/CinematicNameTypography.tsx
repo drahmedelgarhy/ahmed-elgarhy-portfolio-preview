@@ -39,7 +39,7 @@ const ENTRY_VECTORS: Record<string, EntryVector> = {
 };
 
 const LETTER_SEGMENTS = WORDMARK_SEGMENTS.filter((seg) => !seg.isUnderline);
-const UNDERLINE_SEGMENT = WORDMARK_SEGMENTS.find((seg) => seg.isUnderline)!;
+const UNDERLINE_SEGMENT = WORDMARK_SEGMENTS.find((seg) => seg.isUnderline) ?? null;
 
 export function CinematicNameTypography({
   reducedMotion = false,
@@ -397,7 +397,7 @@ export function CinematicNameTypography({
   });
 
   return (
-    <h1 className="hero-wordmark-stage m-0 flex w-full max-w-[340px] flex-col items-center justify-center sm:max-w-[440px] md:max-w-[500px] lg:max-w-[560px]">
+    <h1 className="hero-wordmark-stage m-0 flex w-full max-w-[356px] flex-col items-center justify-center py-1 sm:max-w-[500px] md:max-w-[560px] lg:max-w-[620px]">
       <span className="sr-only">Ahmed Elgarhy</span>
 
       <div
@@ -407,7 +407,8 @@ export function CinematicNameTypography({
         onPointerMove={handleStagePointerMove}
         onPointerLeave={handleStagePointerLeave}
         onClick={handleTapWave}
-        className="relative aspect-[1024/341] w-full cursor-pointer select-none overflow-visible [perspective:1100px]"
+        style={{ aspectRatio: `${WORDMARK_WIDTH} / ${WORDMARK_HEIGHT}` }}
+        className="relative w-full cursor-pointer select-none overflow-visible [perspective:1100px]"
       >
         <div
           ref={wordGroupRef}
