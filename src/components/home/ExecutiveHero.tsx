@@ -103,12 +103,48 @@ export function ExecutiveHero({
     }
   }, []);
 
+  // Compute spacious, portrait-safe focal position right inside the Hero stage
+  const computeDesktopStagePosition = useCallback(() => {
+    const secRect = sectionRef.current?.getBoundingClientRect();
+    if (!secRect || secRect.width < 1024) {
+      return null;
+    }
+
+    const portraitRect = portraitParallaxRef.current
+      ?.querySelector<HTMLElement>("img")
+      ?.getBoundingClientRect();
+    const tabsRect = sectionRef.current
+      ?.querySelector<HTMLElement>('[data-hero-ui="service-selector"]')
+      ?.getBoundingClientRect();
+
+    const portraitLeft =
+      portraitRect && portraitRect.left > secRect.left + 320
+        ? portraitRect.left - secRect.left
+        : secRect.width * 0.62;
+
+    const availWidth = Math.max(420, portraitLeft - 48);
+    const panelWidth = Math.min(570, availWidth);
+    const left = Math.max(24, Math.round((portraitLeft - panelWidth) * 0.5));
+
+    // Anchor cleanly above the 6 discipline pills so the user can glide between all 6 tabs effortlessly
+    const tabsTop = tabsRect ? tabsRect.top - secRect.top : secRect.height * 0.62;
+    const approxPanelHeight = 368;
+    const top = Math.max(12, Math.min(tabsTop - approxPanelHeight - 12, 56));
+
+    return {
+      width: `${Math.round(panelWidth)}px`,
+      left: `${left}px`,
+      top: `${Math.round(top)}px`,
+    };
+  }, []);
+
   const handleHoverEnter = useCallback(
     (id: DisciplineId) => {
       clearCloseTimer();
+      setDesktopPreviewPosition(computeDesktopStagePosition());
       setActiveDisciplineId(id);
     },
-    [clearCloseTimer]
+    [clearCloseTimer, computeDesktopStagePosition]
   );
 
   const handleHoverLeave = useCallback(() => {
@@ -117,18 +153,19 @@ export function ExecutiveHero({
       if (!isHoveringPreviewRef.current) {
         setActiveDisciplineId(null);
       }
-    }, 320);
+    }, 480);
   }, [clearCloseTimer]);
 
   const handleTapToggle = useCallback(
     (id: DisciplineId | null) => {
       clearCloseTimer();
+      setDesktopPreviewPosition(computeDesktopStagePosition());
       setActiveDisciplineId((prev) => {
         if (id === null) return null;
         return prev === id ? null : id;
       });
     },
-    [clearCloseTimer]
+    [clearCloseTimer, computeDesktopStagePosition]
   );
 
   const handleSelectDiscipline = useCallback(
@@ -189,72 +226,16 @@ export function ExecutiveHero({
     }
   };
 
-  // Collision-free Desktop Preview coordinates measured against live DOM rects of Emblem, Name & Portrait
+  // Keep desktop stage coordinates synced whenever an icon or pill activates
   const handleCalloutChange = useCallback(
     (nextCallout: ProjectedIconCallout | null) => {
       if (!nextCallout || nextCallout.width < 1024) {
         setDesktopPreviewPosition(null);
         return;
       }
-
-      const w = nextCallout.width;
-      const h = nextCallout.height;
-      const approxHeight = 225;
-
-      const secRect = sectionRef.current?.getBoundingClientRect();
-      const emblemRect = sectionRef.current
-        ?.querySelector<HTMLElement>("[data-hero-logo-lockup] img")
-        ?.getBoundingClientRect();
-      const portraitRect = portraitParallaxRef.current
-        ?.querySelector<HTMLElement>("img")
-        ?.getBoundingClientRect();
-
-      const emblemLeft =
-        secRect && emblemRect ? emblemRect.left - secRect.left : w * 0.25;
-      const emblemRight =
-        secRect && emblemRect ? emblemRect.right - secRect.left : w * 0.35;
-      const leftColCenter = (emblemLeft + emblemRight) * 0.5;
-      const portraitLeft =
-        secRect && portraitRect ? portraitRect.left - secRect.left : w * 0.62;
-
-      const isTopZone = nextCallout.y < h * 0.44;
-      let panelWidth = Math.min(380, Math.max(305, w * 0.26));
-      let left: number;
-      let top: number;
-
-      if (isTopZone) {
-        if (nextCallout.x < leftColCenter - 35) {
-          // Top-left icon: place inside open right alley strictly between Emblem right and Portrait left
-          const alleyAvail = portraitLeft - emblemRight - 28;
-          panelWidth = Math.min(385, Math.max(295, alleyAvail));
-          left = Math.max(emblemRight + 14, portraitLeft - panelWidth - 14);
-        } else {
-          // Center/Top-right icons: place cleanly in upper-left bay strictly left of Emblem left
-          const bayAvail = emblemLeft - 36;
-          panelWidth = Math.min(350, Math.max(295, bayAvail));
-          left = Math.max(18, emblemLeft - panelWidth - 16);
-        }
-        top = 18;
-      } else {
-        // Mid/Lower icons: place horizontally adjacent away from icon & portrait
-        const preferredX =
-          nextCallout.x < leftColCenter
-            ? nextCallout.x + 84
-            : nextCallout.x - panelWidth - 72;
-        left = Math.max(20, Math.min(portraitLeft - panelWidth - 14, preferredX));
-        top = Math.max(
-          h - approxHeight - 16,
-          Math.min(h - approxHeight - 14, nextCallout.y - approxHeight * 0.48)
-        );
-      }
-
-      setDesktopPreviewPosition({
-        width: `${Math.round(panelWidth)}px`,
-        left: `${Math.round(left)}px`,
-        top: `${Math.round(top)}px`,
-      });
+      setDesktopPreviewPosition(computeDesktopStagePosition());
     },
-    []
+    [computeDesktopStagePosition]
   );
 
   return (
@@ -413,7 +394,7 @@ export function ExecutiveHero({
               style={desktopPreviewPosition}
               onMouseEnter={handlePreviewMouseEnter}
               onMouseLeave={handlePreviewMouseLeave}
-              className="pointer-events-auto absolute z-30"
+              className="pointer-events-auto absolute z-40"
             >
               <HeroExperiencePreview
                 discipline={activeDiscipline}
