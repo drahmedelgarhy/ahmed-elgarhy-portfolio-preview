@@ -37,6 +37,14 @@ export function PersonStructuredData() {
           name: "Bachelor of Commerce & International Academy for Training and Development",
         },
         knowsLanguage: ["ar", "en"],
+        sameAs: [
+          "https://www.facebook.com/dr.ahmed.elgarhy",
+          "https://www.instagram.com/dr.ahmed.elgarhy",
+          "https://www.youtube.com/@ahmedelgarhy",
+          "https://t.me/ahmedelgarhyone",
+          "https://www.snapchat.com/add/mr.elgarhy",
+          "https://wa.me/mr.elgarhy",
+        ],
       },
       {
         "@type": "ProfessionalService",

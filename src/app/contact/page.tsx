@@ -19,6 +19,7 @@ import { FileUploader } from "@/components/ui/FileUploader";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { useToast } from "@/components/ui/ToastProvider";
+import { SocialChannels } from "@/components/social/SocialChannels";
 
 const INQUIRY_TYPES: InquiryType[] = [
   "message",
@@ -146,8 +147,8 @@ function ContactFormInner() {
             </h2>
             <p className="text-sm leading-relaxed text-[#17243A]/75">
               {locale === "ar"
-                ? "تُدار بيانات التواصل والروابط الرسمية مباشرة من إعدادات المنصة دون أي أرقام أو عناوين وهمية."
-                : "Official contact channels are managed exclusively from Website Settings—never fabricated."}
+                ? "تواصل مباشرة عبر قنوات السوشيال ميديا الرسمية أو أرسل طلبك عبر النموذج ليصل إلى مركز التحكم."
+                : "Connect directly via official social channels or send your inquiry through the form into the executive Control Center."}
             </p>
             {settings.contactEmail && (
               <p className="text-sm font-semibold text-[#071F49]">{settings.contactEmail}</p>
@@ -155,6 +156,7 @@ function ContactFormInner() {
             {settings.contactPhone && (
               <p className="text-sm font-semibold text-[#071F49]">{settings.contactPhone}</p>
             )}
+            <SocialChannels settings={settings} locale={locale} variant="cards" />
             {settings.location && (
               <Badge variant="silver">{tText(settings.location)}</Badge>
             )}

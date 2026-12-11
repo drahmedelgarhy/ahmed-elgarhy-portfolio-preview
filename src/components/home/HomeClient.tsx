@@ -57,6 +57,7 @@ import { EmptyState } from "../ui/EmptyState";
 import { GlassCard } from "../ui/GlassCard";
 import { SectionHeader } from "../ui/SectionHeader";
 import { useCvEngine } from "../cv/CvEngineProvider";
+import { SocialChannels } from "../social/SocialChannels";
 
 export function HomeClient() {
   const { locale, dict, tText, tList } = useLocale();
@@ -538,6 +539,7 @@ export function HomeClient() {
               <p className="max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
                 {dict.home.ctaSubtitle}
               </p>
+              <SocialChannels settings={settings} locale={locale} variant="dark" />
             </div>
             <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
               <Link href="/contact">

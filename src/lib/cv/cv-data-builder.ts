@@ -387,12 +387,24 @@ export function buildExecutiveCvViewModel(
     });
   }
 
+  const SOCIAL_LABELS: Record<string, string> = {
+    facebook: "Facebook",
+    instagram: "Instagram",
+    youtube: "YouTube",
+    telegram: "Telegram",
+    snapchat: "Snapchat",
+    linkedin: "LinkedIn",
+    github: "GitHub",
+    x: "X",
+    behance: "Behance",
+  };
+
   const socialEntries = Object.entries(raw.settings.socialLinks || {});
   for (const [network, url] of socialEntries) {
     if (url && url.trim().startsWith("http")) {
       contacts.push({
         id: `social-${network}`,
-        label: network.charAt(0).toUpperCase() + network.slice(1),
+        label: SOCIAL_LABELS[network] || network.charAt(0).toUpperCase() + network.slice(1),
         value: url.trim().replace(/^https?:\/\//, ""),
         href: url.trim(),
       });

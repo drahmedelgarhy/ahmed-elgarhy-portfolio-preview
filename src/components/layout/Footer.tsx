@@ -9,6 +9,7 @@ import { useLocale } from "@/i18n/LocaleContext";
 import { getPublicSettings } from "@/lib/firebase/firestore-service";
 import type { SiteSettings } from "@/types/ecosystem";
 import { BrandLogo } from "./BrandLogo";
+import { SocialChannels } from "@/components/social/SocialChannels";
 
 export function Footer() {
   const pathname = usePathname();
@@ -22,10 +23,6 @@ export function Footer() {
   if (pathname?.startsWith("/admin") || pathname?.startsWith("/portal")) {
     return null;
   }
-
-  const socialEntries = Object.entries(settings.socialLinks || {}).filter(
-    ([, url]) => Boolean(url && url.trim())
-  );
 
   return (
     <footer className="mt-20 border-t border-[#DCE2EA] bg-white/90 pb-20 md:pb-8">
@@ -98,21 +95,7 @@ export function Footer() {
               )}
             </div>
 
-            {socialEntries.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {socialEntries.map(([network, url]) => (
-                  <a
-                    key={network}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-lg border border-[#DCE2EA] bg-[#F7F8FA] px-2.5 py-1 text-xs font-medium capitalize text-[#071F49] hover:bg-white"
-                  >
-                    {network}
-                  </a>
-                ))}
-              </div>
-            )}
+            <SocialChannels settings={settings} locale={locale} variant="footer" />
 
             <div className="flex flex-wrap gap-4 pt-2 text-xs text-[#6682AA]">
               <Link href="/privacy" className="hover:text-[#071F49]">{dict.common.privacy}</Link>

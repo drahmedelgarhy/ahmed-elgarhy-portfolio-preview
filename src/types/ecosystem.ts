@@ -461,6 +461,8 @@ export interface SiteSettings {
     instagram?: string;
     facebook?: string;
     youtube?: string;
+    snapchat?: string;
+    telegram?: string;
     behance?: string;
   };
   gaMeasurementId?: string;

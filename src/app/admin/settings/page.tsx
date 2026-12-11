@@ -30,7 +30,17 @@ export default function AdminSettingsPage() {
     setSaving(true);
     try {
       const socialClean: SiteSettings["socialLinks"] = {};
-      for (const k of ["linkedin", "github", "x", "instagram", "facebook", "youtube", "behance"] as const) {
+      for (const k of [
+        "linkedin",
+        "github",
+        "x",
+        "instagram",
+        "facebook",
+        "youtube",
+        "snapchat",
+        "telegram",
+        "behance",
+      ] as const) {
         const val = settings.socialLinks?.[k];
         if (val && val.trim()) socialClean[k] = val.trim();
       }
@@ -179,7 +189,19 @@ export default function AdminSettingsPage() {
               placeholder="GA4 Measurement ID (G-XXXXXXXX)"
               className="rounded-xl border border-[#DCE2EA] bg-white px-4 py-2.5 text-sm"
             />
-            {(["linkedin", "github", "x", "instagram", "facebook", "youtube", "behance"] as const).map(
+            {(
+              [
+                "linkedin",
+                "github",
+                "x",
+                "instagram",
+                "facebook",
+                "youtube",
+                "snapchat",
+                "telegram",
+                "behance",
+              ] as const
+            ).map(
               (network) => (
                 <input
                   key={network}

@@ -976,12 +976,18 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   accentColor: "#6682AA",
   contactEmail: "",
   contactPhone: "",
-  whatsappUrl: "",
+  whatsappUrl: "https://wa.me/mr.elgarhy",
   location: {
     ar: "متاح للتعاون الإقليمي والدولي",
     en: "Available for Regional & Global Collaboration",
   },
-  socialLinks: {},
+  socialLinks: {
+    facebook: "https://www.facebook.com/dr.ahmed.elgarhy",
+    instagram: "https://www.instagram.com/dr.ahmed.elgarhy",
+    youtube: "https://www.youtube.com/@ahmedelgarhy",
+    telegram: "https://t.me/ahmedelgarhyone",
+    snapchat: "https://www.snapchat.com/add/mr.elgarhy",
+  },
   gaMeasurementId: "G-Z0FPFCEDTY",
   homeSections: {
     showTestimonials: true,
