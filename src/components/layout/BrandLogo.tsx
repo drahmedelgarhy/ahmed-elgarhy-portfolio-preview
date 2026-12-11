@@ -46,3 +46,34 @@ export function BrandLogo({ className, size = "md", src }: BrandLogoProps) {
     />
   );
 }
+
+interface BrandWordmarkProps {
+  className?: string;
+  size?: "xs" | "sm" | "md" | "lg";
+}
+
+export function BrandWordmark({ className, size = "sm" }: BrandWordmarkProps) {
+  const dimensions =
+    size === "xs"
+      ? "h-[18px] w-auto sm:h-[20px]"
+      : size === "md"
+        ? "h-[24px] w-auto sm:h-[26px]"
+        : size === "lg"
+          ? "h-[30px] w-auto sm:h-[34px]"
+          : "h-[20px] w-auto sm:h-[23px]";
+
+  return (
+    <img
+      src={withBasePath("/brand/ae-wordmark.png")}
+      alt="AHMED ELGARHY"
+      width={1194}
+      height={184}
+      draggable={false}
+      className={cn(
+        dimensions,
+        "object-contain select-none shrink-0 drop-shadow-[0_2px_6px_rgba(7,31,73,0.14)]",
+        className
+      )}
+    />
+  );
+}

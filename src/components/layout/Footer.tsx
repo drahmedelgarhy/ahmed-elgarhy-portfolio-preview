@@ -8,7 +8,7 @@ import { DEFAULT_SITE_SETTINGS } from "@/data/verified-content";
 import { useLocale } from "@/i18n/LocaleContext";
 import { getPublicSettings } from "@/lib/firebase/firestore-service";
 import type { SiteSettings } from "@/types/ecosystem";
-import { BrandLogo } from "./BrandLogo";
+import { BrandLogo, BrandWordmark } from "./BrandLogo";
 import { SocialChannels } from "@/components/social/SocialChannels";
 
 export function Footer() {
@@ -29,12 +29,10 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
+            <div dir="ltr" className="flex items-center gap-3">
               <BrandLogo size="md" src={settings.logoUrl || "/brand/ae-infinity.png"} />
-              <div>
-                <p className="text-base font-bold text-[#071F49]">
-                  {locale === "ar" ? "أحمد الجارحي" : "Ahmed Elgarhy"}
-                </p>
+              <div className="flex flex-col items-start gap-1">
+                <BrandWordmark size="sm" />
                 <p className="text-xs text-[#6682AA]">{dict.brand.roleBadge}</p>
               </div>
             </div>

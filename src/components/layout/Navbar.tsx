@@ -14,12 +14,12 @@ import {
 import { useLocale } from "@/i18n/LocaleContext";
 import { useAuth } from "@/lib/firebase/auth-context";
 import { cn } from "@/lib/utils";
-import { BrandLogo } from "./BrandLogo";
+import { BrandLogo, BrandWordmark } from "./BrandLogo";
 import { Button } from "../ui/Button";
 
 export function Navbar() {
   const pathname = usePathname();
-  const { locale, toggleLocale, dict } = useLocale();
+  const { toggleLocale, dict } = useLocale();
   const { user, isAdmin, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -44,13 +44,20 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#DCE2EA]/80 bg-[#F7F8FA]/88 backdrop-blur-xl">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-3 shrink-0 group">
+        <Link
+          href="/"
+          dir="ltr"
+          aria-label="Ahmed Elgarhy — Home"
+          className="flex items-center gap-2.5 shrink-0 group"
+        >
           <BrandLogo size="md" />
-          <div className="hidden sm:flex flex-col">
-            <span className="text-sm font-bold tracking-tight text-[#071F49] leading-tight">
-              {locale === "ar" ? "أحمد الجارحي" : "Ahmed Elgarhy"}
-            </span>
-            <span className="text-[11px] font-medium text-[#6682AA] leading-tight">
+          <span
+            aria-hidden="true"
+            className="hidden sm:block h-7 w-px bg-gradient-to-b from-transparent via-[#1250C2]/40 to-transparent"
+          />
+          <div className="flex flex-col items-start">
+            <BrandWordmark size="sm" />
+            <span className="hidden sm:block text-[10px] font-medium tracking-[0.14em] text-[#6682AA] leading-tight mt-0.5">
               ahmedelgarhy.com
             </span>
           </div>
