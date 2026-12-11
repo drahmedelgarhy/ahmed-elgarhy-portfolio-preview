@@ -1,38 +1,23 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import React, { useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
-import { ArrowLeft, ArrowRight, Download, Eye, Loader2 } from "lucide-react";
+  ArrowUpLeft,
+  ArrowUpRight,
+  Download,
+  Eye,
+  Loader2,
+} from "lucide-react";
 import { useLocale } from "@/i18n/LocaleContext";
 import { withBasePath } from "@/lib/base-path";
 import type { ExpertiseItem, OwnerProfile, SiteSettings } from "@/types/ecosystem";
-import { HeroExperiencePreview } from "./HeroExperiencePreview";
 import { InteractiveBrandLockup } from "./InteractiveBrandLockup";
 import {
   PortraitFramesBehind,
   PortraitFramesLowerAccent,
 } from "./PortraitMotionFrames";
-import type { ProjectedIconCallout } from "./HeroThreeScene";
-import {
-  HERO_DISCIPLINES,
-  type DisciplineId,
-  type HeroDiscipline,
-} from "./hero3d-data";
-
-const HeroThreeScene = dynamic(
-  () => import("./HeroThreeScene").then((mod) => mod.HeroThreeScene),
-  { ssr: false }
-);
 
 interface ExecutiveHeroProps {
   profile: OwnerProfile;
@@ -43,6 +28,73 @@ interface ExecutiveHeroProps {
   isGeneratingCv?: boolean;
 }
 
+interface HeroServiceShortcut {
+  id: string;
+  iconSrc: string;
+  orbitLabel: { ar: string; en: string };
+  pillLabel: { ar: string; en: string };
+  href: string;
+  orbitDesktop: { side: "left" | "right"; insetX: string; top: string; delay: number };
+  orbitMobile: { side: "left" | "right"; row: 0 | 1 | 2 };
+}
+
+const HERO_SERVICES: HeroServiceShortcut[] = [
+  {
+    id: "software",
+    iconSrc: withBasePath("/brand/hero-icons/software.png"),
+    orbitLabel: { ar: "برمجة المواقع", en: "Web Engineering" },
+    pillLabel: { ar: "برمجة وتطوير المواقع", en: "Web & Systems Engineering" },
+    href: "/expertise/software-development",
+    orbitDesktop: { side: "left", insetX: "3%", top: "14%", delay: 0 },
+    orbitMobile: { side: "left", row: 0 },
+  },
+  {
+    id: "design",
+    iconSrc: withBasePath("/brand/hero-icons/design.png"),
+    orbitLabel: { ar: "تصميم واجهات UI/UX", en: "UI/UX Design" },
+    pillLabel: { ar: "تصميم واجهات المستخدم UI/UX", en: "UI/UX Product Design" },
+    href: "/expertise/ui-ux-design",
+    orbitDesktop: { side: "right", insetX: "2%", top: "11%", delay: 0.6 },
+    orbitMobile: { side: "right", row: 0 },
+  },
+  {
+    id: "marketing",
+    iconSrc: withBasePath("/brand/hero-icons/marketing.png"),
+    orbitLabel: { ar: "التسويق الإلكتروني", en: "Digital Marketing" },
+    pillLabel: { ar: "التسويق الرقمي وإدارة الإعلانات", en: "Digital Marketing & Ads" },
+    href: "/expertise/digital-marketing",
+    orbitDesktop: { side: "right", insetX: "0%", top: "43%", delay: 1.8 },
+    orbitMobile: { side: "right", row: 1 },
+  },
+  {
+    id: "media-buying",
+    iconSrc: withBasePath("/brand/hero-icons/media-buying.png"),
+    orbitLabel: { ar: "الميديا باينج", en: "Media Buying" },
+    pillLabel: { ar: "الميديا باينج والنمو", en: "Media Buying & Growth" },
+    href: "/expertise/media-buying",
+    orbitDesktop: { side: "left", insetX: "0%", top: "44%", delay: 1.2 },
+    orbitMobile: { side: "left", row: 1 },
+  },
+  {
+    id: "coaching",
+    iconSrc: withBasePath("/brand/hero-icons/coaching.png"),
+    orbitLabel: { ar: "لايف كوتشينج", en: "Life Coaching" },
+    pillLabel: { ar: "لايف كوتشينج واستشارات", en: "Life Coaching & Advisory" },
+    href: "/expertise/life-coaching",
+    orbitDesktop: { side: "left", insetX: "4%", top: "73%", delay: 2.4 },
+    orbitMobile: { side: "left", row: 2 },
+  },
+  {
+    id: "ai",
+    iconSrc: withBasePath("/brand/hero-icons/ai.png"),
+    orbitLabel: { ar: "الذكاء الاصطناعي", en: "AI & Automation" },
+    pillLabel: { ar: "الذكاء الاصطناعي وحلول البيانات", en: "AI & Smart Automation" },
+    href: "/expertise/software-development",
+    orbitDesktop: { side: "right", insetX: "3%", top: "73%", delay: 3.0 },
+    orbitMobile: { side: "right", row: 2 },
+  },
+];
+
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function ExecutiveHero({
@@ -52,144 +104,19 @@ export function ExecutiveHero({
   isGeneratingCv = false,
 }: ExecutiveHeroProps) {
   const { locale, dir, dict } = useLocale();
-  const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
   const reducedMotion = Boolean(prefersReducedMotion);
 
   const sectionRef = useRef<HTMLElement>(null);
-  const portraitParallaxRef = useRef<HTMLDivElement>(null);
   const ambientLightRef = useRef<HTMLDivElement>(null);
-  const royalDepthLightRef = useRef<HTMLDivElement>(null);
-  const closeGraceTimerRef = useRef<number | null>(null);
-  const isHoveringPreviewRef = useRef(false);
-
-  const [activeDisciplineId, setActiveDisciplineId] =
-    useState<DisciplineId | null>(null);
-  const [desktopPreviewPosition, setDesktopPreviewPosition] = useState<{
-    width: string;
-    left: string;
-    top: string;
-  } | null>(null);
-  const [scrollVal, setScrollVal] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const bgGridScrollY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const bgGridScrollY = useTransform(scrollYProgress, [0, 1], [0, 40]);
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    setScrollVal(latest);
-  });
-
-  useEffect(() => {
-    return () => {
-      if (closeGraceTimerRef.current) {
-        window.clearTimeout(closeGraceTimerRef.current);
-      }
-    };
-  }, []);
-
-  const DirectionalArrow = locale === "ar" ? ArrowLeft : ArrowRight;
-
-  const activeDiscipline = activeDisciplineId
-    ? HERO_DISCIPLINES.find((item) => item.id === activeDisciplineId) ?? null
-    : null;
-
-  const clearCloseTimer = useCallback(() => {
-    if (closeGraceTimerRef.current) {
-      window.clearTimeout(closeGraceTimerRef.current);
-      closeGraceTimerRef.current = null;
-    }
-  }, []);
-
-  // Compute spacious, portrait-safe focal position right inside the Hero stage
-  const computeDesktopStagePosition = useCallback(() => {
-    const secRect = sectionRef.current?.getBoundingClientRect();
-    if (!secRect || secRect.width < 1024) {
-      return null;
-    }
-
-    const portraitRect = portraitParallaxRef.current
-      ?.querySelector<HTMLElement>("img")
-      ?.getBoundingClientRect();
-    const tabsRect = sectionRef.current
-      ?.querySelector<HTMLElement>('[data-hero-ui="service-selector"]')
-      ?.getBoundingClientRect();
-
-    const portraitLeft =
-      portraitRect && portraitRect.left > secRect.left + 320
-        ? portraitRect.left - secRect.left
-        : secRect.width * 0.62;
-
-    const availWidth = Math.max(420, portraitLeft - 48);
-    const panelWidth = Math.min(570, availWidth);
-    const left = Math.max(24, Math.round((portraitLeft - panelWidth) * 0.5));
-
-    // Anchor cleanly above the 6 discipline pills so the user can glide between all 6 tabs effortlessly
-    const tabsTop = tabsRect ? tabsRect.top - secRect.top : secRect.height * 0.62;
-    const approxPanelHeight = 368;
-    const top = Math.max(12, Math.min(tabsTop - approxPanelHeight - 12, 56));
-
-    return {
-      width: `${Math.round(panelWidth)}px`,
-      left: `${left}px`,
-      top: `${Math.round(top)}px`,
-    };
-  }, []);
-
-  const handleHoverEnter = useCallback(
-    (id: DisciplineId) => {
-      clearCloseTimer();
-      setDesktopPreviewPosition(computeDesktopStagePosition());
-      setActiveDisciplineId(id);
-    },
-    [clearCloseTimer, computeDesktopStagePosition]
-  );
-
-  const handleHoverLeave = useCallback(() => {
-    clearCloseTimer();
-    closeGraceTimerRef.current = window.setTimeout(() => {
-      if (!isHoveringPreviewRef.current) {
-        setActiveDisciplineId(null);
-      }
-    }, 480);
-  }, [clearCloseTimer]);
-
-  const handleTapToggle = useCallback(
-    (id: DisciplineId | null) => {
-      clearCloseTimer();
-      setDesktopPreviewPosition(computeDesktopStagePosition());
-      setActiveDisciplineId((prev) => {
-        if (id === null) return null;
-        return prev === id ? null : id;
-      });
-    },
-    [clearCloseTimer, computeDesktopStagePosition]
-  );
-
-  const handleSelectDiscipline = useCallback(
-    (discipline: HeroDiscipline) => {
-      router.push(discipline.href);
-    },
-    [router]
-  );
-
-  const handlePreviewMouseEnter = () => {
-    isHoveringPreviewRef.current = true;
-    clearCloseTimer();
-  };
-
-  const handlePreviewMouseLeave = () => {
-    isHoveringPreviewRef.current = false;
-    handleHoverLeave();
-  };
-
-  const handleClosePreview = () => {
-    isHoveringPreviewRef.current = false;
-    clearCloseTimer();
-    setActiveDisciplineId(null);
-  };
+  const DiagonalArrow = locale === "ar" ? ArrowUpLeft : ArrowUpRight;
 
   const handleStagePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (reducedMotion || e.pointerType === "touch") return;
@@ -199,44 +126,16 @@ export function ExecutiveHero({
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
 
-    if (sectionRef.current) {
-      sectionRef.current.style.setProperty("--hero-px", nx.toFixed(3));
-      sectionRef.current.style.setProperty("--hero-py", ny.toFixed(3));
-    }
-
     if (ambientLightRef.current) {
-      ambientLightRef.current.style.transform = `translate3d(${(nx * 78).toFixed(1)}px, ${(ny * 56).toFixed(1)}px, 0)`;
-    }
-
-    if (royalDepthLightRef.current) {
-      royalDepthLightRef.current.style.transform = `translate3d(${(-nx * 52).toFixed(1)}px, ${(-ny * 42).toFixed(1)}px, 0)`;
+      ambientLightRef.current.style.transform = `translate3d(${(nx * 64).toFixed(1)}px, ${(ny * 44).toFixed(1)}px, 0)`;
     }
   };
 
   const resetStageParallax = () => {
-    if (sectionRef.current) {
-      sectionRef.current.style.setProperty("--hero-px", "0");
-      sectionRef.current.style.setProperty("--hero-py", "0");
-    }
     if (ambientLightRef.current) {
       ambientLightRef.current.style.transform = "translate3d(0px, 0px, 0)";
     }
-    if (royalDepthLightRef.current) {
-      royalDepthLightRef.current.style.transform = "translate3d(0px, 0px, 0)";
-    }
   };
-
-  // Keep desktop stage coordinates synced whenever an icon or pill activates
-  const handleCalloutChange = useCallback(
-    (nextCallout: ProjectedIconCallout | null) => {
-      if (!nextCallout || nextCallout.width < 1024) {
-        setDesktopPreviewPosition(null);
-        return;
-      }
-      setDesktopPreviewPosition(computeDesktopStagePosition());
-    },
-    [computeDesktopStagePosition]
-  );
 
   return (
     <section
@@ -248,213 +147,74 @@ export function ExecutiveHero({
       style={{
         backgroundColor: "#F8FAFF",
         backgroundImage:
-          "radial-gradient(ellipse 68% 62% at 16% 18%, rgba(255, 255, 255, 0.98) 0%, transparent 58%), radial-gradient(ellipse 64% 66% at 84% 22%, rgba(226, 236, 250, 0.78) 0%, transparent 62%), radial-gradient(ellipse 72% 58% at 24% 88%, rgba(18, 80, 194, 0.12) 0%, transparent 64%), radial-gradient(ellipse 58% 54% at 78% 92%, rgba(7, 31, 73, 0.10) 0%, transparent 62%), linear-gradient(135deg, #FFFFFF 0%, #F5F8FE 44%, #EBF1FB 74%, #F2F6FD 100%)",
+          "radial-gradient(ellipse 68% 62% at 16% 18%, rgba(255, 255, 255, 0.98) 0%, transparent 58%), radial-gradient(ellipse 64% 66% at 84% 22%, rgba(226, 236, 250, 0.78) 0%, transparent 62%), radial-gradient(ellipse 72% 58% at 24% 88%, rgba(18, 80, 194, 0.11) 0%, transparent 64%), radial-gradient(ellipse 58% 54% at 78% 92%, rgba(7, 31, 73, 0.09) 0%, transparent 62%), linear-gradient(135deg, #FFFFFF 0%, #F5F8FE 46%, #EBF1FB 76%, #F2F6FD 100%)",
       }}
       className="hero-pearl-stage relative overflow-hidden border-b border-[#071F49]/12"
     >
-      {/* Living Background Motion System: Pearl White, Royal Blue Light Fields & Fine Grid Depth */}
+      {/* Subtle Pearl White & Fine Architectural Grid Backdrop */}
       <div
         aria-hidden="true"
         data-hero-motion-bg="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="hero-motion-royal-wave-a absolute -top-28 -left-24 h-[440px] w-[480px] rounded-full sm:h-[580px] sm:w-[660px]" />
-        <div className="hero-motion-royal-wave-b absolute -top-20 right-[4%] h-[380px] w-[380px] rounded-full sm:h-[560px] sm:w-[560px]" />
-        <div className="hidden md:block hero-motion-navy-pool-a absolute bottom-[-160px] left-[20%] h-[500px] w-[620px] rounded-full" />
-        <div className="hidden md:block hero-motion-navy-pool-b absolute bottom-[-140px] right-[-6%] h-[460px] w-[540px] rounded-full" />
-        <div className="hero-motion-pearl-sheen absolute -inset-16" />
-
-        {/* Dual Counter-Parallax Mouse-Reactive Studio Lights */}
+        <div className="hero-motion-royal-wave-a absolute -top-28 -left-24 h-[440px] w-[480px] rounded-full sm:h-[560px] sm:w-[640px]" />
+        <div className="hero-motion-royal-wave-b absolute -top-20 right-[4%] h-[380px] w-[380px] rounded-full sm:h-[520px] sm:w-[520px]" />
         <div
           ref={ambientLightRef}
           style={{
             background:
-              "radial-gradient(circle, rgba(255, 255, 255, 0.90) 0%, rgba(218, 232, 252, 0.38) 46%, transparent 72%)",
+              "radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(218, 232, 252, 0.36) 46%, transparent 72%)",
           }}
-          className="absolute left-1/4 top-1/4 h-[400px] w-[400px] rounded-full transition-transform duration-500 ease-out will-change-transform sm:h-[460px] sm:w-[460px]"
+          className="absolute left-1/4 top-1/4 h-[420px] w-[420px] rounded-full transition-transform duration-500 ease-out will-change-transform"
         />
-        <div
-          ref={royalDepthLightRef}
-          style={{
-            background:
-              "radial-gradient(circle, rgba(18, 80, 194, 0.14) 0%, rgba(7, 31, 73, 0.08) 44%, transparent 72%)",
-          }}
-          className="hidden sm:block absolute bottom-[8%] left-[12%] h-[420px] w-[520px] rounded-full transition-transform duration-700 ease-out will-change-transform"
-        />
-
-        {/* Animated Subtle Architectural Geometric Lines */}
         <motion.div
           style={reducedMotion ? undefined : { y: bgGridScrollY }}
           className="hero-fine-grid absolute inset-0"
         />
-        <div
-          style={{
-            transform: reducedMotion
-              ? "none"
-              : "translate3d(calc(var(--hero-px, 0) * -18px), calc(var(--hero-py, 0) * -12px), 0)",
-          }}
-          className="hidden sm:block absolute inset-0 transition-transform duration-500 ease-out will-change-transform"
-        >
-          <svg
-            viewBox="0 0 1440 780"
-            preserveAspectRatio="xMidYMid slice"
-            className="h-full w-full"
-            fill="none"
-          >
-            <line
-              x1="-60"
-              y1="620"
-              x2="960"
-              y2="-40"
-              stroke="#1250C2"
-              strokeOpacity="0.09"
-              strokeWidth="1"
-              strokeDasharray="92 48 22 44"
-              className={reducedMotion ? "" : "hero-geo-dash-slow"}
-            />
-            <line
-              x1="180"
-              y1="820"
-              x2="1320"
-              y2="140"
-              stroke="#071F49"
-              strokeOpacity="0.075"
-              strokeWidth="0.9"
-              strokeDasharray="64 36 18 32"
-              className={reducedMotion ? "" : "hero-geo-dash-slow"}
-            />
-            <path
-              d="M 110 110 L 340 110 L 395 165 L 395 340"
-              stroke="#1250C2"
-              strokeOpacity="0.11"
-              strokeWidth="1"
-              className={reducedMotion ? "" : "hero-geo-fade-segment"}
-            />
-            <path
-              d="M 1340 690 L 1060 690 L 990 620 L 990 480"
-              stroke="#6884AA"
-              strokeOpacity="0.15"
-              strokeWidth="1"
-              className={reducedMotion ? "" : "hero-geo-fade-segment-delayed"}
-            />
-            <circle
-              cx="315"
-              cy="390"
-              r="240"
-              stroke="#1250C2"
-              strokeOpacity="0.065"
-              strokeWidth="0.9"
-              strokeDasharray="36 28 12 24"
-              className={reducedMotion ? "" : "hero-geo-rotate-slow"}
-            />
-          </svg>
-        </div>
       </div>
 
-      {/* Real-Time Interactive 3D Orbital System */}
-      <HeroThreeScene
-        activeId={activeDisciplineId}
-        scrollProgress={reducedMotion ? 0 : scrollVal}
-        onHoverEnter={handleHoverEnter}
-        onHoverLeave={handleHoverLeave}
-        onTapToggle={handleTapToggle}
-        onCalloutChange={handleCalloutChange}
-        onSelectDiscipline={handleSelectDiscipline}
-        reducedMotion={reducedMotion}
-      />
-
-      {/* Keyboard-Accessible Navigation Fallback for All 6 3D Disciplines */}
-      <nav
-        aria-label={locale === "ar" ? "المجالات التفاعلية" : "Interactive Disciplines"}
-        className="sr-only focus-within:not-sr-only focus-within:absolute focus-within:left-4 focus-within:top-4 focus-within:z-40 focus-within:flex focus-within:flex-wrap focus-within:gap-1.5 focus-within:rounded-2xl focus-within:bg-white/95 focus-within:p-2 focus-within:shadow-lg"
-      >
-        {HERO_DISCIPLINES.map((discipline) => (
-          <Link
-            key={discipline.id}
-            href={discipline.href}
-            onFocus={() => handleHoverEnter(discipline.id)}
-            onBlur={handleHoverLeave}
-            className="rounded-lg px-2.5 py-1 text-xs font-semibold text-[#071F49] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1250C2]"
-          >
-            {locale === "ar" ? discipline.title.ar : discipline.title.en}
-          </Link>
-        ))}
-      </nav>
-
-      {/* DESKTOP (`>=1024px`) Floating Frosted-Glass Visual Demonstration Panel Adjacent to Active 3D Icon */}
-      <div className="pointer-events-none hidden lg:block">
-        <AnimatePresence>
-          {activeDiscipline && desktopPreviewPosition && (
-            <motion.div
-              key={activeDiscipline.id}
-              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.94, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 6 }}
-              transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
-              style={desktopPreviewPosition}
-              onMouseEnter={handlePreviewMouseEnter}
-              onMouseLeave={handlePreviewMouseLeave}
-              className="pointer-events-auto absolute z-40"
-            >
-              <HeroExperiencePreview
-                discipline={activeDiscipline}
-                locale={locale}
-                reducedMotion={reducedMotion}
-                onClose={handleClosePreview}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      {/* MOBILE & TABLET (`<1024px`) Floating Touch Visual Demonstration Overlay */}
-      <div className="pointer-events-none lg:hidden">
-        <AnimatePresence>
-          {activeDiscipline && (
-            <motion.div
-              key={activeDiscipline.id}
-              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.96 }}
-              transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
-              className="pointer-events-auto absolute inset-x-3 bottom-3 z-40 mx-auto max-w-md sm:inset-x-6 sm:bottom-5"
-            >
-              <HeroExperiencePreview
-                discipline={activeDiscipline}
-                locale={locale}
-                reducedMotion={reducedMotion}
-                onClose={handleClosePreview}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      {/* Responsive Interactive Composition Stage */}
+      {/* Main Executive Composition Grid */}
       <div
         dir="ltr"
-        className="pointer-events-none relative z-20 mx-auto grid max-w-[1440px] grid-cols-1 items-end px-4 sm:px-6 lg:min-h-[690px] lg:grid-cols-12 lg:px-10 xl:min-h-[750px]"
+        className="relative z-20 mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-4 px-4 pt-4 pb-6 sm:px-6 lg:min-h-[680px] lg:grid-cols-12 lg:gap-6 lg:px-10 lg:py-0 xl:min-h-[720px]"
       >
-        {/* RIGHT (Desktop) / TOP (Mobile & Tablet): Strictly Locked Static Original Portrait Framed by 3D Orbiting Geometry */}
+        {/* RIGHT (Desktop) / TOP (Mobile): Locked Static Portrait + 6 Sculpted 3D Platinum Icons */}
         <div
           data-portrait-locked="true"
-          className="order-1 relative flex h-[272px] items-end justify-center overflow-hidden pt-2 sm:h-[330px] sm:pt-4 md:h-[378px] lg:order-2 lg:col-span-5 lg:h-[690px] lg:justify-end lg:pe-2 lg:pt-8 xl:h-[750px] xl:pe-6"
+          className="order-1 relative mx-auto flex h-[340px] w-full max-w-[540px] items-end justify-center sm:h-[410px] lg:order-2 lg:col-span-6 lg:h-[670px] lg:max-w-[650px] lg:pt-6 xl:h-[710px]"
         >
-          <div
+          {/* Delicate Architectural Concentric Orbital Rings & Radial Spokes Behind Portrait */}
+          <svg
             aria-hidden="true"
-            style={{
-              background:
-                "radial-gradient(ellipse 68% 72% at 50% 46%, rgba(255, 255, 255, 0.92) 0%, rgba(18, 80, 194, 0.10) 46%, transparent 76%)",
-            }}
-            className="pointer-events-none absolute inset-x-4 bottom-0 top-2 lg:inset-x-6 lg:top-8"
-          />
+            viewBox="0 0 600 600"
+            className="pointer-events-none absolute inset-0 m-auto h-[88%] w-[88%] opacity-70"
+            fill="none"
+          >
+            <circle cx="300" cy="300" r="248" stroke="#9DB2CF" strokeOpacity="0.34" strokeWidth="1" />
+            <circle
+              cx="300"
+              cy="300"
+              r="204"
+              stroke="#1250C2"
+              strokeOpacity="0.16"
+              strokeWidth="1"
+              strokeDasharray="6 8"
+            />
+            <circle cx="300" cy="300" r="158" stroke="#9DB2CF" strokeOpacity="0.26" strokeWidth="1" />
+            <line x1="72" y1="150" x2="210" y2="235" stroke="#9DB2CF" strokeOpacity="0.35" strokeWidth="1" />
+            <line x1="528" y1="140" x2="390" y2="230" stroke="#9DB2CF" strokeOpacity="0.35" strokeWidth="1" />
+            <line x1="56" y1="305" x2="185" y2="305" stroke="#9DB2CF" strokeOpacity="0.35" strokeWidth="1" />
+            <line x1="544" y1="300" x2="415" y2="300" stroke="#9DB2CF" strokeOpacity="0.35" strokeWidth="1" />
+            <line x1="88" y1="458" x2="212" y2="380" stroke="#9DB2CF" strokeOpacity="0.35" strokeWidth="1" />
+            <line x1="512" y1="458" x2="388" y2="380" stroke="#9DB2CF" strokeOpacity="0.35" strokeWidth="1" />
+          </svg>
 
           <PortraitFramesBehind reducedMotion={reducedMotion} />
 
+          {/* Locked Static Executive Portrait */}
           <div
-            ref={portraitParallaxRef}
             style={{ transform: "none" }}
-            className="hero-portrait-mask-mobile relative z-20 flex h-full w-full items-end justify-center lg:justify-end"
+            className="hero-portrait-mask-mobile relative z-20 flex h-full w-full items-end justify-center"
           >
             <img
               src={withBasePath("/images/ahmed-portrait-original.png")}
@@ -465,120 +225,133 @@ export function ExecutiveHero({
               loading="eager"
               decoding="sync"
               style={{ transform: "none" }}
-              className="hero-portrait-pearl-shadow pointer-events-none h-[96%] w-auto max-w-none select-none object-contain object-bottom lg:h-[95%] lg:max-w-full"
+              className="hero-portrait-pearl-shadow pointer-events-none h-[95%] w-auto max-w-none select-none object-contain object-bottom"
             />
           </div>
 
           <PortraitFramesLowerAccent reducedMotion={reducedMotion} />
+
+          {/* 6 FLOATING SCULPTED 3D PLATINUM ICONS (Clean Floating Look, Direct Service Links) */}
+          {HERO_SERVICES.map((svc) => {
+            const mobileTop =
+              svc.orbitMobile.row === 0
+                ? "5%"
+                : svc.orbitMobile.row === 1
+                  ? "38%"
+                  : "70%";
+            const sidePosClass =
+              svc.orbitDesktop.side === "left"
+                ? "left-1 sm:left-3 lg:left-[var(--desk-x)] lg:right-auto"
+                : "right-1 sm:right-3 lg:right-[var(--desk-x)] lg:left-auto";
+
+            return (
+              <Link
+                key={svc.id}
+                href={svc.href}
+                style={{
+                  ["--desk-x" as string]: svc.orbitDesktop.insetX,
+                  ["--desk-top" as string]: svc.orbitDesktop.top,
+                  ["--mob-top" as string]: mobileTop,
+                }}
+                className={`group absolute z-30 flex flex-col items-center gap-1 focus-visible:outline-none ${sidePosClass} top-[var(--mob-top)] lg:top-[var(--desk-top)]`}
+              >
+                <motion.span
+                  animate={reducedMotion ? undefined : { y: [0, -6, 0] }}
+                  transition={{
+                    duration: 4.6,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: svc.orbitDesktop.delay * 0.45,
+                  }}
+                  className="flex h-16 w-16 items-center justify-center transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20 lg:h-[88px] lg:w-[88px]"
+                >
+                  <img
+                    src={svc.iconSrc}
+                    alt={svc.orbitLabel[locale]}
+                    className="h-full w-full object-contain drop-shadow-[0_14px_18px_rgba(7,31,73,0.22)]"
+                  />
+                </motion.span>
+                <span className="rounded-full border border-[#071F49]/12 bg-white/94 px-2.5 py-0.5 text-[10px] font-extrabold text-[#071F49] shadow-[0_6px_16px_-8px_rgba(7,31,73,0.25)] backdrop-blur-md transition group-hover:border-[#1250C2]/50 group-hover:bg-[#071F49] group-hover:text-white sm:text-[11px]">
+                  {svc.orbitLabel[locale]}
+                </span>
+              </Link>
+            );
+          })}
         </div>
 
-        {/* LEFT (Desktop) / LOWER STAGE (Mobile & Tablet): Centered Official Logo, Cinematic Name & Controls */}
+        {/* LEFT (Desktop) / LOWER (Mobile): Official Lockup + Brushed Silver Trust Pill + 2-Line Headline + 6 Clean Pills + 3 CTAs */}
         <motion.div
           dir={dir}
           initial={reducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-          className="order-2 -mt-1 flex w-full flex-col items-center justify-center pb-5 text-center sm:mt-0 sm:pb-7 lg:order-1 lg:col-span-7 lg:mx-auto lg:max-w-[640px] lg:items-center lg:self-center lg:py-14 lg:text-center xl:py-20"
+          className="order-2 flex w-full flex-col items-center text-center lg:order-1 lg:col-span-6 lg:mx-auto lg:max-w-[610px] lg:py-12"
         >
-          {/* Official Unified /brand/ae-infinity.png Logo + Cinematic Letter-by-Letter Ahmed Elgarhy */}
+          {/* Official AE Eagle Emblem + Sculpted AHMED ELGARHY Wordmark */}
           <InteractiveBrandLockup reducedMotion={reducedMotion} />
 
-          {/* Clean Executive Descriptor Line */}
-          <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11.5px] font-semibold tracking-wide text-[#2C4670] sm:text-sm">
+          {/* Brushed Platinum Metallic Trust Pill */}
+          <div className="mt-2.5 inline-flex items-center justify-center rounded-full border border-[#8FA5C4]/55 bg-gradient-to-b from-[#DCE5F2] via-[#C9D6E8] to-[#B6C5DC] px-5 py-1.5 text-xs font-extrabold text-[#071F49] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_8px_20px_-10px_rgba(7,31,73,0.3)] sm:text-sm">
+            {locale === "ar"
+              ? "+15 عاماً من القيادة والخبرة التنفيذية"
+              : "15+ Years of Executive Leadership & Experience"}
+          </div>
+
+          {/* Crisp Bold 2-Line Executive Specialty Statement */}
+          <p className="mt-4 max-w-[540px] text-sm font-extrabold leading-relaxed text-[#0B224C] sm:text-base lg:text-[17px]">
             {locale === "ar" ? (
               <>
-                <span className="font-bold text-[#071F49]">القيادة التسويقية</span>
-                <span aria-hidden="true" className="text-[#1250C2]/65">
-                  •
-                </span>
-                <span>هندسة البرمجيات</span>
-                <span aria-hidden="true" className="text-[#1250C2]/65">
-                  •
-                </span>
-                <span>تصميم المنتجات والذكاء الاصطناعي</span>
+                برمجة وتصميم المواقع • التسويق الإلكتروني والميديا باينج
+                <br />
+                لايف كوتشينج والذكاء الاصطناعي
               </>
             ) : (
               <>
-                <span className="font-bold text-[#071F49]">Strategic Marketing</span>
-                <span aria-hidden="true" className="text-[#1250C2]/65">
-                  •
-                </span>
-                <span>Software Engineering</span>
-                <span aria-hidden="true" className="text-[#1250C2]/65">
-                  •
-                </span>
-                <span>Product Design & AI</span>
+                Web Engineering &amp; UI/UX • Digital Marketing &amp; Media Buying
+                <br />
+                Executive Life Coaching &amp; AI Solutions
               </>
             )}
           </p>
 
-          {/* SYMMETRICAL INTERACTIVE SERVICE MATRIX (Mobile Grid: zero clipping + Desktop quick index) */}
+          {/* Clean 2-Row Frosted-White Service Pills — Full Uncut Labels */}
           <div
             data-hero-ui="service-selector"
-            dir={dir}
-            role="tablist"
-            aria-label={locale === "ar" ? "استكشف التخصصات التفاعلية" : "Interactive Services"}
-            className="pointer-events-auto mt-3 grid w-full max-w-[360px] grid-cols-2 gap-1.5 sm:max-w-[540px] sm:grid-cols-3 lg:mt-4 lg:flex lg:max-w-[600px] lg:flex-wrap lg:justify-center lg:gap-1.5"
+            className="mt-5 flex w-full max-w-[600px] flex-wrap items-center justify-center gap-2"
           >
-            {HERO_DISCIPLINES.map((discipline) => {
-              const isSelected = activeDisciplineId === discipline.id;
-              return (
-                <button
-                  key={discipline.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  data-hero-service-tab={discipline.id}
-                  onMouseEnter={() => {
-                    if (window.innerWidth >= 1024) handleHoverEnter(discipline.id);
-                  }}
-                  onMouseLeave={() => {
-                    if (window.innerWidth >= 1024) handleHoverLeave();
-                  }}
-                  onClick={() => handleTapToggle(discipline.id)}
-                  className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1250C2] lg:px-3 ${
-                    isSelected
-                      ? "border-[#071F49] bg-[#071F49] text-white shadow-sm"
-                      : "border-[#071F49]/15 bg-white/88 text-[#071F49] hover:border-[#1250C2]/50 hover:bg-white"
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                      isSelected ? "bg-[#7CB0FF]" : "bg-[#1250C2]"
-                    }`}
-                  />
-                  <span className="truncate">
-                    {locale === "ar" ? discipline.shortTitle.ar : discipline.shortTitle.en}
-                  </span>
-                </button>
-              );
-            })}
+            {HERO_SERVICES.map((svc) => (
+              <Link
+                key={svc.id}
+                href={svc.href}
+                className="inline-flex min-h-[38px] items-center justify-center whitespace-nowrap rounded-xl border border-[#C7D4E6]/85 bg-white/92 px-3.5 py-2 text-[11px] font-bold text-[#071F49] shadow-[0_6px_16px_-10px_rgba(7,31,73,0.18)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[#1250C2]/55 hover:bg-white hover:text-[#1250C2] sm:text-[12px]"
+              >
+                {svc.pillLabel[locale]}
+              </Link>
+            ))}
           </div>
 
-          {/* Executive Action Controls + Dynamic Bilingual CV Engine */}
-          <div className="pointer-events-auto mt-3.5 flex flex-wrap items-center justify-center gap-2 sm:mt-5 sm:gap-3">
+          {/* Clean 3-Button Executive CTA Row */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:mt-6 sm:gap-2.5 lg:flex-nowrap">
             <Link
-              href="/portfolio"
-              className="hero-btn-primary inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-gradient-to-br from-[#071F49] via-[#1250C2] to-[#0A2A66] px-4 py-2 text-[11.5px] font-bold tracking-wide text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1250C2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFF] sm:min-h-[48px] sm:gap-2 sm:px-6 sm:py-2.5 sm:text-sm"
+              href="/contact"
+              className="hero-btn-primary inline-flex min-h-[46px] items-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-br from-[#071F49] via-[#0E367D] to-[#1250C2] px-4 py-2.5 text-xs font-extrabold tracking-wide text-white shadow-[0_14px_28px_-10px_rgba(7,31,73,0.55)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1250C2] sm:px-5 sm:text-[13px]"
             >
-              <span>{locale === "ar" ? "استكشف الأعمال" : "Explore Work"}</span>
-              <DirectionalArrow
-                aria-hidden="true"
-                className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"
-              />
+              <span>
+                {locale === "ar" ? "احجز استشارة / اطلب خدمة" : "Book Consultation / Hire Me"}
+              </span>
+              <DiagonalArrow aria-hidden="true" className="h-4 w-4 shrink-0" />
             </Link>
 
             <Link
-              href="/contact"
-              className="hero-btn-secondary inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#0D3C91]/20 bg-white/90 px-4 py-2 text-[11.5px] font-bold text-[#071F49] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1250C2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFF] sm:min-h-[48px] sm:gap-2 sm:px-6 sm:py-2.5 sm:text-sm"
+              href="/portfolio"
+              className="hero-btn-secondary inline-flex min-h-[46px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#8DA6C9]/65 bg-white/94 px-4 py-2.5 text-xs font-extrabold text-[#071F49] shadow-[0_10px_22px_-14px_rgba(7,31,73,0.25)] transition hover:border-[#1250C2] hover:bg-white sm:px-5 sm:text-[13px]"
             >
-              <span>{dict.hero.contactMe}</span>
+              <span>{locale === "ar" ? "استكشف الأعمال" : "Explore Work"}</span>
             </Link>
 
             <div
               data-hero-cv-group="true"
-              className="inline-flex min-h-[42px] items-center overflow-hidden rounded-full border border-[#1250C2]/22 bg-white/92 shadow-[0_8px_22px_-12px_rgba(7,31,73,0.18)] backdrop-blur-md sm:min-h-[48px]"
+              className="inline-flex min-h-[46px] items-center overflow-hidden whitespace-nowrap rounded-xl border border-[#C7D4E6]/90 bg-white/94 shadow-[0_10px_22px_-14px_rgba(7,31,73,0.22)] backdrop-blur-md"
             >
               <button
                 type="button"
@@ -586,7 +359,7 @@ export function ExecutiveHero({
                 disabled={isGeneratingCv}
                 data-hero-cv-download="true"
                 aria-label={dict.hero.downloadCv}
-                className="inline-flex h-full min-h-[42px] cursor-pointer items-center gap-1.5 px-3.5 py-2 text-[11.5px] font-bold text-[#071F49] transition hover:bg-[#1250C2]/8 hover:text-[#1250C2] disabled:cursor-wait disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1250C2] sm:min-h-[48px] sm:px-4 sm:py-2.5 sm:text-xs"
+                className="inline-flex h-full min-h-[46px] cursor-pointer items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold text-[#071F49] transition hover:bg-[#1250C2]/8 hover:text-[#1250C2] disabled:cursor-wait disabled:opacity-70"
               >
                 {isGeneratingCv ? (
                   <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin text-[#1250C2]" />
@@ -602,20 +375,12 @@ export function ExecutiveHero({
                 type="button"
                 onClick={onPreviewCv}
                 data-hero-cv-preview="true"
-                title={
-                  locale === "ar"
-                    ? "معاينة السيرة الذاتية واختيار اللغة"
-                    : "Preview CV & Choose Language"
-                }
-                aria-label={
-                  locale === "ar"
-                    ? "معاينة السيرة الذاتية واختيار اللغة"
-                    : "Preview CV & Choose Language"
-                }
-                className="inline-flex h-full min-h-[42px] cursor-pointer items-center gap-1 px-3 py-2 text-[11px] font-semibold text-[#2E4B7C] transition hover:bg-[#071F49] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1250C2] sm:min-h-[48px] sm:px-3.5 sm:text-xs"
+                title={locale === "ar" ? "معاينة السيرة الذاتية" : "Preview CV"}
+                aria-label={locale === "ar" ? "معاينة السيرة الذاتية" : "Preview CV"}
+                className="inline-flex h-full min-h-[46px] cursor-pointer items-center gap-1 px-2.5 py-2 text-xs font-bold text-[#2E4B7C] transition hover:bg-[#071F49] hover:text-white"
               >
                 <Eye aria-hidden="true" className="h-3.5 w-3.5" />
-                <span>{locale === "ar" ? "معاينة" : "Preview"}</span>
+                <span className="sr-only sm:not-sr-only">{locale === "ar" ? "معاينة" : "Preview"}</span>
               </button>
             </div>
           </div>
