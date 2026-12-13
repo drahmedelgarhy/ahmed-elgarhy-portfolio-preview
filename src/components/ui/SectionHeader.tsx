@@ -33,15 +33,15 @@ export function SectionHeader({
         {eyebrow && (
           <div
             className={cn(
-              "inline-flex items-center gap-2 rounded-full border border-[#DCE2EA] bg-white/80 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#071F49] shadow-xs",
-              align === "center" && "mx-auto"
+              "inline-flex items-center gap-2.5 text-xs font-extrabold tracking-[0.12em] text-[#4A6284] uppercase",
+              align === "center" && "mx-auto justify-center"
             )}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#071F49]" />
+            <span aria-hidden="true" className="h-[2px] w-6 bg-[#071F49]" />
             <span>{eyebrow}</span>
           </div>
         )}
-        <Heading className="text-2xl font-bold tracking-tight text-[#071F49] sm:text-3xl lg:text-4xl">
+        <Heading className="text-2xl font-extrabold tracking-tight text-[#071F49] sm:text-3xl lg:text-4xl">
           {title}
         </Heading>
         {subtitle && (

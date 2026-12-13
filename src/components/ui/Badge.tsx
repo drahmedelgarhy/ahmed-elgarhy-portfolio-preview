@@ -9,18 +9,18 @@ interface BadgeProps {
 
 export function Badge({ children, variant = "silver", className }: BadgeProps) {
   const styles: Record<NonNullable<BadgeProps["variant"]>, string> = {
-    navy: "bg-[#071F49] text-white border-[#071F49]",
-    silver: "bg-[#F7F8FA] text-[#17243A] border-[#DCE2EA]",
-    blue: "bg-[#6682AA]/12 text-[#0A2858] border-[#6682AA]/30",
-    success: "bg-emerald-50 text-emerald-800 border-emerald-200",
-    warning: "bg-amber-50 text-amber-800 border-amber-200",
-    danger: "bg-red-50 text-red-800 border-red-200",
+    navy: "border-s-2 border-[#071F49] ps-2 font-extrabold text-[#071F49]",
+    silver: "border-b border-[#C6D2E3] pb-0.5 font-semibold text-[#4A6284]",
+    blue: "border-s-2 border-[#071F49]/65 ps-2 font-bold text-[#071F49]",
+    success: "border-s-2 border-emerald-700 ps-2 font-bold text-emerald-800",
+    warning: "border-s-2 border-amber-700 ps-2 font-bold text-amber-800",
+    danger: "border-s-2 border-red-700 ps-2 font-bold text-red-800",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium leading-none",
+        "inline-flex items-center gap-1.5 bg-transparent text-xs leading-snug tracking-wide",
         styles[variant],
         className
       )}

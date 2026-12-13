@@ -378,9 +378,10 @@ export function CvPreviewModal({
                   </div>
 
                   <div className="flex-1 space-y-2 text-center sm:text-start">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8FAEE4]/45 bg-white/10 px-3 py-1 text-[11px] font-bold text-[#DCE8FF]">
+                    <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-wider text-[#DCE8FF]">
+                      <span aria-hidden="true" className="h-[2px] w-5 bg-[#8FAEE4]" />
                       <span>{cv.yearsBadge}</span>
-                    </span>
+                    </div>
 
                     <div>
                       <h3 className="text-2xl font-extrabold sm:text-3xl">{cv.namePrimary}</h3>
@@ -491,7 +492,7 @@ export function CvPreviewModal({
                             {exp.organization} • {exp.categoryLabel}
                           </p>
                         </div>
-                        <span className="rounded-full border border-[#CBD7EA] bg-[#EEF3FA] px-3 py-0.5 text-[11px] font-bold text-[#071F49]">
+                        <span className="text-[11px] font-bold text-[#4A6284]">
                           {exp.period}
                         </span>
                       </div>
@@ -573,7 +574,7 @@ export function CvPreviewModal({
                       <div key={proj.id} className="rounded-xl border border-[#CBD7EA] bg-white p-4 space-y-1.5">
                         <div className="flex items-center justify-between gap-2">
                           <h5 className="text-sm font-bold text-[#071F49]">{proj.title}</h5>
-                          <span className="rounded-full bg-[#EEF3FA] px-2 py-0.5 text-[10px] font-bold text-[#1250C2]">
+                          <span className="text-[10.5px] font-bold text-[#4A6284]">
                             {proj.category}
                           </span>
                         </div>
@@ -660,8 +661,8 @@ export function CvPreviewModal({
 
               {/* 7. Tools & Tech Stack */}
               <section className="space-y-3">
-                <div className="flex items-center gap-2 border-b-2 border-[#1250C2]/25 pb-2">
-                  <Wrench className="h-4 w-4 text-[#1250C2]" />
+                <div className="flex items-center gap-2 border-b-2 border-[#071F49]/20 pb-2">
+                  <Wrench className="h-4 w-4 text-[#071F49]" />
                   <h4 className="text-base font-extrabold text-[#071F49]">
                     {isRtl ? "06 — الأدوات والتقنيات المستخدمة" : "06 — Tools & Technology Stack"}
                   </h4>
@@ -669,17 +670,10 @@ export function CvPreviewModal({
                 <div className="grid gap-3 md:grid-cols-2">
                   {cv.toolGroups.map((grp) => (
                     <div key={grp.id} className="rounded-xl border border-[#CBD7EA] bg-white p-3.5">
-                      <div className="mb-2 text-xs font-extrabold text-[#1250C2]">{grp.title}</div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {grp.items.map((tool) => (
-                          <span
-                            key={tool}
-                            className="rounded-md border border-[#CBD7EA] bg-[#EEF3FA] px-2 py-0.5 text-[11px] font-semibold text-[#071F49]"
-                          >
-                            {tool}
-                          </span>
-                        ))}
-                      </div>
+                      <div className="mb-2 text-xs font-extrabold text-[#071F49]">{grp.title}</div>
+                      <p className="text-[11.5px] font-medium leading-relaxed text-[#3B5172]">
+                        {grp.items.join("  ·  ")}
+                      </p>
                     </div>
                   ))}
                 </div>

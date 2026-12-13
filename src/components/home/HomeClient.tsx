@@ -50,6 +50,7 @@ import type {
   TrainingProgram,
 } from "@/types/ecosystem";
 import { ExecutiveHero } from "./ExecutiveHero";
+import { ExpertiseCard3D } from "../expertise/ExpertiseCard3D";
 import { Badge } from "../ui/Badge";
 import { Button } from "../ui/Button";
 import { EmptyState } from "../ui/EmptyState";
@@ -183,35 +184,9 @@ export function HomeClient() {
           }
         />
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {expertise.map((item) => (
-            <Link key={item.id} href={`/expertise/${item.slug}`} className="group">
-              <GlassCard interactive className="flex h-full flex-col justify-between gap-4">
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#071F49]/6 text-xs font-bold text-[#071F49]">
-                      {String(item.order).padStart(2, "0")}
-                    </span>
-                    <DirectionalArrow className="h-4 w-4 text-[#6682AA] transition group-hover:text-[#071F49]" />
-                  </div>
-                  <h3 className="text-base font-bold text-[#071F49]">{tText(item.title)}</h3>
-                  <p className="text-xs leading-relaxed text-[#17243A]/75 line-clamp-3">
-                    {tText(item.tagline)}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5 border-t border-[#DCE2EA]/70 pt-3">
-                  {item.tools.slice(0, 3).map((tool) => (
-                    <span
-                      key={tool}
-                      className="rounded-md bg-[#F7F8FA] px-2 py-0.5 text-[11px] font-medium text-[#6682AA]"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </GlassCard>
-            </Link>
+            <ExpertiseCard3D key={item.id} item={item} locale={locale} />
           ))}
         </div>
       </section>
@@ -530,8 +505,8 @@ export function HomeClient() {
         <div className="relative overflow-hidden rounded-3xl bg-[#071F49] p-8 text-white shadow-xl sm:p-12">
           <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-8">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold">
-                <Award className="h-3.5 w-3.5" />
+              <div className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.12em] text-white/80 uppercase">
+                <span aria-hidden="true" className="h-[2px] w-6 bg-white/75" />
                 <span>{dict.home.ctaEyebrow}</span>
               </div>
               <h2 className="text-2xl font-extrabold sm:text-4xl">{dict.home.ctaTitle}</h2>

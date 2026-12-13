@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Code2, Cpu, Layers, Palette, Server, TrendingUp, Users } from "lucide-react";
+import { Code2, Layers, Palette, Server, TrendingUp, Users } from "lucide-react";
 import { DEFAULT_OWNER_PROFILE, DEFAULT_SKILLS } from "@/data/verified-content";
 import { useLocale } from "@/i18n/LocaleContext";
 import { getPublicProfile, getPublishedSkills } from "@/lib/firebase/firestore-service";
@@ -19,7 +19,7 @@ const SKILL_CATEGORIES: { key: "all" | SkillCategory; icon: React.ComponentType<
   { key: "design", icon: Palette },
   { key: "creative", icon: Layers },
   { key: "infrastructure", icon: Server },
-  { key: "ai-automation", icon: Cpu },
+  { key: "ai-automation", icon: Layers },
 ];
 
 export default function SkillsPage() {
