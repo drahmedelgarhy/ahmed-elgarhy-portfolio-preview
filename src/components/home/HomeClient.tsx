@@ -51,6 +51,7 @@ import type {
 } from "@/types/ecosystem";
 import { ExecutiveHero } from "./ExecutiveHero";
 import { ExpertiseCard3D } from "../expertise/ExpertiseCard3D";
+import { ExperienceCard3D } from "../experience/ExperienceCard3D";
 import { Badge } from "../ui/Badge";
 import { Button } from "../ui/Button";
 import { EmptyState } from "../ui/EmptyState";
@@ -206,26 +207,16 @@ export function HomeClient() {
           }
         />
 
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {experiences.slice(0, 6).map((exp) => (
-            <GlassCard key={exp.id} interactive className="flex flex-col justify-between gap-4">
-              <div className="space-y-2.5">
-                <Badge variant="blue">
-                  {dict.experienceCategories[exp.category] || exp.category}
-                </Badge>
-                <h3 className="text-lg font-bold text-[#071F49]">{tText(exp.title)}</h3>
-                <p className="text-xs font-semibold text-[#6682AA]">{tText(exp.organization)}</p>
-                <p className="text-sm leading-relaxed text-[#17243A]/80">{tText(exp.summary)}</p>
-              </div>
-              <ul className="space-y-1.5 border-t border-[#DCE2EA]/80 pt-3 text-xs text-[#17243A]/75">
-                {tList(exp.responsibilities).slice(0, 2).map((line, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#6682AA]" />
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ul>
-            </GlassCard>
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {experiences.slice(0, 6).map((exp, idx) => (
+            <ExperienceCard3D
+              key={exp.id}
+              exp={exp}
+              index={idx}
+              locale={locale}
+              categoryLabel={dict.experienceCategories[exp.category] || exp.category}
+              mode="compact"
+            />
           ))}
         </div>
       </section>
