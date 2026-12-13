@@ -44,7 +44,7 @@ const HERO_SERVICES: HeroServiceShortcut[] = [
     iconSrc: withBasePath("/brand/hero-icons/software.png"),
     orbitLabel: { ar: "برمجة المواقع", en: "Web Engineering" },
     pillLabel: { ar: "برمجة وتطوير المواقع", en: "Web & Systems Engineering" },
-    href: "/expertise/software-development",
+    href: "/services/web-development",
     orbitDesktop: { side: "left", insetX: "3%", top: "14%", delay: 0 },
     orbitMobile: { side: "left", row: 0 },
   },
@@ -52,8 +52,8 @@ const HERO_SERVICES: HeroServiceShortcut[] = [
     id: "design",
     iconSrc: withBasePath("/brand/hero-icons/design.png"),
     orbitLabel: { ar: "تصميم واجهات UI/UX", en: "UI/UX Design" },
-    pillLabel: { ar: "تصميم واجهات المستخدم UI/UX", en: "UI/UX Product Design" },
-    href: "/expertise/ui-ux-design",
+    pillLabel: { ar: "تصميم المواقع وواجهات UI/UX", en: "Web & UI/UX Design" },
+    href: "/services/web-design",
     orbitDesktop: { side: "right", insetX: "2%", top: "11%", delay: 0.6 },
     orbitMobile: { side: "right", row: 0 },
   },
@@ -61,17 +61,17 @@ const HERO_SERVICES: HeroServiceShortcut[] = [
     id: "marketing",
     iconSrc: withBasePath("/brand/hero-icons/marketing.png"),
     orbitLabel: { ar: "التسويق الإلكتروني", en: "Digital Marketing" },
-    pillLabel: { ar: "التسويق الرقمي وإدارة الإعلانات", en: "Digital Marketing & Ads" },
-    href: "/expertise/digital-marketing",
+    pillLabel: { ar: "التسويق الإلكتروني والتجارة الإلكترونية", en: "Digital & E-Commerce Marketing" },
+    href: "/services/digital-marketing",
     orbitDesktop: { side: "right", insetX: "0%", top: "43%", delay: 1.8 },
     orbitMobile: { side: "right", row: 1 },
   },
   {
     id: "media-buying",
     iconSrc: withBasePath("/brand/hero-icons/media-buying.png"),
-    orbitLabel: { ar: "الميديا باينج", en: "Media Buying" },
-    pillLabel: { ar: "الميديا باينج والنمو", en: "Media Buying & Growth" },
-    href: "/expertise/media-buying",
+    orbitLabel: { ar: "ميديا باينج", en: "Media Buying" },
+    pillLabel: { ar: "ميديا باينج وإدارة الإعلانات", en: "Media Buying & Paid Ads" },
+    href: "/services/media-buying",
     orbitDesktop: { side: "left", insetX: "0%", top: "44%", delay: 1.2 },
     orbitMobile: { side: "left", row: 1 },
   },
@@ -80,16 +80,16 @@ const HERO_SERVICES: HeroServiceShortcut[] = [
     iconSrc: withBasePath("/brand/hero-icons/coaching.png"),
     orbitLabel: { ar: "لايف كوتشينج", en: "Life Coaching" },
     pillLabel: { ar: "لايف كوتشينج واستشارات", en: "Life Coaching & Advisory" },
-    href: "/expertise/life-coaching",
+    href: "/services/life-coaching",
     orbitDesktop: { side: "left", insetX: "4%", top: "73%", delay: 2.4 },
     orbitMobile: { side: "left", row: 2 },
   },
   {
-    id: "ai",
+    id: "mobile-apps",
     iconSrc: withBasePath("/brand/hero-icons/ai.png"),
-    orbitLabel: { ar: "الذكاء الاصطناعي", en: "AI & Automation" },
-    pillLabel: { ar: "الذكاء الاصطناعي وحلول البيانات", en: "AI & Smart Automation" },
-    href: "/expertise/software-development",
+    orbitLabel: { ar: "برمجة التطبيقات", en: "Mobile Apps" },
+    pillLabel: { ar: "برمجة تطبيقات App Store وGoogle Play", en: "iOS, Android & AppGallery Apps" },
+    href: "/services/mobile-apps",
     orbitDesktop: { side: "right", insetX: "3%", top: "73%", delay: 3.0 },
     orbitMobile: { side: "right", row: 2 },
   },
@@ -298,18 +298,18 @@ export function ExecutiveHero({
           </div>
 
           {/* Crisp Bold 2-Line Executive Specialty Statement */}
-          <p className="mt-4 max-w-[540px] text-sm font-extrabold leading-relaxed text-[#0B224C] sm:text-base lg:text-[17px]">
+          <p className="mt-4 max-w-[560px] text-sm font-extrabold leading-relaxed text-[#0B224C] sm:text-base lg:text-[17px]">
             {locale === "ar" ? (
               <>
-                برمجة وتصميم المواقع • التسويق الإلكتروني والميديا باينج
+                برمجة وتصميم المواقع والتطبيقات • التسويق الإلكتروني والميديا باينج
                 <br />
-                لايف كوتشينج والذكاء الاصطناعي
+                التسويق العقاري، التجارة الإلكترونية، واللايف كوتشينج
               </>
             ) : (
               <>
-                Web Engineering &amp; UI/UX • Digital Marketing &amp; Media Buying
+                Web &amp; Mobile App Engineering • Digital Marketing &amp; Media Buying
                 <br />
-                Executive Life Coaching &amp; AI Solutions
+                Real Estate Marketing, E-Commerce &amp; Executive Life Coaching
               </>
             )}
           </p>

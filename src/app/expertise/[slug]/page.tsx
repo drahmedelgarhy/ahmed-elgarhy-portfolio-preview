@@ -17,10 +17,31 @@ export async function generateMetadata({
   const item = DEFAULT_EXPERTISE.find((entry) => entry.slug === slug);
   if (!item) return { title: "Expertise" };
   return {
-    title: `${item.title.ar} | ${item.title.en}`,
-    description: item.description.en,
+    title: `${item.title.ar} — أحمد الجارحي | ${item.title.en}`,
+    description: `${item.description.ar} — خدمات ${item.title.ar} في مصر والسعودية والإمارات وقطر والكويت.`,
+    keywords: [
+      item.title.ar,
+      item.title.en,
+      `${item.title.ar} مصر`,
+      `${item.title.ar} السعودية`,
+      `${item.title.ar} الإمارات`,
+      `${item.title.ar} قطر`,
+      `${item.title.ar} الكويت`,
+      "أحمد الجارحي",
+      "Ahmed Elgarhy",
+      "ميديا باينج",
+      "تسويق إلكتروني",
+    ],
     alternates: {
       canonical: `https://ahmedelgarhy.com/expertise/${item.slug}`,
+    },
+    openGraph: {
+      title: `${item.title.ar} — أحمد الجارحي | Ahmed Elgarhy`,
+      description: item.description.ar,
+      url: `https://ahmedelgarhy.com/expertise/${item.slug}`,
+      type: "website",
+      locale: "ar_EG",
+      alternateLocale: ["ar_SA", "ar_AE", "ar_QA", "ar_KW", "en_US"],
     },
   };
 }

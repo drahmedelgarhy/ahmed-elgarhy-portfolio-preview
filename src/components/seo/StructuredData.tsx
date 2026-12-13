@@ -1,34 +1,59 @@
 import React from "react";
+import { SEO_SERVICES } from "@/data/seo-services";
 
 export function PersonStructuredData() {
+  const areaServed = [
+    { "@type": "Country", name: "Egypt" },
+    { "@type": "Country", name: "Saudi Arabia" },
+    { "@type": "Country", name: "United Arab Emirates" },
+    { "@type": "Country", name: "Qatar" },
+    { "@type": "Country", name: "Kuwait" },
+    { "@type": "Country", name: "Bahrain" },
+    { "@type": "Country", name: "Oman" },
+  ];
+
   const personSchema = {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": "https://ahmedelgarhy.com/#website",
+        url: "https://ahmedelgarhy.com",
+        name: "أحمد الجارحي | Ahmed Elgarhy",
+        inLanguage: ["ar", "en"],
+        publisher: { "@id": "https://ahmedelgarhy.com/#person" },
+      },
+      {
         "@type": "Person",
         "@id": "https://ahmedelgarhy.com/#person",
         name: "Ahmed Elgarhy",
-        alternateName: "أحمد الجارحي",
+        alternateName: ["أحمد الجارحي", "د. أحمد الجارحي"],
         url: "https://ahmedelgarhy.com",
         image: "https://ahmedelgarhy.com/images/ahmed-portrait-standing.jpg",
-        jobTitle: "Marketing Director, Full-Stack Software Engineer, UI/UX Designer & Certified Trainer",
+        jobTitle:
+          "خبير ميديا باينج، مدير تسويق إلكتروني وعقاري، مهندس برمجة مواقع وتطبيقات موبايل ومصمم UI/UX",
         description:
-          "Strategic Marketing Leader, Business Development Executive, Full-Stack Engineer, UI/UX Designer, Certified Life Coach & TOT Trainer with 15 years of multidisciplinary experience.",
+          "أحمد الجارحي — خبرة 15 عامًا في الميديا باينج (Media Buying)، التسويق الإلكتروني، التسويق العقاري، التجارة الإلكترونية، تصميم وبرمجة المواقع وتطبيقات الموبايل (App Store وGoogle Play وAppGallery) في مصر والسعودية والإمارات وقطر والكويت.",
         knowsAbout: [
+          "ميديا باينج",
+          "Media Buying",
+          "تسويق إلكتروني",
+          "مسوق إلكتروني",
+          "تسويق عقاري",
+          "مسوق عقاري",
+          "التجارة الإلكترونية",
+          "تصميم المواقع",
+          "برمجة المواقع",
+          "برمجة تطبيقات الموبايل",
+          "App Store",
+          "Google Play",
+          "Huawei AppGallery",
           "Marketing Management",
           "Digital Marketing",
           "Real Estate Marketing",
-          "Media Buying",
-          "Business Development",
-          "Team Leadership",
-          "Software Development",
-          "Next.js",
-          "TypeScript",
-          "Firebase",
+          "E-Commerce Growth",
+          "Full-Stack Software Development",
           "UI/UX Design",
-          "Graphic Design",
-          "Photography",
-          "Video Production",
           "Life Coaching",
           "TOT Training",
         ],
@@ -49,20 +74,35 @@ export function PersonStructuredData() {
       {
         "@type": "ProfessionalService",
         "@id": "https://ahmedelgarhy.com/#service",
-        name: "Ahmed Elgarhy — Digital Ecosystem & Advisory",
+        name: "أحمد الجارحي — خدمات الميديا باينج والتسويق الإلكتروني وبرمجة المواقع والتطبيقات",
+        alternateName: "Ahmed Elgarhy — Digital Growth, Web & Mobile Engineering",
         url: "https://ahmedelgarhy.com",
         logo: "https://ahmedelgarhy.com/brand/ae-infinity.png",
-        founder: {
-          "@id": "https://ahmedelgarhy.com/#person",
-        },
+        founder: { "@id": "https://ahmedelgarhy.com/#person" },
+        areaServed,
         serviceType: [
-          "Marketing Management",
-          "Real Estate Marketing",
-          "Media Buying",
-          "Software Development",
-          "UI/UX & Brand Design",
-          "Corporate Training & Coaching",
+          "ميديا باينج وإدارة الإعلانات المموّلة",
+          "التسويق الإلكتروني والتجارة الإلكترونية",
+          "التسويق العقاري",
+          "تصميم المواقع وواجهات المستخدم UI/UX",
+          "برمجة المواقع والأنظمة السحابية",
+          "برمجة تطبيقات الموبايل (App Store وGoogle Play وAppGallery)",
+          "اللايف كوتشينج والتدريب القيادي TOT",
         ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Commercial Services — Egypt & GCC",
+          itemListElement: SEO_SERVICES.map((svc, idx) => ({
+            "@type": "Offer",
+            position: idx + 1,
+            itemOffered: {
+              "@type": "Service",
+              name: svc.h1.ar,
+              url: `https://ahmedelgarhy.com/services/${svc.slug}`,
+              description: svc.metaDescription.ar,
+            },
+          })),
+        },
       },
     ],
   };

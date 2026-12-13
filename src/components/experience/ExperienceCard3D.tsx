@@ -46,7 +46,6 @@ export function ExperienceCard3D({
       ? exp.industries.ar
       : exp.industries.en
     : [];
-  const orderLabel = String(index + 1).padStart(2, "0");
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "touch" || !cardRef.current) return;
@@ -107,46 +106,36 @@ export function ExperienceCard3D({
 
         {/* Top Architectural Identity Row */}
         <div className="relative z-10 space-y-4">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3.5 min-w-0">
-              {/* Floating Sculpted 3D Platinum Icon */}
-              <div
-                style={{ transform: "translateZ(34px)" }}
-                className="relative flex h-16 w-16 shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0.5 rounded-full border border-[#C6D3E6]/75"
-                />
-                <img
-                  src={iconPath}
-                  alt={categoryLabel}
-                  loading="lazy"
-                  className="relative z-10 h-14 w-14 object-contain drop-shadow-[0_12px_16px_rgba(7,31,73,0.24)]"
-                />
-              </div>
-
-              <div className="min-w-0 space-y-1">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-extrabold tracking-wide text-[#071F49]">
-                  <span>{categoryLabel}</span>
-                  {period && (
-                    <>
-                      <span aria-hidden="true" className="text-[#9DB2CF]">·</span>
-                      <span className="font-semibold text-[#5B7294]">{period}</span>
-                    </>
-                  )}
-                </div>
-                <p className="text-xs font-semibold text-[#4A6284]">{organization}</p>
-              </div>
+          <div className="flex items-center gap-3.5 min-w-0">
+            {/* Floating Sculpted 3D Platinum Icon */}
+            <div
+              style={{ transform: "translateZ(34px)" }}
+              className="relative flex h-16 w-16 shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0.5 rounded-full border border-[#C6D3E6]/75"
+              />
+              <img
+                src={iconPath}
+                alt={categoryLabel}
+                loading="lazy"
+                className="relative z-10 h-14 w-14 object-contain drop-shadow-[0_12px_16px_rgba(7,31,73,0.24)]"
+              />
             </div>
 
-            {/* Dimensional Etched Milestone Numeral */}
-            <span
-              dir="ltr"
-              className="shrink-0 font-mono text-2xl font-black leading-none tracking-tight text-[#D5DFEE] transition-colors duration-300 group-hover:text-[#071F49]"
-            >
-              {orderLabel}
-            </span>
+            <div className="min-w-0 space-y-1">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-extrabold tracking-wide text-[#071F49]">
+                <span>{categoryLabel}</span>
+                {period && (
+                  <>
+                    <span aria-hidden="true" className="text-[#9DB2CF]">·</span>
+                    <span className="font-semibold text-[#5B7294]">{period}</span>
+                  </>
+                )}
+              </div>
+              <p className="text-xs font-semibold text-[#4A6284]">{organization}</p>
+            </div>
           </div>
 
           {/* Authoritative Role Title & Executive Summary */}

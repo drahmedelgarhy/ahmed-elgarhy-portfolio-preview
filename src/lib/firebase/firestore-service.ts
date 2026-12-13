@@ -830,7 +830,7 @@ export async function syncVerifiedContentToFirestore(actor: { uid: string; email
   const defaultCategories: CategoryItem[] = [
     { id: "cat-real-estate", scope: "portfolio", slug: "real-estate", name: { ar: "العقارات", en: "Real Estate" }, order: 1 },
     { id: "cat-marketing", scope: "portfolio", slug: "marketing-campaigns", name: { ar: "الحملات التسويقية", en: "Marketing Campaigns" }, order: 2 },
-    { id: "cat-media-buying", scope: "portfolio", slug: "media-buying", name: { ar: "شراء الإعلانات", en: "Media Buying" }, order: 3 },
+    { id: "cat-media-buying", scope: "portfolio", slug: "media-buying", name: { ar: "ميديا باينج", en: "Media Buying" }, order: 3 },
     { id: "cat-branding", scope: "portfolio", slug: "branding-graphic-design", name: { ar: "الهوية والتصميم", en: "Branding & Graphic Design" }, order: 4 },
     { id: "cat-web", scope: "portfolio", slug: "web-development", name: { ar: "تطوير الويب", en: "Web Development" }, order: 5 },
     { id: "cat-mobile", scope: "portfolio", slug: "mobile-applications", name: { ar: "تطبيقات الموبايل", en: "Mobile Applications" }, order: 6 },

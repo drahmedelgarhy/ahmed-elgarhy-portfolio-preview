@@ -44,7 +44,6 @@ export function ExpertiseCard3D({
   const title = locale === "ar" ? item.title.ar : item.title.en;
   const tagline = locale === "ar" ? item.tagline.ar : item.tagline.en;
   const description = locale === "ar" ? item.description.ar : item.description.en;
-  const orderLabel = String(item.order).padStart(2, "0");
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "touch" || !cardRef.current) return;
@@ -109,7 +108,7 @@ export function ExpertiseCard3D({
           className="pointer-events-none absolute inset-0"
         />
 
-        {/* Top 3D Stage: Sculpted Floating 3D Icon + Dimensional Etched Numeral */}
+        {/* Top 3D Stage: Sculpted Floating 3D Icon + Directional Arrow */}
         <div className="relative z-10 space-y-4">
           <div className="flex items-start justify-between gap-3">
             {/* Floating 3D Sculpted Icon Pedestal */}
@@ -130,18 +129,10 @@ export function ExpertiseCard3D({
               />
             </div>
 
-            {/* Dimensional Etched Numeral + Hover Arrow (Zero Colored Boxes) */}
-            <div className="flex flex-col items-end gap-2">
-              <span
-                dir="ltr"
-                className="font-mono text-2xl font-black leading-none tracking-tight text-[#D5DFEE] transition-colors duration-300 group-hover:text-[#071F49]"
-              >
-                {orderLabel}
-              </span>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D4DFEE] bg-white text-[#4A6284] transition-all duration-300 group-hover:border-[#071F49] group-hover:bg-[#071F49] group-hover:text-white">
-                <DirectionalArrow className="h-3.5 w-3.5" />
-              </span>
-            </div>
+            {/* Clean Hover Arrow */}
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D4DFEE] bg-white text-[#4A6284] transition-all duration-300 group-hover:border-[#071F49] group-hover:bg-[#071F49] group-hover:text-white">
+              <DirectionalArrow className="h-3.5 w-3.5" />
+            </span>
           </div>
 
           {/* Crisp Executive Typography */}

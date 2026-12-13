@@ -38,16 +38,27 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ahmedelgarhy.com"),
   title: {
-    default: "أحمد الجارحي | Ahmed Elgarhy — المنصة التنفيذية الشاملة",
+    default:
+      "أحمد الجارحي | خبير ميديا باينج، تسويق إلكتروني وعقاري، تصميم وبرمجة المواقع والتطبيقات",
     template: "%s | أحمد الجارحي — Ahmed Elgarhy",
   },
   description:
-    "المنصة الرسمية لأحمد الجارحي: 15 عامًا من الخبرة في إدارة التسويق، التسويق العقاري، Media Buying، تطوير الأعمال، البرمجة Full-Stack، تصميم UI/UX، والتدريب المعتمد.",
+    "أحمد الجارحي — خبرة 15 عامًا في الميديا باينج (Media Buying)، التسويق الإلكتروني والتجارة الإلكترونية، التسويق العقاري، تصميم وبرمجة المواقع وتطبيقات الموبايل (App Store وGoogle Play وAppGallery) في مصر والسعودية والإمارات وقطر والكويت.",
   keywords: [
     "أحمد الجارحي",
     "Ahmed Elgarhy",
-    "مدير تسويق",
-    "التسويق العقاري",
+    "ميديا باينج",
+    "خبير ميديا باينج",
+    "تسويق الكتروني",
+    "مسوق الكتروني",
+    "تسويق عقاري",
+    "مسوق عقاري",
+    "التجارة الالكترونية",
+    "تصميم المواقع",
+    "برمجة المواقع",
+    "برمجة تطبيقات",
+    "برمجة تطبيق App Store و Google Play و AppGallery",
+    "ميديا باينج مصر والسعودية والإمارات وقطر والكويت",
     "Media Buying",
     "Full-Stack Engineer",
     "UI/UX Designer",
@@ -61,26 +72,27 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ar_EG",
-    alternateLocale: "en_US",
+    alternateLocale: ["ar_SA", "ar_AE", "ar_QA", "ar_KW", "en_US"],
     url: "https://ahmedelgarhy.com",
     siteName: "Ahmed Elgarhy | أحمد الجارحي",
-    title: "أحمد الجارحي | Ahmed Elgarhy — Strategic Marketing, Software & Design Ecosystem",
+    title:
+      "أحمد الجارحي | خبير ميديا باينج، تسويق إلكتروني وعقاري، تصميم وبرمجة المواقع والتطبيقات",
     description:
-      "أجمع بين التفكير الاستراتيجي والإبداع والتنفيذ التقني لتحويل الأفكار إلى نتائج ومشروعات حقيقية.",
+      "خدمات الميديا باينج، التسويق الإلكتروني والتجارة الإلكترونية، التسويق العقاري، وتصميم وبرمجة المواقع وتطبيقات App Store وGoogle Play وAppGallery في مصر والسعودية والإمارات وقطر والكويت.",
     images: [
       {
         url: withBasePath("/images/ahmed-portrait-executive.jpg"),
         width: 1024,
         height: 682,
-        alt: "Ahmed Elgarhy — Official Executive Portrait",
+        alt: "Ahmed Elgarhy — خبير ميديا باينج وتسويق إلكتروني وبرمجة مواقع وتطبيقات",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "أحمد الجارحي | Ahmed Elgarhy",
+    title: "أحمد الجارحي | ميديا باينج، تسويق إلكتروني، برمجة المواقع والتطبيقات",
     description:
-      "15 Years of Multidisciplinary Leadership across Marketing, Software Engineering, Design & Training.",
+      "خبرة 15 عامًا في الميديا باينج، التسويق العقاري والتجارة الإلكترونية، وتصميم وبرمجة المواقع وتطبيقات App Store وGoogle Play وAppGallery في مصر والخليج.",
     images: [withBasePath("/images/ahmed-portrait-executive.jpg")],
   },
   appleWebApp: {

@@ -65,12 +65,13 @@ export default function ExperiencePage() {
       </div>
 
       {/* 3D Architectural Career Timeline */}
-      <div className="relative space-y-7 before:absolute before:inset-y-2 before:start-5 before:w-px before:bg-[#C8D4E6] sm:before:start-7">
+      <div className="relative space-y-7 before:absolute before:inset-y-2 before:start-4 before:w-px before:bg-[#C8D4E6] sm:before:start-6">
         {filtered.map((exp, index) => (
-          <div key={exp.id} className="relative ps-12 sm:ps-16">
-            <div className="absolute start-2 top-7 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#071F49] font-mono text-xs font-bold text-white shadow sm:start-3.5">
-              {index + 1}
-            </div>
+          <div key={exp.id} className="relative ps-10 sm:ps-14">
+            <div
+              aria-hidden="true"
+              className="absolute start-[10px] top-8 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#071F49] shadow sm:start-[18px]"
+            />
             <ExperienceCard3D
               exp={exp}
               index={index}

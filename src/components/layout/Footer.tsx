@@ -27,7 +27,7 @@ export function Footer() {
   return (
     <footer className="mt-20 border-t border-[#DCE2EA] bg-white/90 pb-20 md:pb-8">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="space-y-4">
             <div dir="ltr" className="flex items-center gap-3">
               <BrandLogo size="md" src={settings.logoUrl || "/brand/ae-infinity.png"} />
@@ -38,12 +38,62 @@ export function Footer() {
             </div>
             <p className="text-sm leading-relaxed text-[#17243A]/75">
               {locale === "ar"
-                ? "أجمع بين التفكير الاستراتيجي والإبداع والتنفيذ التقني لتحويل الأفكار إلى نتائج ومشروعات حقيقية."
-                : "Combining strategic thinking, creative direction, and technical execution to transform ideas into measurable ventures."}
+                ? "خبير ميديا باينج، تسويق إلكتروني وعقاري، تجارة إلكترونية، تصميم وبرمجة مواقع وتطبيقات App Store و Google Play و AppGallery في مصر والسعودية والإمارات وقطر والكويت."
+                : "Executive Media Buying, Digital & Real Estate Marketing, E-Commerce, Web Design, Web Development & Mobile Apps (App Store, Google Play, AppGallery) across Egypt, KSA, UAE, Qatar & Kuwait."}
             </p>
             {settings.location && (
               <p className="text-xs font-medium text-[#6682AA]">{tText(settings.location)}</p>
             )}
+          </div>
+
+          <div>
+            <h3 className="mb-3 text-sm font-bold text-[#071F49]">
+              <Link href="/services" className="hover:text-[#1250C2]">
+                {locale === "ar" ? "الخدمات الأساسية" : "Core Services"}
+              </Link>
+            </h3>
+            <ul className="space-y-2 text-sm text-[#17243A]/80">
+              <li>
+                <Link href="/services/media-buying" className="hover:text-[#071F49]">
+                  {locale === "ar" ? "خبير ميديا باينج" : "Media Buying"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/digital-marketing" className="hover:text-[#071F49]">
+                  {locale === "ar" ? "التسويق الإلكتروني" : "Digital Marketing"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/real-estate-marketing" className="hover:text-[#071F49]">
+                  {locale === "ar" ? "التسويق العقاري" : "Real Estate Marketing"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/ecommerce" className="hover:text-[#071F49]">
+                  {locale === "ar" ? "التجارة الإلكترونية" : "E-Commerce Growth"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/web-design" className="hover:text-[#071F49]">
+                  {locale === "ar" ? "تصميم المواقع" : "Web Design"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/web-development" className="hover:text-[#071F49]">
+                  {locale === "ar" ? "برمجة المواقع" : "Web Development"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/mobile-apps" className="hover:text-[#071F49]">
+                  {locale === "ar" ? "برمجة تطبيقات الجوال" : "Mobile App Development"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/life-coaching" className="hover:text-[#071F49]">
+                  {locale === "ar" ? "لايف كوتشينج تنفيذي" : "Executive Life Coaching"}
+                </Link>
+              </li>
+            </ul>
           </div>
 
           <div>

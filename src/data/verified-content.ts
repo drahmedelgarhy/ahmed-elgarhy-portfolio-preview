@@ -213,24 +213,24 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: "exp-media-buying",
-    title: { ar: "قيادة شراء المساحات الإعلانية وإدارة الأداء", en: "Media Buying & Performance Growth Lead" },
-    organization: { ar: "حملات رقمية متعددة المنصات", en: "Cross-Platform Digital Acquisition" },
+    title: { ar: "خبير ميديا باينج وإدارة الإعلانات المموّلة (Media Buying)", en: "Media Buying & Performance Growth Lead" },
+    organization: { ar: "حملات ميديا باينج في مصر والسعودية والإمارات وقطر والكويت", en: "Cross-Platform Digital Acquisition — Egypt & GCC" },
     period: { ar: "خبرة مستمرة", en: "Continuous Practice" },
     category: "media-buying",
     summary: {
-      ar: "تخطيط وتنفيذ حملات الإعلانات المدفوعة وتحليل قمع المبيعات واختبار الرسائل الإبداعية لرفع كفاءة الإنفاق الإعلاني في قطاعات متنوعة.",
-      en: "Planned and optimized paid media budgets across digital channels, applying funnel telemetry and creative testing to scale conversions.",
+      ar: "تخطيط وتنفيذ حملات ميديا باينج (Media Buying) المدفوعة على Meta و Google و TikTok و Snapchat، وتحليل قمع المبيعات لرفع العائد وتقليل تكلفة الاستحواذ في مصر والخليج.",
+      en: "Planned and optimized paid media buying budgets across Egypt, KSA, UAE, Qatar, and Kuwait, applying funnel telemetry and creative testing to scale conversions.",
     },
     responsibilities: {
       ar: [
-        "إدارة الميزانيات الإعلانية وتوزيعها حسب الأداء الفعلي",
-        "تطوير هيكل الاستهداف وإعادة الاستهداف (Retargeting)",
-        "بناء تقارير الأداء والربط التحليلي لقرارات التوسع",
+        "إدارة ميزانيات الميديا باينج وتوزيعها حسب العائد الفعلي (ROAS)",
+        "تطوير هيكل الاستهداف وإعادة الاستهداف (Retargeting) وربط Pixel و CAPI",
+        "بناء تقارير الأداء والربط التحليلي لقرارات التوسع والمبيعات",
       ],
       en: [
-        "Managed multi-tier ad budgets and dynamic channel allocation",
-        "Engineered full-funnel targeting and retargeting architectures",
-        "Built performance dashboards translating ad spend into business decisions",
+        "Managed multi-tier media buying budgets and dynamic channel allocation",
+        "Engineered full-funnel targeting, retargeting, and Pixel/CAPI attribution",
+        "Built performance dashboards translating ad spend into measurable revenue",
       ],
     },
     order: 3,
@@ -273,9 +273,9 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
     },
     responsibilities: {
       ar: [
-        "تطوير تطبيقات حديثة باستخدام Next.js وReact وTypeScript وNode.js وLaravel",
-        "تصميم قواعد البيانات والأمان السحابي عبر Firebase وPostgreSQL وMySQL وMongoDB",
-        "تجهيز تطبيقات الهواتف الذكية وإدارة الخوادم عبر Docker وLinux VPS",
+        "تطوير تطبيقات حديثة باستخدام Next.js و React و TypeScript و Node.js و Laravel",
+        "تصميم قواعد البيانات والأمان السحابي عبر Firebase و PostgreSQL و MySQL و MongoDB",
+        "تجهيز تطبيقات الهواتف الذكية وإدارة الخوادم عبر Docker و Linux VPS",
       ],
       en: [
         "Engineered scalable platforms using Next.js, React, TypeScript, Node.js, and Laravel",
@@ -299,7 +299,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
     responsibilities: {
       ar: [
         "تصميم تجارب المستخدم والنماذج التفاعلية عبر Figma",
-        "إنتاج الهويات والمطبوعات والإعلانات عبر Photoshop وIllustrator",
+        "إنتاج الهويات والمطبوعات والإعلانات عبر Photoshop و Illustrator",
         "التصوير الفوتوغرافي والمونتاج الاحترافي عبر Adobe Premiere Pro",
       ],
       en: [
@@ -342,24 +342,24 @@ export const DEFAULT_EXPERTISE: ExpertiseItem[] = [
   {
     id: "digital-marketing",
     slug: "digital-marketing",
-    title: { ar: "التسويق والتسويق الإلكتروني", en: "Marketing & Digital Marketing" },
-    tagline: { ar: "منظومات نمو متكاملة تربط التموضع بالتحويل الفعلي", en: "Integrated growth architectures connecting positioning to measurable conversion" },
+    title: { ar: "التسويق الإلكتروني والتجارة الإلكترونية", en: "Digital Marketing & E-Commerce Growth" },
+    tagline: { ar: "مسوق إلكتروني وخبير نمو متاجر وشركات في مصر والسعودية والإمارات وقطر والكويت", en: "Integrated digital marketing & e-commerce growth across Egypt & GCC" },
     description: {
-      ar: "بناء استراتيجيات التسويق الشاملة والرقمية عبر تحليل السوق، صياغة الرسالة البيعية، إدارة القنوات الرقمية، وتحويل الزيارات إلى عملاء فعليين.",
-      en: "Designing comprehensive offline and digital marketing strategies anchored in market research, clear positioning, funnel engineering, and measurable revenue outcomes.",
+      ar: "خدمات التسويق الإلكتروني المتكامل والتجارة الإلكترونية للشركات والمتاجر في مصر والسعودية والإمارات وقطر والكويت؛ عبر تحليل السوق، صياغة الرسالة البيعية، إدارة القنوات الرقمية، وتحويل الزيارات إلى مبيعات فعلية.",
+      en: "Comprehensive digital marketing and e-commerce growth strategies across Egypt, Saudi Arabia, UAE, Qatar, and Kuwait—uniting market research, positioning, funnel engineering, and revenue.",
     },
     skills: {
-      ar: ["استراتيجية العلامة التجارية", "تحليل السوق والمنافسين", "هندسة قمع المبيعات", "التسويق بالمحتوى والسيو"],
-      en: ["Brand Positioning", "Market & Competitor Intelligence", "Funnel Architecture", "Content & Search Strategy"],
+      ar: ["التسويق الإلكتروني ونمو التجارة الإلكترونية", "تحليل السوق والمنافسين في مصر والخليج", "هندسة قمع المبيعات والتحويل (CRO)", "السيو (SEO) والتسويق بالمحتوى"],
+      en: ["Digital & E-Commerce Marketing", "MENA & GCC Market Intelligence", "Funnel & Conversion Architecture", "SEO & Content Growth Strategy"],
     },
     services: {
-      ar: ["بناء خطط التسويق السنوية", "هيكلة التحول التسويقي الرقمي", "استشارات النمو والمبيعات"],
-      en: ["Annual Marketing Blueprints", "Digital Transformation Roadmaps", "Growth & Revenue Advisory"],
+      ar: ["إدارة التسويق الإلكتروني الشامل للشركات", "تطوير ونمو مبيعات التجارة الإلكترونية والمتاجر", "استشارات مسوق إلكتروني وبناء خطط النمو السنوية"],
+      en: ["Full-Scale Digital Marketing Management", "E-Commerce Store Growth & Scaling", "Executive Marketing Strategy & Audits"],
     },
     tools: ["GA4", "Google Tag Manager", "Search Console", "CRM Pipelines", "Meta & Google Ecosystems"],
     practicalExperience: {
-      ar: "15 عامًا من الخبرة العملية في إدارة التسويق لعدة شركات وقطاعات تجارية متعددة مع تركيز مباشر على العائد البيعي.",
-      en: "15 years leading marketing operations for diverse companies with direct accountability for commercial outcomes.",
+      ar: "15 عامًا من الخبرة العملية كمدير تسويق ومسوق إلكتروني لعدة شركات ومتاجر إلكترونية في مصر والخليج مع تركيز مباشر على العائد البيعي.",
+      en: "15 years leading digital marketing and e-commerce operations across Egypt and GCC markets with direct accountability for revenue.",
     },
     relatedProjectCategories: ["marketing-campaigns", "branding-graphic-design"],
     order: 1,
@@ -368,23 +368,23 @@ export const DEFAULT_EXPERTISE: ExpertiseItem[] = [
   {
     id: "real-estate-marketing",
     slug: "real-estate-marketing",
-    title: { ar: "التسويق العقاري", en: "Real Estate Marketing" },
-    tagline: { ar: "جذب المشترين والمستثمرين المؤهلين للمشروعات العقارية", en: "Attracting qualified buyers and investors for high-value real estate projects" },
+    title: { ar: "التسويق العقاري — مسوق عقاري محترف", en: "Real Estate Marketing Specialist" },
+    tagline: { ar: "جذب المشترين والمستثمرين العقاريين في مصر والسعودية والإمارات وقطر والكويت", en: "Attracting qualified property buyers and investors across Egypt & GCC" },
     description: {
-      ar: "تخطيط وتنفيذ حملات التسويق العقاري للمطورين وشركات التسويق العقاري، مع تركيز دقيق على جودة العميل المحتمل وتكلفة الاستحواذ.",
-      en: "Strategic campaign architecture for property developers and brokerages, optimizing lead quality, buyer trust, and cost per qualified inquiry.",
+      ar: "تخطيط وتنفيذ حملات التسويق العقاري للمطورين العقاريين وشركات الوساطة في مصر والسعودية والإمارات وقطر والكويت، مع تركيز دقيق على جودة العميل المحتمل (SQL) وتكلفة الاستحواذ وإغلاق العقود.",
+      en: "Strategic real estate marketing for property developers and brokerages across Egypt, KSA, UAE, Qatar, and Kuwait—optimizing buyer quality and cost per qualified lead.",
     },
     skills: {
-      ar: ["استراتيجيات إطلاق المشروعات", "استهداف المستثمرين العقاريين", "تطوير صفحات الهبوط العقارية", "ربط الحملات بنظم CRM"],
-      en: ["Project Launch Strategy", "Investor & Buyer Targeting", "High-Converting Property Landing Pages", "CRM Lead Routing"],
+      ar: ["استراتيجيات إطلاق المشروعات العقارية", "استهداف المستثمرين العقاريين في مصر والخليج", "تطوير صفحات الهبوط العقارية عالية التحويل", "ربط الحملات العقارية بنظم CRM وواتساب"],
+      en: ["Property Project Launch Strategy", "Egypt & GCC Investor Targeting", "High-Converting Property Landing Pages", "CRM & WhatsApp Lead Routing"],
     },
     services: {
-      ar: ["خطط إطلاق المشروعات العقارية", "إدارة حملات توليد العملاء المحتملين", "تأهيل فرق التسويق العقاري"],
-      en: ["Property Launch Campaigns", "High-Intent Lead Acquisition", "Real Estate Marketing Team Advisory"],
+      ar: ["خطط إطلاق المشروعات السكنية والتجارية والإدارية", "إدارة حملات توليد عملاء عقاريين مؤهلين", "تأهيل وقيادة فرق التسويق العقاري"],
+      en: ["Residential & Commercial Launch Campaigns", "High-Intent Property Lead Acquisition", "Real Estate Marketing Team Advisory"],
     },
     tools: ["Meta Ads", "Google Search Ads", "CRM Systems", "WhatsApp Automation", "Landing Pages"],
     practicalExperience: {
-      ar: "خبرة مباشرة في إدارة وتطوير الحملات العقارية وتوليد فرص مبيعات عالية الجودة وربطها بأدوات المتابعة.",
+      ar: "خبرة مباشرة كمسوق عقاري ومدير تسويق في إطلاق المشروعات العقارية وجذب المستثمرين وتوليد فرص مبيعات عالية الجودة.",
       en: "Extensive direct experience scaling real estate lead pipelines and integrating campaigns with structured sales follow-up.",
     },
     relatedProjectCategories: ["real-estate", "marketing-campaigns", "media-buying"],
@@ -394,24 +394,24 @@ export const DEFAULT_EXPERTISE: ExpertiseItem[] = [
   {
     id: "media-buying",
     slug: "media-buying",
-    title: { ar: "شراء المساحات الإعلانية (Media Buying)", en: "Media Buying & Paid Acquisition" },
-    tagline: { ar: "إدارة الميزانيات الإعلانية بعقلية استثمارية دقيقة", en: "Capital-efficient paid media engineered for predictable return on ad spend" },
+    title: { ar: "ميديا باينج (Media Buying) وإدارة الإعلانات المموّلة", en: "Media Buying & Paid Acquisition" },
+    tagline: { ar: "خبير ميديا باينج لإدارة الميزانيات الإعلانية ومضاعفة العائد ROAS في مصر والخليج", en: "Capital-efficient media buying engineered for predictable ROAS across Egypt & GCC" },
     description: {
-      ar: "تخطيط وهيكلة الحملات الإعلانية المدفوعة عبر المنصات المختلفة، وإدارة الاختبارات المستمرة للرسائل والجمهور لرفع العائد وتقليل الهدر.",
-      en: "Full-funnel paid media planning, audience structuring, creative experimentation, and attribution analysis to scale profitable acquisition.",
+      ar: "خدمات ميديا باينج احترافية (Media Buying) لإدارة الحملات الإعلانية المموّلة على Meta و Google Ads و TikTok و Snapchat و YouTube في مصر والسعودية والإمارات وقطر والكويت لخفض تكلفة العميل ومضاعفة العائد الصافي.",
+      en: "Full-funnel media buying across Meta, Google Ads, TikTok, Snapchat, and YouTube for Egypt, Saudi Arabia, UAE, Qatar, and Kuwait—scaling profitable acquisition and ROAS.",
     },
     skills: {
-      ar: ["إدارة ميزانيات الإعلانات", "هيكلة حملات الأداء", "تحليل البيانات والتحويلات", "إعادة الاستهداف الذكي"],
-      en: ["Budget Governance", "Performance Campaign Architecture", "Conversion Tracking & Attribution", "Dynamic Retargeting"],
+      ar: ["ميديا باينج وإدارة الميزانيات الإعلانية", "هيكلة حملات الأداء والـ Funnels", "ربط Pixel و Conversion API و GA4", "إعادة الاستهداف الذكي واختبارات A/B"],
+      en: ["Media Buying & Budget Governance", "Performance Funnel Architecture", "Server-Side Pixel, CAPI & GA4 Tracking", "Dynamic Retargeting & Creative Testing"],
     },
     services: {
-      ar: ["إدارة الحملات الممولة", "مراجعة وتدقيق الحسابات الإعلانية", "تخطيط التوسع الإعلاني"],
-      en: ["Paid Campaign Management", "Ad Account Audits", "Acquisition Scaling Strategy"],
+      ar: ["إدارة حملات ميديا باينج كاملة على جميع المنصات", "مراجعة وتدقيق الحسابات الإعلانية لوقف الهدر", "استراتيجيات توسّع الإعلانات للتجارة الإلكترونية والعقارات"],
+      en: ["Full-Service Media Buying Management", "Ad Account Audits & Waste Elimination", "E-Commerce & Real Estate Ad Scaling"],
     },
-    tools: ["Meta Ads Manager", "Google Ads", "TikTok Ads", "GA4", "Server-Side Tracking"],
+    tools: ["Meta Ads Manager", "Google Ads", "TikTok Ads", "Snapchat Ads", "GA4 & CAPI"],
     practicalExperience: {
-      ar: "إدارة ميزانيات وحملات تسويقية متعددة في قطاعات العقارات والسيارات ومستحضرات التجميل والخدمات.",
-      en: "Managed performance budgets across real estate, automotive, cosmetics, and B2B service campaigns.",
+      ar: "إدارة ميزانيات ميديا باينج متعددة في مصر والسعودية والإمارات وقطر والكويت بقطاعات العقارات والتجارة الإلكترونية والسيارات والخدمات.",
+      en: "Managed performance media buying budgets across real estate, e-commerce, automotive, cosmetics, and B2B service campaigns.",
     },
     relatedProjectCategories: ["media-buying", "marketing-campaigns"],
     order: 3,
@@ -498,19 +498,19 @@ export const DEFAULT_EXPERTISE: ExpertiseItem[] = [
   {
     id: "software-development",
     slug: "software-development",
-    title: { ar: "البرمجة وتطوير البرمجيات", en: "Programming & Software Development" },
-    tagline: { ar: "هندسة منصات ويب وتطبيقات سحابية سريعة وآمنة", en: "Engineering fast, secure full-stack web platforms, APIs, and mobile apps" },
+    title: { ar: "برمجة المواقع وتطبيقات الموبايل (App Store • Google Play • AppGallery)", en: "Web & Mobile App Development (iOS, Android & AppGallery)" },
+    tagline: { ar: "برمجة مواقع ومنصات ومتاجر وتطبيقات هواتف ذكية في مصر والسعودية والإمارات وقطر والكويت", en: "Engineering fast full-stack web platforms and iOS/Android/AppGallery mobile apps" },
     description: {
-      ar: "تطوير الأنظمة البرمجية المتكاملة باستخدام أحدث تقنيات الويب والخوادم وقواعد البيانات وتطبيقات الموبايل مع بنية نظيفة وقابلة للتوسع.",
-      en: "Building production web applications, mobile apps, REST APIs, cloud backends, and Linux infrastructure engineered for security and scale.",
+      ar: "برمجة المواقع الإلكترونية، المتاجر الإلكترونية، منصات SaaS، وبرمجة تطبيقات الموبايل ونشرها رسميًا على App Store (أب ستور) و Google Play (جوجل بلاي) و Huawei AppGallery (أب جاليري) بأعلى معايير السرعة والأمان في مصر والخليج.",
+      en: "Production web engineering, e-commerce platforms, SaaS dashboards, and native/cross-platform mobile apps published to Apple App Store, Google Play, and Huawei AppGallery across Egypt & GCC.",
     },
     skills: {
-      ar: ["تطوير Full-Stack", "تصميم قواعد البيانات والأمان", "بناء تطبيقات الموبايل", "إدارة الخوادم والحاويات"],
-      en: ["Full-Stack Engineering", "Database & Security Architecture", "Mobile App Development", "Cloud & DevOps Infrastructure"],
+      ar: ["برمجة المواقع والأنظمة Full-Stack", "برمجة تطبيقات App Store و Google Play و AppGallery", "برمجة المتاجر الإلكترونية وبوابات الدفع", "تصميم قواعد البيانات والأمان السحابي"],
+      en: ["Full-Stack Web Engineering", "App Store, Google Play & AppGallery Mobile Apps", "E-Commerce & Payment Gateways", "Cloud Security & Database Architecture"],
     },
     services: {
-      ar: ["تطوير المنصات والأنظمة الخاصة", "تطوير تطبيقات الموبايل", "تكاملات الأتمتة والـ APIs"],
-      en: ["Custom Web Systems", "Cross-Platform Mobile Apps", "API & Workflow Integrations"],
+      ar: ["برمجة مواقع الشركات والمنصات ولوحات التحكم", "برمجة ونشر تطبيقات أندرويد وآيفون وهواوي", "تطوير متاجر التجارة الإلكترونية وربط الـ APIs"],
+      en: ["Custom Corporate Websites & SaaS Systems", "iOS, Android & Huawei AppGallery Applications", "E-Commerce Stores & Cloud Integrations"],
     },
     tools: [
       "TypeScript", "Next.js", "React", "Node.js", "Express", "Firebase",
@@ -518,8 +518,8 @@ export const DEFAULT_EXPERTISE: ExpertiseItem[] = [
       "React Native", "Flutter", "Docker", "Linux / VPS", "Git / GitHub", "REST APIs",
     ],
     practicalExperience: {
-      ar: "بناء وتشغيل منظومات رقمية متكاملة تجمع بين الواجهات الحديثة، قواعد البيانات المؤمّنة، والتكاملات السحابية.",
-      en: "Architected and delivered full-stack systems combining modern interfaces, secured cloud data layers, and production deployments.",
+      ar: "بناء وتشغيل مواقع ومنصات وتطبيقات موبايل إنتاجية تجمع بين السرعة الفائقة، قواعد البيانات المؤمّنة، والتكامل الكامل مع متاجر التطبيقات.",
+      en: "Architected and delivered full-stack web platforms and mobile apps combining modern interfaces, secured cloud data layers, and production store deployments.",
     },
     relatedProjectCategories: ["web-development", "mobile-applications", "ai-automation"],
     order: 7,
@@ -528,23 +528,23 @@ export const DEFAULT_EXPERTISE: ExpertiseItem[] = [
   {
     id: "ui-ux-design",
     slug: "ui-ux-design",
-    title: { ar: "تصميم واجهات وتجربة المستخدم (UI/UX)", en: "UI/UX Design" },
-    tagline: { ar: "تجارب رقمية مصممة لسهولة الفهم وسلاسة التحويل", en: "Human-centered interfaces designed for clarity, elegance, and conversion" },
+    title: { ar: "تصميم المواقع وواجهات المستخدم (UI/UX)", en: "Web Design & UI/UX Architecture" },
+    tagline: { ar: "تصميم مواقع إلكترونية وتطبيقات فاخرة ترفع التحويل والثقة في مصر والخليج", en: "Human-centered web & app interfaces engineered for authority and conversion" },
     description: {
-      ar: "تحليل رحلة المستخدم، بناء الهياكل المعلوماتية، وتصميم واجهات تفاعلية حديثة تراعي الهوية الفاخرة والاستخدام العملي على الموبايل والكمبيوتر.",
-      en: "Crafting information architectures, wireframes, design systems, and responsive prototypes tailored for frictionless desktop and mobile use.",
+      ar: "خدمات تصميم المواقع الإلكترونية وتجربة المستخدم (UI/UX) للشركات والمتاجر والتطبيقات في مصر والسعودية والإمارات وقطر والكويت؛ بتصاميم فاخرة متجاوبة ومهيأة للتحويل السريع وتصدّر نتائج البحث.",
+      en: "Executive web design, UI/UX systems, and mobile prototypes for companies and e-commerce brands across Egypt, KSA, UAE, Qatar, and Kuwait.",
     },
     skills: {
-      ar: ["بحث تجربة المستخدم", "بناء Design Systems", "النماذج التفاعلية", "التصميم الموجه للتحويل"],
-      en: ["UX Research & Flows", "Design Systems", "Interactive Prototyping", "Conversion-Focused UI"],
+      ar: ["تصميم المواقع الإلكترونية المتجاوبة", "تصميم واجهات تطبيقات الموبايل UI/UX", "بناء أنظمة التصميم (Design Systems)", "التصميم الموجه لرفع معدل التحويل (CRO)"],
+      en: ["Responsive Executive Web Design", "Mobile App UI/UX Prototyping", "Modular Design Systems", "Conversion-Focused UI"],
     },
     services: {
-      ar: ["تصميم واجهات المواقع والتطبيقات", "بناء أنظمة التصميم (Design Systems)", "تدقيق وتحسين تجربة المستخدم"],
-      en: ["Web & Mobile Product UI/UX", "Modular Design Systems", "UX Audits & Redesigns"],
+      ar: ["تصميم مواقع شركات وصفحات هبوط فاخرة", "تصميم واجهات المتاجر الإلكترونية وتطبيقات الموبايل", "تدقيق وإعادة تصميم المواقع لرفع المبيعات"],
+      en: ["Luxury Corporate Websites & Landing Pages", "E-Commerce & Mobile App UI/UX Design", "UX Audits & Conversion Redesigns"],
     },
     tools: ["Figma", "Adobe Photoshop", "Adobe Illustrator", "Tailwind Design Tokens"],
     practicalExperience: {
-      ar: "الدمج بين الفهم التسويقي لسلوك العميل والقدرة التقنية على ترجمة التصميم إلى كود مطابق بدقة.",
+      ar: "الدمج بين الفهم التسويقي لسلوك العميل في مصر والخليج والقدرة التقنية على تحويل تصميم الموقع إلى كود فائق السرعة.",
       en: "Uniting behavioral marketing psychology with front-end engineering precision so designs ship faithfully.",
     },
     relatedProjectCategories: ["ui-ux", "web-development", "mobile-applications"],
@@ -731,7 +731,7 @@ export const DEFAULT_SKILLS: SkillItem[] = [
   },
   {
     id: "skill-media-buying",
-    name: { ar: "شراء الإعلانات وإدارة الميزانيات (Media Buying)", en: "Media Buying & Budget Management" },
+    name: { ar: "ميديا باينج وإدارة الميزانيات الإعلانية (Media Buying)", en: "Media Buying & Budget Management" },
     category: "marketing",
     level: 95,
     description: { ar: "تحقيق أعلى عائد على الإنفاق الإعلاني عبر القنوات المدفوعة", en: "Capital-efficient paid campaigns and attribution optimization" },
@@ -950,7 +950,7 @@ export const DEFAULT_TRAINING_PROGRAMS: TrainingProgram[] = [
     format: { ar: "تطبيق عملي + دراسات حالة واقعية", en: "Hands-On Practice + Live Case Frameworks" },
     duration: { ar: "مسارات مكثفة وورش للشركات", en: "Intensive Tracks & Corporate Workshops" },
     description: {
-      ar: "برامج تعليمية متخصصة تغطي استراتيجية التسويق، التسويق العقاري، شراء الإعلانات، وتحليل الأداء بما يواكب احتياجات السوق الفعلية.",
+      ar: "برامج تعليمية متخصصة تغطي استراتيجية التسويق الإلكتروني، التسويق العقاري، الميديا باينج (Media Buying)، وتحليل الأداء بما يواكب احتياجات السوق في مصر والخليج.",
       en: "Specialized marketing courses covering strategic positioning, real estate marketing, media buying, and performance analytics.",
     },
     topics: {

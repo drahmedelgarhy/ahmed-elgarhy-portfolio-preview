@@ -52,7 +52,6 @@ export function ExpertiseDetailClient({ slug }: { slug: string }) {
         </Link>
 
         <GlassCard strong className="space-y-5 p-7 sm:p-10">
-          <Badge variant="navy">{String(item.order).padStart(2, "0")}</Badge>
           <h1 className="text-3xl font-extrabold text-[#071F49] sm:text-4xl">
             {tText(item.title)}
           </h1>

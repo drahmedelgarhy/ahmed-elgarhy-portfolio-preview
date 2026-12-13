@@ -404,17 +404,20 @@ export function HomeClient() {
       <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
         <SectionHeader eyebrow={dict.home.howIWorkEyebrow} title={dict.home.howIWorkTitle} />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {profile.howIWork.map((phase) => (
-            <GlassCard key={phase.step} strong className="space-y-3">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#071F49] text-sm font-extrabold text-white">
-                {phase.step}
-              </span>
-              <h3 className="text-base font-bold text-[#071F49]">{tText(phase.title)}</h3>
-              <p className="text-sm leading-relaxed text-[#17243A]/80">
-                {tText(phase.description)}
-              </p>
-            </GlassCard>
-          ))}
+          {profile.howIWork.map((phase, idx) => {
+            const PhaseIcon = [Briefcase, Layers, Code2, TrendingUp][idx % 4];
+            return (
+              <GlassCard key={phase.step} strong className="space-y-3">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#071F49] text-white">
+                  <PhaseIcon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="text-base font-bold text-[#071F49]">{tText(phase.title)}</h3>
+                <p className="text-sm leading-relaxed text-[#17243A]/80">
+                  {tText(phase.description)}
+                </p>
+              </GlassCard>
+            );
+          })}
         </div>
       </section>
 
