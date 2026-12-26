@@ -12,6 +12,7 @@ import {
   submitPublicInquiry,
   trackAnalyticsEvent,
 } from "@/lib/firebase/firestore-service";
+import { formatAttributionSummary, trackLeadConversion } from "@/lib/analytics/tracking";
 import type { AttachmentRecord, InquiryType, SiteSettings } from "@/types/ecosystem";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -86,6 +87,11 @@ function ContactFormInner() {
 
     setSubmitting(true);
     try {
+      const attributionSummary = formatAttributionSummary();
+      const enrichedMessage = attributionSummary
+        ? `${message.trim()}\n\n---\n${attributionSummary}`
+        : message;
+
       const id = await submitPublicInquiry({
         type,
         name,
@@ -93,7 +99,7 @@ function ContactFormInner() {
         phone,
         company,
         subject,
-        message,
+        message: enrichedMessage,
         desiredRole,
         budgetOrValue,
         attachmentUrl: attachment?.downloadUrl || "",
@@ -105,6 +111,14 @@ function ContactFormInner() {
       });
 
       trackAnalyticsEvent("/contact", locale, "inquiry_submit").catch(() => undefined);
+      trackLeadConversion({
+        serviceSlug: type,
+        serviceName: subject || type,
+        email,
+        phone,
+        locale,
+        source: "contact_page",
+      });
       setSubmittedId(id);
       showToast(
         locale === "ar"

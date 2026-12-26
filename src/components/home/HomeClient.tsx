@@ -23,8 +23,9 @@ import {
   DEFAULT_SKILLS,
   DEFAULT_TRAINING_PROGRAMS,
 } from "@/data/verified-content";
+import { FLAGSHIP_PROJECTS } from "@/data/flagship-projects";
+import { FlagshipPortfolioShowcase } from "../portfolio/FlagshipPortfolioShowcase";
 import { useLocale } from "@/i18n/LocaleContext";
-import { withBasePath } from "@/lib/base-path";
 import {
   getPublicProfile,
   getPublicSettings,
@@ -59,6 +60,7 @@ import { GlassCard } from "../ui/GlassCard";
 import { SectionHeader } from "../ui/SectionHeader";
 import { useCvEngine } from "../cv/CvEngineProvider";
 import { SocialChannels } from "../social/SocialChannels";
+import { trackCvEvent } from "@/lib/analytics/tracking";
 
 export function HomeClient() {
   const { locale, dict, tText, tList } = useLocale();
@@ -69,7 +71,7 @@ export function HomeClient() {
   const [experiences, setExperiences] = useState<ExperienceItem[]>(DEFAULT_EXPERIENCES);
   const [expertise, setExpertise] = useState<ExpertiseItem[]>(DEFAULT_EXPERTISE);
   const [skills, setSkills] = useState<SkillItem[]>(DEFAULT_SKILLS);
-  const [projects, setProjects] = useState<ProjectItem[]>([]);
+  const [projects, setProjects] = useState<ProjectItem[]>(FLAGSHIP_PROJECTS);
   const [certifications, setCertifications] = useState<CertificationItem[]>(DEFAULT_CERTIFICATIONS);
   const [training, setTraining] = useState<TrainingProgram[]>(DEFAULT_TRAINING_PROGRAMS);
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>([]);
@@ -93,10 +95,12 @@ export function HomeClient() {
   const DirectionalArrow = locale === "ar" ? ArrowLeft : ArrowRight;
 
   const handleCvDownload = () => {
+    trackCvEvent("download", locale);
     void downloadCvNow(locale);
   };
 
   const handleCvPreview = () => {
+    trackCvEvent("preview", locale);
     void openCvPreview(locale);
   };
 
@@ -125,33 +129,12 @@ export function HomeClient() {
       {/* 2. ABOUT ME PREVIEW */}
       <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <GlassCard strong padding="sm" className="overflow-hidden rounded-3xl">
-              <div className="aspect-[1024/682] overflow-hidden rounded-2xl bg-[#071F49]/5">
-                <img
-                  src={withBasePath(profile.executivePortraitUrl || "/images/ahmed-portrait-executive.jpg")}
-                  alt="Ahmed Elgarhy Executive Office"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            </GlassCard>
-          </div>
-
-          <div className="space-y-5 lg:col-span-7">
+          <div className="space-y-5 lg:col-span-6">
             <SectionHeader
               eyebrow={dict.home.aboutEyebrow}
               title={dict.home.aboutTitle}
               subtitle={tText(profile.aboutStory)}
             />
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              {tList(profile.administrativeHighlights).slice(0, 4).map((item, idx) => (
-                <GlassCard key={idx} padding="sm" className="flex items-start gap-3">
-                  <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#071F49]" />
-                  <p className="text-sm font-medium leading-relaxed text-[#17243A]">{item}</p>
-                </GlassCard>
-              ))}
-            </div>
 
             <div>
               <Link href="/about">
@@ -161,6 +144,15 @@ export function HomeClient() {
                 </Button>
               </Link>
             </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:col-span-6">
+            {tList(profile.administrativeHighlights).slice(0, 4).map((item, idx) => (
+              <GlassCard key={idx} padding="sm" className="flex items-start gap-3">
+                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#071F49]" />
+                <p className="text-sm font-medium leading-relaxed text-[#17243A]">{item}</p>
+              </GlassCard>
+            ))}
           </div>
         </div>
       </section>
@@ -221,7 +213,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 6. FEATURED PROJECTS (Only real published projects; authentic empty state otherwise) */}
+      {/* 6. FEATURED FLAGSHIP PROJECTS */}
       {settings.homeSections.showFeaturedProjects && (
         <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
           <SectionHeader
@@ -238,49 +230,7 @@ export function HomeClient() {
           />
 
           <div className="mt-8">
-            {projects.length === 0 ? (
-              <EmptyState
-                icon={<Briefcase className="h-6 w-6" />}
-                title={dict.home.portfolioEmptyTitle}
-                description={dict.home.portfolioEmptyBody}
-                action={
-                  <Link href="/portfolio">
-                    <Button variant="secondary" size="sm">
-                      {dict.home.portfolioLink}
-                    </Button>
-                  </Link>
-                }
-              />
-            ) : (
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {projects.slice(0, 6).map((project) => (
-                  <Link key={project.id} href={`/portfolio/${project.slug}`}>
-                    <GlassCard interactive padding="none" className="overflow-hidden h-full flex flex-col">
-                      {project.coverImage && (
-                        <div className="aspect-video w-full overflow-hidden bg-[#ECEFF4]">
-                          <img
-                            src={project.coverImage}
-                            alt={tText(project.title)}
-                            className="h-full w-full object-cover"
-                          />
-                        </div>
-                      )}
-                      <div className="flex-1 p-5 space-y-2.5">
-                        <Badge variant="blue">
-                          {dict.projectCategories[project.category] || project.category}
-                        </Badge>
-                        <h3 className="text-lg font-bold text-[#071F49]">
-                          {tText(project.title)}
-                        </h3>
-                        <p className="text-sm text-[#17243A]/75 line-clamp-2">
-                          {tText(project.summary)}
-                        </p>
-                      </div>
-                    </GlassCard>
-                  </Link>
-                ))}
-              </div>
-            )}
+            <FlagshipPortfolioShowcase projects={projects.slice(0, 6)} />
           </div>
         </section>
       )}

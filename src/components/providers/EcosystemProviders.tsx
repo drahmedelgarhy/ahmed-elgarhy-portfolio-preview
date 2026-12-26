@@ -7,10 +7,12 @@ import { LocaleProvider, useLocale } from "@/i18n/LocaleContext";
 import { AuthProvider } from "@/lib/firebase/auth-context";
 import { getFirebaseAnalyticsSafe } from "@/lib/firebase/client";
 import { trackAnalyticsEvent } from "@/lib/firebase/firestore-service";
+import { captureAttributionParams, trackPageView } from "@/lib/analytics/tracking";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { CvEngineProvider } from "@/components/cv/CvEngineProvider";
 import { PwaRegistrar } from "@/components/pwa/PwaRegistrar";
 import { CookieBanner } from "@/components/layout/CookieBanner";
+import { ThemeProvider } from "@/components/theme/ThemeContext";
 
 function AnalyticsTracker() {
   const pathname = usePathname();
@@ -18,6 +20,8 @@ function AnalyticsTracker() {
 
   useEffect(() => {
     if (!pathname) return;
+    captureAttributionParams();
+    trackPageView(pathname, locale);
     getFirebaseAnalyticsSafe().catch(() => undefined);
     trackAnalyticsEvent(pathname, locale, "pageview").catch(() => undefined);
   }, [pathname, locale]);
@@ -28,18 +32,20 @@ function AnalyticsTracker() {
 export function EcosystemProviders({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-      <LocaleProvider initialLocale="ar">
-        <AuthProvider>
-          <ToastProvider>
-            <CvEngineProvider>
-              <AnalyticsTracker />
-              <PwaRegistrar />
-              {children}
-              <CookieBanner />
-            </CvEngineProvider>
-          </ToastProvider>
-        </AuthProvider>
-      </LocaleProvider>
+      <ThemeProvider>
+        <LocaleProvider initialLocale="ar">
+          <AuthProvider>
+            <ToastProvider>
+              <CvEngineProvider>
+                <AnalyticsTracker />
+                <PwaRegistrar />
+                {children}
+                <CookieBanner />
+              </CvEngineProvider>
+            </ToastProvider>
+          </AuthProvider>
+        </LocaleProvider>
+      </ThemeProvider>
     </MotionConfig>
   );
 }

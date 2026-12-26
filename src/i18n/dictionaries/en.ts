@@ -162,6 +162,7 @@ export const enDictionary: Record<keyof Dictionary, Record<string, string>> = {
     registerBtn: "Create Account",
     resetBtn: "Send Reset Link",
     googleBtn: "Continue with Google",
+    appleBtn: "Continue with Apple",
     noAccount: "New to the portal?",
     createAccount: "Create an account",
     hasAccount: "Already have an account?",

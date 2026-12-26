@@ -7,6 +7,7 @@ import {
   Activity,
   BarChart3,
   Bell,
+  BookOpen,
   Briefcase,
   Building2,
   FileBadge2,
@@ -33,7 +34,7 @@ import { cn } from "@/lib/utils";
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { toggleLocale, dict } = useLocale();
+  const { locale, toggleLocale, dict } = useLocale();
   const { user, logout } = useAuth();
   const [unreadCount, setUnreadCount] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -48,6 +49,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const navItems = [
     { href: "/admin", label: dict.admin.overview, icon: LayoutDashboard, exact: true },
     { href: "/admin/cms", label: dict.admin.cms, icon: FileText },
+    { href: "/admin/courses", label: locale === "ar" ? "إدارة الكورسات" : "Courses", icon: BookOpen },
     { href: "/admin/portfolio", label: dict.admin.portfolio, icon: Briefcase },
     { href: "/admin/crm", label: dict.admin.crm, icon: Users },
     { href: "/admin/jobs", label: dict.admin.jobs, icon: Building2 },

@@ -59,7 +59,7 @@ export function ArticleDetailClient({ slug }: { slug: string }) {
       name: "Ahmed Elgarhy",
     },
     datePublished: article.publishedAt || "",
-    image: article.coverImage || "https://ahmedelgarhy.com/images/ahmed-portrait-executive.jpg",
+    image: article.coverImage || "https://ahmedelgarhy.com/images/ahmed-portrait-original.png",
   };
 
   return (

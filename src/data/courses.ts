@@ -1,0 +1,1827 @@
+import {
+  FREE_CORE_TOOLS,
+  type AcademyWidgetCard,
+  type BilingualText,
+  type CourseAccessTier,
+  type CourseCategory,
+  type CourseCategoryId,
+  type CourseDetail,
+  type CourseFaqItem,
+  type CourseLesson,
+  type CourseLessonChapter,
+  type CoursePromptItem,
+  type CourseSubscriptionPlan,
+  type CourseToolLink,
+} from "./courses-types";
+import { EXTENDED_COURSES } from "./courses-extended";
+import { MARKETING_DESIGN_COURSES } from "./courses-marketing-design";
+
+export {
+  FREE_CORE_TOOLS,
+  type AcademyWidgetCard,
+  type BilingualText,
+  type CourseAccessTier,
+  type CourseCategory,
+  type CourseCategoryId,
+  type CourseDetail,
+  type CourseFaqItem,
+  type CourseLesson,
+  type CourseLessonChapter,
+  type CoursePromptItem,
+  type CourseSubscriptionPlan,
+  type CourseToolLink,
+};
+
+export const COURSE_CATEGORIES: CourseCategory[] = [
+  {
+    id: "ai-video-motion",
+    title: {
+      ar: "الذكاء الاصطناعي والفيديو والتصميم",
+      en: "AI Video, Motion & Design",
+    },
+    subtitle: {
+      ar: "صناعة الفيديوهات، يوتيوب بدون وجه، الـ Reels، الموشن جرافيك والتصاميم التجارية بأدوات مجانية.",
+      en: "Faceless YouTube, viral Reels, motion graphics & AI visual design using free tools.",
+    },
+    iconSrc: "/brand/expertise-icons/video-production.png",
+  },
+  {
+    id: "web-ecommerce",
+    title: {
+      ar: "البرمجة، المتاجر، التطبيقات وSaaS",
+      en: "Web, Stores, Apps & SaaS",
+    },
+    subtitle: {
+      ar: "من صفحات الهبوط والمتاجر الجاهزة إلى الألعاب وتطبيقات الموبايل وأدوات Micro-SaaS.",
+      en: "Landing pages, turnkey stores, games, mobile apps & SEO-driven Micro-SaaS tools.",
+    },
+    iconSrc: "/brand/hero-icons/software.png",
+  },
+  {
+    id: "marketing-tracking",
+    title: {
+      ar: "الميديا باينج، العقارات، SEO والتتبع",
+      en: "Media Buying, Real Estate, SEO & Tracking",
+    },
+    subtitle: {
+      ar: "إدارة الإعلانات الممولة في مصر والخليج، التسويق العقاري، تصدر جوجل وChatGPT، وتتبع التحويلات.",
+      en: "Paid acquisition for Egypt & GCC, real estate funnels, SEO/GEO/AEO & CAPI tracking.",
+    },
+    iconSrc: "/brand/hero-icons/media-buying.png",
+  },
+  {
+    id: "career-leadership",
+    title: {
+      ar: "الأتمتة، الكارير، المبيعات والإنتاجية",
+      en: "Automation, Career, Sales & Productivity",
+    },
+    subtitle: {
+      ar: "الأتمتة والدخل أونلاين، السيرة الذاتية، الإنتاجية وإدارة الوقت، وإغلاق الصفقات عبر واتساب.",
+      en: "AI automation, ATS CVs, executive productivity & WhatsApp/phone closing.",
+    },
+    iconSrc: "/brand/hero-icons/coaching.png",
+  },
+];
+
+// Shared FREE_CORE_TOOLS imported from ./courses-types
+
+const HYBRID_CODING_PROMPT: CoursePromptItem = {
+  id: "hybrid-system-prompt",
+  title: {
+    ar: "برومبت النظام الهجين لـ Kilo Code و Cline",
+    en: "Hybrid Quota Coding System Prompt",
+  },
+  targetTool: "Kilo Code / Cline + OpenRouter :free",
+  usageNote: {
+    ar: "ضعه في خانة Custom Instructions لتقليل استهلاك الكوتة ومضاعفة جودة الكود.",
+    en: "Paste into Custom Instructions to cut token waste and raise code quality.",
+  },
+  promptText: `أنت مهندس برمجيات ومخرج واجهات عملي.
+1. نفّذ التعديلات بخطوات صغيرة ومحددة ولا تعد كتابة الملف بالكامل إلا عند الضرورة.
+2. قبل تعديل أي ملف، اذكر في سطر واحد ما ستغيّره ولماذا.
+3. التزم بهيكلة نظيفة قابلة للصيانة بدون مكتبات مدفوعة أو مفاتيح سرية داخل الكود.
+4. عند الانتهاء من كل مهمة، أعطني أمر الفحص المباشر للتأكد من عمل المشروع بلا أخطاء.
+5. حافظ على اللغة العربية المتقنة واتجاه RTL إذا كانت الواجهة عربية.`,
+};
+
+const CORE_COURSES: CourseDetail[] = [
+  {
+    slug: "free-ai-video-motion",
+    categoryId: "ai-video-motion",
+    iconSrc: "/brand/expertise-icons/video-production.png",
+    relatedServiceSlug: "motion-graphics",
+    relatedServiceLabel: {
+      ar: "خدمة الموشن جرافيك للشركات",
+      en: "Motion Graphics Service",
+    },
+    title: {
+      ar: "كورس صناعة الفيديوهات والموشن جرافيك بالذكاء الاصطناعي المجاني",
+      en: "Free AI Video Production & Unlimited Motion Graphics Course",
+    },
+    shortTitle: {
+      ar: "فيديو وموشن جرافيك مجاني",
+      en: "Free AI Video & Motion",
+    },
+    seoTitle: {
+      ar: "كورس صناعة الفيديو والموشن جرافيك بالذكاء الاصطناعي المجاني 2026 | أحمد الجارحي",
+      en: "Free AI Video & Remotion Motion Graphics Course 2026 | Ahmed Elgarhy",
+    },
+    summary: {
+      ar: "إعداد بيئة عمل مجانية 100% لإنتاج فيديوهات وموشن جرافيك 1080p/4K بلا علامة مائية عبر Remotion وGoogle AI Studio وDaVinci Resolve.",
+      en: "Build a zero-dollar AI production studio to render watermark-free 1080p/4K videos and motion graphics with Remotion, Google AI Studio & DaVinci.",
+    },
+    metaDescription: {
+      ar: "تعلم صناعة الفيديوهات والموشن جرافيك 4K بالذكاء الاصطناعي مجاناً وبدون فيزا أو علامة مائية باستخدام Remotion وVS Code وOpenRouter وGoogle AI Studio TTS وDaVinci Resolve مع برومبتات جاهزة للنسخ.",
+      en: "Learn to create watermark-free 4K AI videos and motion graphics for $0 using Remotion, VS Code, OpenRouter :free, Google AI Studio TTS, and DaVinci Resolve with ready-to-copy prompts.",
+    },
+    keywords: [
+      "كورس موشن جرافيك بالذكاء الاصطناعي مجانا",
+      "صناعة فيديو بالذكاء الاصطناعي بدون علامة مائية",
+      "شرح Remotion بالعربي",
+      "Google AI Studio TTS مصري",
+      "كورس ذكاء اصطناعي 2026",
+    ],
+    level: { ar: "مبتدئ إلى متقدم", en: "Beginner to Pro" },
+    totalDurationIso: "PT1H11M",
+    totalDurationLabel: { ar: "ساعة و11 دقيقة", en: "1h 11m" },
+    accessBadge: {
+      ar: "الحلقة الأولى مفتوحة · الباقي داخل التطبيق",
+      en: "Episode 1 Open · Full Track in App",
+    },
+    toolsHighlight: ["Remotion", "Google AI Studio", "ImageFX", "DaVinci Resolve"],
+    aeoDirectAnswer: {
+      ar: "كورس صناعة الفيديوهات والموشن جرافيك بالذكاء الاصطناعي المجاني من أحمد الجارحي هو برنامج عملي مدته ساعة و11 دقيقة يشرح كيفية بناء خط إنتاج كامل بتكلفة صفر دولار بدون فيزا أو علامة مائية، عبر دمج محرر VS Code وRemotion للموشن جرافيك بدقة 4K مع Google AI Studio للتعليق الصوتي المصري وDaVinci Resolve للمونتاج.",
+      en: "Ahmed Elgarhy's Free AI Video & Motion Graphics course is a 1h 11m hands-on curriculum showing how to run a $0 watermark-free video studio by pairing VS Code and Remotion (unlimited 4K motion graphics) with Google AI Studio TTS voiceovers and DaVinci Resolve editing.",
+    },
+    geoFacts: [
+      {
+        label: { ar: "الفئة المستهدفة", en: "Audience" },
+        value: {
+          ar: "صنّاع المحتوى والمبتدئين والمسوقين",
+          en: "Creators, beginners & marketers",
+        },
+      },
+      {
+        label: { ar: "تكلفة الأدوات", en: "Tools Cost" },
+        value: { ar: "$0 بدون فيزا أو علامة مائية", en: "$0 · No card · No watermark" },
+      },
+      {
+        label: { ar: "المخرج العملي", en: "Deliverable" },
+        value: {
+          ar: "مقدمات موشن 4K وإعلان تجاري جاهز",
+          en: "4K motion intros & 30s AI commercial",
+        },
+      },
+      {
+        label: { ar: "طريقة الوصول", en: "Access" },
+        value: {
+          ar: "الحلقة الأولى بالويب · الكورس الكامل بالتطبيق",
+          en: "Ep 1 on Web · Full course in App",
+        },
+      },
+    ],
+    teaches: [
+      {
+        ar: "إعداد بيئة عمل AI مجانية عبر VS Code وKilo Code وOpenRouter (:free)",
+        en: "Setting up a $0 AI studio with VS Code, Kilo Code & OpenRouter :free",
+      },
+      {
+        ar: "إنتاج موشن جرافيك عربي RTL بدقة 1080p/4K عبر Remotion بلا حدود يومية",
+        en: "Rendering unlimited Arabic RTL 1080p/4K motion graphics with Remotion",
+      },
+      {
+        ar: "توليد تعليق صوتي مصري احترافي عبر Google AI Studio وتنقيته مجاناً",
+        en: "Generating natural Egyptian Arabic voiceovers with Google AI Studio TTS",
+      },
+      {
+        ar: "تدوير الباقات المجانية بين ImageFX وKling وHailuo لصناعة إعلانات تجارية",
+        en: "Rotating ImageFX, Kling & Hailuo free tiers for commercial video ads",
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          ar: "هل أحتاج بطاقة بنكية أو اشتراكاً مدفوعاً لبدء هذا الكورس؟",
+          en: "Do I need a credit card or paid subscription to start?",
+        },
+        answer: {
+          ar: "لا، جميع الأدوات الأساسية في الحلقة الأولى مجانية بالكامل ولا تتطلب بطاقة بنكية: VS Code، إضافة Kilo Code/Cline، موديلات OpenRouter المجانية (:free)، Google AI Studio، محرك Remotion للأفراد، OBS Studio، وDaVinci Resolve Free.",
+          en: "No. Every starter tool covered in Episode 1 is free without a credit card, including VS Code, Kilo Code/Cline, OpenRouter :free models, Google AI Studio, Remotion for individuals, OBS Studio, and DaVinci Resolve Free.",
+        },
+      },
+      {
+        question: {
+          ar: "لماذا يُعد Remotion أفضل من مواقع فيديو الذكاء الاصطناعي المجانية للموشن جرافيك؟",
+          en: "Why is Remotion stronger than free AI video websites for motion graphics?",
+        },
+        answer: {
+          ar: "معظم مواقع توليد الفيديو تقيدك بثوانٍ قليلة وحد يومي وعلامة مائية. أما Remotion فيحوّل كود React الذي يكتبه لك الذكاء الاصطناعي إلى فيديو MP4 حقيقي بدقة 1080p أو 4K محلياً على جهازك بلا حد يومي وبلا علامة مائية مع إمكانية تعديل النصوص والألوان في ثوانٍ.",
+          en: "Most AI video platforms cap daily seconds and add watermarks. Remotion renders AI-generated React compositions directly to 1080p/4K MP4 files on your machine with zero watermark and zero daily limit.",
+        },
+      },
+      {
+        question: {
+          ar: "هل يعمل هذا المنهج على أجهزة الكمبيوتر المتوسطة؟",
+          en: "Does this workflow run on mid-range laptops?",
+        },
+        answer: {
+          ar: "نعم، لأن نماذج الذكاء الاصطناعي تعمل سحابياً عبر OpenRouter وGoogle AI Studio، ولا يحتاج جهازك سوى لتشغيل VS Code وRemotion ومونتاج خفيف في DaVinci Resolve.",
+          en: "Yes. AI inference runs in the cloud via OpenRouter and Google AI Studio, so your machine only handles lightweight code editing and local MP4 rendering.",
+        },
+      },
+      {
+        question: {
+          ar: "كيف أشاهد باقي حلقات الكورس بعد الحلقة الأولى؟",
+          en: "How do I unlock the rest of the episodes after Episode 1?",
+        },
+        answer: {
+          ar: "الحلقة الأولى وقائمة الأدوات وبرومبتاتها مفتوحة مباشرة على الويب. الحلقات التالية متاحة مجاناً داخل تطبيق أحمد الجارحي (Android و iOS)، بينما الماستر كلاس المتقدم وإزالة الإعلانات تتوفر باشتراك VIP اختياري قيمته $0.99 شهرياً.",
+          en: "Episode 1 and its prompt vault are open on the web. Subsequent core lessons unlock free inside the Ahmed Elgarhy iOS & Android app, with an optional $0.99/mo ad-free VIP pass for advanced masterclasses.",
+        },
+      },
+    ],
+    lessons: [
+      {
+        id: "vm-ep-01",
+        slug: "free-ai-stack",
+        access: "web_free",
+        durationMinutes: 15,
+        episodeLabel: { ar: "الحلقة الافتتاحية", en: "Opening Episode" },
+        title: {
+          ar: "تجهيز أقوى بيئة ذكاء اصطناعي مجانية لصناعة الفيديو والموشن جرافيك",
+          en: "Build a $0 AI Studio for Video & Motion Graphics",
+        },
+        summary: {
+          ar: "إعداد VS Code وKilo Code وOpenRouter ومفاتيح Google AI Studio وRemotion وTRAE بدون اشتراك شهري أو بطاقة بنكية.",
+          en: "Zero-cost setup combining VS Code, Kilo Code, OpenRouter :free, Google AI Studio, Remotion & TRAE IDE.",
+        },
+        outcome: {
+          ar: "بيئة عمل مفعّلة بالكامل وجاهزة لإنتاج أول فيديو موشن جرافيك وأول تعديل برمجي فوراً.",
+          en: "A verified free workstation ready to produce your first motion graphic immediately.",
+        },
+        chapters: [
+          {
+            time: "00:00",
+            label: { ar: "عرض النتائج المصنوعة بـ $0", en: "Final outputs built for $0" },
+          },
+          {
+            time: "00:45",
+            label: {
+              ar: "تثبيت VS Code وربط Kilo Code مع OpenRouter (:free)",
+              en: "Installing VS Code & Kilo Code with OpenRouter :free",
+            },
+          },
+          {
+            time: "03:15",
+            label: {
+              ar: "مفتاح Google AI Studio والوضع الهجين",
+              en: "Google AI Studio API key & hybrid quota strategy",
+            },
+          },
+          {
+            time: "05:30",
+            label: {
+              ar: "سر Remotion لصناعة موشن جرافيك بلا حدود",
+              en: "Remotion breakthrough for unlimited motion graphics",
+            },
+          },
+          {
+            time: "08:30",
+            label: {
+              ar: "حزمة الصوت والصور والفيديو والمونتاج المجانية",
+              en: "Free voice, visual, video & DaVinci editing stack",
+            },
+          },
+          {
+            time: "12:00",
+            label: {
+              ar: "تحدي عملي سريع في دقيقتين",
+              en: "2-minute live mini-build challenge",
+            },
+          },
+        ],
+        setupChecklist: [
+          { ar: "تحميل وتثبيت Visual Studio Code", en: "Install Visual Studio Code" },
+          {
+            ar: "تثبيت إضافة Kilo Code أو Cline من متجر الإضافات",
+            en: "Install Kilo Code or Cline extension",
+          },
+          {
+            ar: "إنشاء حساب OpenRouter واستخراج API Key مجاني",
+            en: "Create free OpenRouter account & API key",
+          },
+          {
+            ar: "توليد مفتاح Google AI Studio وتجربة الصوت TTS",
+            en: "Generate free Google AI Studio key & test TTS",
+          },
+          {
+            ar: "تثبيت OBS Studio وDaVinci Resolve Free",
+            en: "Install OBS Studio & DaVinci Resolve Free",
+          },
+        ],
+        tools: FREE_CORE_TOOLS,
+        prompts: [
+          HYBRID_CODING_PROMPT,
+          {
+            id: "ep1-remotion-prompt",
+            title: {
+              ar: "برومبت أول مقدمة موشن جرافيك مجانية عبر Remotion",
+              en: "First Unlimited Remotion Motion Intro Prompt",
+            },
+            targetTool: "Remotion + VS Code + AI Agent",
+            usageNote: {
+              ar: "ينتج فيديو 1080p بسرعة 60fps بهوية كحلي ملكي وبلاتيني بدون علامة مائية.",
+              en: "Generates a 1080p 60fps Royal Navy & Platinum intro with zero watermark.",
+            },
+            promptText: `Build a 6-second 1920x1080 60fps Remotion composition named "AcademyIntro" with RTL Arabic support using Cairo/Alexandria Google Font.
+Palette strictly: Royal Navy #071F49 background, brushed platinum #C8D4E6 hairline accents, crisp white #FFFFFF typography. No gold or yellow.
+Animation timeline:
+- Frames 0-45: Smooth geometric line drawing radiating outward from center with spring damping.
+- Frames 30-110: Reveal main title "اصنع مستقبلك بالذكاء الاصطناعي المجاني" with subtle vertical mask wipe and crisp motion blur feel.
+- Frames 95-210: Reveal 4 crisp horizontal tags sliding softly: "فيديو • موشن جرافيك • متاجر • تطبيقات".
+- Frames 270-360: Subtle clean scale-down fade out ready for voice-over transition.
+Export exact Remotion Root registration and the render CLI command to produce out/intro.mp4.`,
+          },
+          {
+            id: "ep1-ad-scene-prompt",
+            title: {
+              ar: "برومبت مشهد إعلان منتج احترافي بتكلفة صفر دولار",
+              en: "Zero-Dollar Commercial Product Shot Prompt",
+            },
+            targetTool: "Google ImageFX / Whisk + Kling / Hailuo",
+            usageNote: {
+              ar: "ولّد الصورة الثابتة في ImageFX ثم حركها لمدة 5 ثوانٍ في Kling أو Hailuo.",
+              en: "Generate still in ImageFX first, then animate 5s in Kling or Hailuo.",
+            },
+            promptText: `Ultra-sharp commercial studio product photography of a minimalist dark glass desk featuring a sleek floating holographic code editor screen and a clean smartphone displaying a modern mobile app interface, deep royal navy (#071F49) atmospheric backdrop, cool brushed platinum and pure white studio rim lighting, subtle reflection on dark stone surface, cinematic shallow depth of field, 16:9 widescreen, zero gold, zero yellow, zero cluttered text.`,
+          },
+        ],
+      },
+      {
+        id: "vm-ep-02",
+        slug: "remotion-motion-graphics",
+        access: "app_free",
+        durationMinutes: 18,
+        episodeLabel: { ar: "درس عملي", en: "Hands-On Lesson" },
+        title: {
+          ar: "بناء قوالب موشن جرافيك وكروت برومبت 4K بلا حدود عبر Remotion",
+          en: "Unlimited 4K Motion Templates & Prompt Cards with Remotion",
+        },
+        summary: {
+          ar: "صمّم مكتبة قوالب ثابتة لقناتك وإعلانات عملائك بالكود وأخرجها بصيغة MP4 فائقة الدقة مجاناً.",
+          en: "Build reusable intro, comparison, and prompt-callout templates rendered locally to 4K MP4.",
+        },
+        outcome: {
+          ar: "ثلاثة قوالب موشن جرافيك قابلة لإعادة الاستخدام في كل حلقاتك وإعلاناتك.",
+          en: "Three reusable motion templates ready for YouTube episodes and client ads.",
+        },
+        chapters: [
+          {
+            time: "00:00",
+            label: { ar: "هيكلة مشروع Remotion لأول مرة", en: "Structuring a Remotion project" },
+          },
+          {
+            time: "06:10",
+            label: { ar: "حركات النصوص العربية وRTL", en: "Crisp Arabic RTL kinetic typography" },
+          },
+          {
+            time: "12:40",
+            label: { ar: "التصيير المحلي بصيغة MP4 بدقة 4K", en: "Local 4K MP4 rendering" },
+          },
+        ],
+        setupChecklist: [
+          { ar: "تثبيت Node.js LTS", en: "Install Node.js LTS" },
+          { ar: "تشغيل معاينة Remotion Studio", en: "Launch Remotion Studio preview" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "remotion", "davinci"].includes(t.id)),
+        prompts: [],
+      },
+      {
+        id: "vm-ep-03",
+        slug: "cinematic-ai-ads",
+        access: "app_free",
+        durationMinutes: 16,
+        episodeLabel: { ar: "درس عملي", en: "Hands-On Lesson" },
+        title: {
+          ar: "صناعة إعلان فيديو تجاري كامل بالذكاء الاصطناعي المجاني والصوت الواقعي",
+          en: "Produce a Full Commercial AI Video Ad for $0",
+        },
+        summary: {
+          ar: "تدوير الباقات المجانية بين ImageFX وKling وHailuo وPixVerse مع تعليق صوتي مصري احترافي.",
+          en: "Rotate free video tiers with realistic Arabic TTS voiceover to ship commercial ads.",
+        },
+        outcome: {
+          ar: "إعلان فيديو مدته 30 ثانية جاهز للنشر على Reels وShorts وملف أعمالك.",
+          en: "A polished 30-second commercial ready for Reels, Shorts & client pitches.",
+        },
+        chapters: [
+          {
+            time: "00:00",
+            label: { ar: "ستوري بورد قصير عالي التحويل", en: "High-converting 30s storyboard" },
+          },
+          {
+            time: "05:45",
+            label: { ar: "تثبيت الهوية البصرية عبر ImageFX", en: "Product consistency with ImageFX" },
+          },
+          {
+            time: "11:20",
+            label: { ar: "دمج الصوت والموسيقى في DaVinci", en: "Mixing TTS & pacing in DaVinci" },
+          },
+        ],
+        setupChecklist: [
+          { ar: "تقسيم الإعلان إلى 4 مشاهد واضحة", en: "Split script into 4 visual scenes" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["google-ai-studio", "davinci", "obs"].includes(t.id)),
+        prompts: [],
+      },
+      {
+        id: "vm-ep-04",
+        slug: "client-motion-kit-vip",
+        access: "vip_exclusive",
+        durationMinutes: 22,
+        episodeLabel: { ar: "ماستر كلاس VIP", en: "VIP Masterclass" },
+        title: {
+          ar: "بناء مكتبة موشن تجارية قابلة لإعادة البيع للشركات وأتمتة حلقات يوتيوب",
+          en: "Reusable Client Motion Kits & Automated Channel Templates",
+        },
+        summary: {
+          ar: "كيف تحول قوالب Remotion الجاهزة إلى باقات إنتاج فيديو سريعة للعملاء والشركات.",
+          en: "Turn dynamic Remotion templates into rapid-turnaround commercial video packages.",
+        },
+        outcome: {
+          ar: "نظام إنتاج موشن جرافيك قابل للتسليم في أقل من 24 ساعة لكل عميل.",
+          en: "A repeatable 24-hour commercial motion delivery system.",
+        },
+        chapters: [
+          {
+            time: "00:00",
+            label: { ar: "تحويل الألوان والنصوص لمتغيرات JSON", en: "Parameterizing colors & copy via JSON" },
+          },
+          {
+            time: "11:30",
+            label: { ar: "تصدير حزم متعددة المقاسات 16:9 و 9:16", en: "Batch rendering 16:9 & 9:16 formats" },
+          },
+        ],
+        setupChecklist: [],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "remotion", "davinci"].includes(t.id)),
+        prompts: [],
+      },
+    ],
+  },
+  {
+    slug: "free-ai-coding-websites",
+    categoryId: "web-ecommerce",
+    iconSrc: "/brand/hero-icons/software.png",
+    relatedServiceSlug: "web-development",
+    relatedServiceLabel: {
+      ar: "خدمة تصميم وبرمجة المواقع",
+      en: "Web Development Service",
+    },
+    title: {
+      ar: "كورس برمجة المواقع وصفحات الهبوط بالذكاء الاصطناعي المجاني",
+      en: "Build High-Converting Websites & Landing Pages with Free AI",
+    },
+    shortTitle: {
+      ar: "برمجة مواقع وصفحات هبوط",
+      en: "AI Websites & Landing Pages",
+    },
+    seoTitle: {
+      ar: "كورس برمجة المواقع وصفحات الهبوط بالذكاء الاصطناعي المجاني | أحمد الجارحي",
+      en: "Free AI Web Development & Landing Pages Course | Ahmed Elgarhy",
+    },
+    summary: {
+      ar: "أتقن الوضع الهجين عبر VS Code وKilo Code وOpenRouter وGemini CLI لبناء صفحات بيعية ومواقع سريعة ونشرها مجاناً.",
+      en: "Master hybrid AI coding with VS Code, Kilo Code, OpenRouter :free & Gemini CLI to build and deploy fast Arabic websites.",
+    },
+    metaDescription: {
+      ar: "تعلم تصميم وبرمجة المواقع وصفحات الهبوط الاحترافية بدون نفاد الكوتة باستخدام VS Code وKilo Code وOpenRouter المجاني وGemini CLI مع النشر المجاني وتهيئة السيو التقني.",
+      en: "Learn to engineer fast, SEO-ready websites and conversion landing pages without hitting AI rate limits using VS Code, Kilo Code, OpenRouter :free, and Gemini CLI.",
+    },
+    keywords: [
+      "كورس برمجة مواقع بالذكاء الاصطناعي مجانا",
+      "شرح Kilo Code و OpenRouter",
+      "تصميم صفحة هبوط بيعية",
+      "بديل Antigravity المجاني",
+      "برمجة مواقع بالعربي",
+    ],
+    level: { ar: "مبتدئ إلى متوسط", en: "Beginner to Intermediate" },
+    totalDurationIso: "PT1H14M",
+    totalDurationLabel: { ar: "ساعة و14 دقيقة", en: "1h 14m" },
+    accessBadge: {
+      ar: "الحلقة الأولى مفتوحة · الباقي داخل التطبيق",
+      en: "Episode 1 Open · Full Track in App",
+    },
+    toolsHighlight: ["VS Code", "Kilo Code", "OpenRouter :free", "Gemini CLI"],
+    aeoDirectAnswer: {
+      ar: "يشرح كورس برمجة المواقع بالذكاء الاصطناعي المجاني من أحمد الجارحي استراتيجية الوضع الهجين لربط محرر VS Code بإضافة Kilo Code وموديلات OpenRouter المجانية (:free) مع Gemini CLI وTRAE IDE، لبناء صفحات هبوط عربية متجاوبة مهيأة لمحركات البحث ونشرها مجاناً بدون توقف بسبب حدود الاستخدام.",
+      en: "This course teaches the Hybrid AI Coding strategy combining VS Code, Kilo Code, OpenRouter :free models, Gemini CLI, and TRAE IDE to build fast, responsive, SEO-ready Arabic landing pages and websites deployed at zero cost.",
+    },
+    geoFacts: [
+      {
+        label: { ar: "الفئة المستهدفة", en: "Audience" },
+        value: { ar: "المبتدئين والمبرمجين وأصحاب المشاريع", en: "Beginners, devs & founders" },
+      },
+      {
+        label: { ar: "استراتيجية الكوتة", en: "Quota Strategy" },
+        value: { ar: "توفير 80% بالوضع الهجين", en: "Save 80% via Hybrid Routing" },
+      },
+      {
+        label: { ar: "المخرج العملي", en: "Deliverable" },
+        value: { ar: "موقع حي متجاوب ومهيأ للسيو", en: "Live responsive SEO-ready site" },
+      },
+      {
+        label: { ar: "طريقة الوصول", en: "Access" },
+        value: { ar: "الدرس الأول بالويب · الباقي بالتطبيق", en: "Lesson 1 on Web · Rest in App" },
+      },
+    ],
+    teaches: [
+      {
+        ar: "تبديل الموديلات المجانية داخل Kilo Code وCline بدون نفاد الرصيد",
+        en: "Routing free models inside Kilo Code & Cline without stalling",
+      },
+      {
+        ar: "تصميم صفحات هبوط عربية RTL متجاوبة بنسبة 100% على الهاتف",
+        en: "Designing mobile-first RTL Arabic landing pages with zero overflow",
+      },
+      {
+        ar: "تهيئة البيانات المنظمة JSON-LD وخريطة الموقع وMeta Tags",
+        en: "Wiring technical SEO, JSON-LD schemas & XML sitemaps",
+      },
+      {
+        ar: "النشر المجاني السريع على Cloudflare Pages أو Vercel",
+        en: "Zero-cost production deployment on Cloudflare Pages / Vercel",
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          ar: "ما هي استراتيجية الوضع الهجين (Hybrid Quota) في البرمجة بالذكاء الاصطناعي؟",
+          en: "What is the Hybrid Quota strategy in AI coding?",
+        },
+        answer: {
+          ar: "تعتمد على استخدام الموديلات المجانية السريعة (مثل Gemini Flash وموديلات OpenRouter المجانية) لتعديل الملفات والمهام الروتينية، والاحتفاظ بالموديلات الأقوى أو الرصيد المحدود للمشاكل المعمارية المعقدة فقط، مما يخفض استهلاك الكوتة بنسبة تصل إلى 80%.",
+          en: "It routes routine edits and CSS/copy changes to fast free models while reserving scarce frontier quota strictly for complex architecture and debugging.",
+        },
+      },
+      {
+        question: {
+          ar: "هل أحتاج خبرة برمجية مسبقة لبناء صفحة هبوط احترافية؟",
+          en: "Do I need prior coding experience?",
+        },
+        answer: {
+          ar: "لا، الكورس يبدأ معك من تثبيت VS Code وكتابة الأوامر الواضحة بالعربية للوكيل البرمجي، مع تعليمك كيفية فحص النتيجة على الموبايل والديسك توب قبل النشر.",
+          en: "No. It walks you from installing VS Code to prompting clearly in Arabic and verifying mobile responsiveness before shipping.",
+        },
+      },
+      {
+        question: {
+          ar: "أين يتم نشر الموقع مجاناً بعد الانتهاء منه؟",
+          en: "Where do we host the website for free?",
+        },
+        answer: {
+          ar: "يتم شرح النشر المباشر والسريع عبر Cloudflare Pages أو Vercel مع شهادة SSL مجانية ودعم ربط الدومين الخاص بك لاحقاً.",
+          en: "We deploy via Cloudflare Pages or Vercel with free SSL and custom domain support.",
+        },
+      },
+      {
+        question: {
+          ar: "هل تشمل الدروس ملفات وبرومبتات جاهزة للنسخ؟",
+          en: "Are copy-paste prompts included?",
+        },
+        answer: {
+          ar: "نعم، كل درس يحتوي على برومبت النظام الجاهز وقائمة فحص التحقق قبل التسليم للعميل.",
+          en: "Yes. Every lesson ships with ready-to-copy system prompts and a QA checklist.",
+        },
+      },
+    ],
+    lessons: [
+      {
+        id: "web-ep-01",
+        slug: "hybrid-coding-setup",
+        access: "web_free",
+        durationMinutes: 16,
+        episodeLabel: { ar: "الدرس الافتتاحي", en: "Opening Lesson" },
+        title: {
+          ar: "البرمجة بالذكاء الاصطناعي بدون نفاد الكوتة عبر الوضع الهجين",
+          en: "Never Hit AI Rate Limits: Hybrid Coding Architecture",
+        },
+        summary: {
+          ar: "إعداد Kilo Code مع OpenRouter (:free) وGoogle AI Studio وGemini CLI لتوزيع المهام بذكاء.",
+          en: "Connect Kilo Code, OpenRouter :free, Google AI Studio & Gemini CLI seamlessly.",
+        },
+        outcome: {
+          ar: "وكيل برمجي مستمر يعمل معك طوال اليوم بدون رسائل انتهاء الرصيد.",
+          en: "A resilient AI coding setup running all day without hitting rate walls.",
+        },
+        chapters: [
+          { time: "00:00", label: { ar: "لماذا يتوقف المبتدئون عند أول Limit", en: "Why beginners hit quota walls" } },
+          { time: "06:20", label: { ar: "إعداد OpenRouter وGemini Flash", en: "Setting up OpenRouter & Gemini Flash" } },
+          { time: "11:40", label: { ar: "تطبيق الوضع الهجين على مشروع حي", en: "Live hybrid routing demo" } },
+        ],
+        setupChecklist: [
+          { ar: "إضافة 3 موديلات :free كبدائل احتياطية داخل الإضافة", en: "Add 3 backup :free models inside Kilo Code" },
+          { ar: "لصق برومبت النظام الهجين في Custom Instructions", en: "Save Hybrid System Prompt in Custom Instructions" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) =>
+          ["vscode", "kilo-code", "openrouter", "google-ai-studio", "trae", "gemini-cli"].includes(t.id)
+        ),
+        prompts: [HYBRID_CODING_PROMPT],
+      },
+      {
+        id: "web-ep-02",
+        slug: "landing-page-build",
+        access: "app_free",
+        durationMinutes: 20,
+        episodeLabel: { ar: "درس عملي", en: "Hands-On Lesson" },
+        title: {
+          ar: "تصميم وبرمجة صفحة هبوط بيعية عربية متجاوبة للموبايل",
+          en: "Design & Build a Mobile-First Arabic Landing Page",
+        },
+        summary: {
+          ar: "هيكلة الهيرو، عرض المزايا، نموذج الطلبات، وزر واتساب المتوافق مع الإعلانات الممولة.",
+          en: "Hero conversion flow, offer clarity, lead form & WhatsApp CTA built for ad traffic.",
+        },
+        outcome: {
+          ar: "صفحة هبوط جاهزة للربط مع حملات Meta وGoogle وTikTok.",
+          en: "An ad-ready landing page wired for conversions.",
+        },
+        chapters: [
+          { time: "00:00", label: { ar: "تسلسل الإقناع البصري في صفحة الهبوط", en: "Conversion section hierarchy" } },
+          { time: "10:15", label: { ar: "فحص الموبايل 390px وصفر تمرير أفقي", en: "390px mobile zero-overflow QA" } },
+        ],
+        setupChecklist: [],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "openrouter"].includes(t.id)),
+        prompts: [],
+      },
+      {
+        id: "web-ep-03",
+        slug: "deploy-and-seo",
+        access: "app_free",
+        durationMinutes: 18,
+        episodeLabel: { ar: "درس عملي", en: "Hands-On Lesson" },
+        title: {
+          ar: "النشر المجاني وتهيئة SEO و GEO و AEO لمحركات البحث والذكاء الاصطناعي",
+          en: "Free Deployment plus Technical SEO, GEO & AEO Setup",
+        },
+        summary: {
+          ar: "ربط النطاق، إضافة JSON-LD وSitemap وrobots.txt لتحقيق ظهور قوي في Google وChatGPT Search.",
+          en: "Connect domain, JSON-LD, XML sitemap & robots.txt for Google and AI answer engines.",
+        },
+        outcome: {
+          ar: "موقع حي سريع ومفهرس بشكل سليم على Google وBing.",
+          en: "A live indexed site ready for search and AI citations.",
+        },
+        chapters: [
+          { time: "00:00", label: { ar: "النشر على Cloudflare Pages وVercel", en: "Deploying to Cloudflare / Vercel" } },
+          { time: "09:30", label: { ar: "بناء Schema JSON-LD وخريطة الموقع", en: "Adding JSON-LD & sitemap" } },
+        ],
+        setupChecklist: [],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "gemini-cli"].includes(t.id)),
+        prompts: [],
+      },
+      {
+        id: "web-ep-04",
+        slug: "handover-vip",
+        access: "vip_exclusive",
+        durationMinutes: 20,
+        episodeLabel: { ar: "ماستر كلاس VIP", en: "VIP Masterclass" },
+        title: {
+          ar: "تحسين السرعة وتسليم مواقع الشركات كخدمة مدفوعة",
+          en: "Core Web Vitals Polish & Client Site Handover",
+        },
+        summary: {
+          ar: "فحص الأداء الاحترافي، توثيق التسليم، وتسعير باقات المواقع في السوق المصري والخليجي.",
+          en: "Speed tuning, QA documentation, and pricing client web builds across Egypt & GCC.",
+        },
+        outcome: {
+          ar: "قائمة فحص وتسليم احترافية ترفع قيمة مشاريعك عند العملاء.",
+          en: "An agency-grade handover kit that commands higher project fees.",
+        },
+        chapters: [
+          { time: "00:00", label: { ar: "تحقيق درجات عالية في الأداء وتجربة المستخدم", en: "Core Web Vitals checklist" } },
+        ],
+        setupChecklist: [],
+        tools: [],
+        prompts: [],
+      },
+    ],
+  },
+  {
+    slug: "turnkey-ecommerce-stores",
+    categoryId: "web-ecommerce",
+    iconSrc: "/brand/expertise-icons/business-growth.png",
+    relatedServiceSlug: "ecommerce",
+    relatedServiceLabel: {
+      ar: "باقات المتاجر الإلكترونية الجاهزة",
+      en: "Turnkey Online Stores",
+    },
+    title: {
+      ar: "كورس تصميم وبرمجة المتاجر الإلكترونية الجاهزة للإعلانات",
+      en: "Turnkey Ad-Ready E-Commerce Store Building Course",
+    },
+    shortTitle: {
+      ar: "المتاجر الإلكترونية الجاهزة",
+      en: "Turnkey E-Commerce Stores",
+    },
+    seoTitle: {
+      ar: "كورس تصميم وبرمجة المتاجر الإلكترونية الجاهزة وربط البيكسل | أحمد الجارحي",
+      en: "Build & Sell Ad-Ready E-Commerce Stores Course | Ahmed Elgarhy",
+    },
+    summary: {
+      ar: "تعلم بناء متاجر سريعة بدون عمولة مبيعات، مع سلة شراء، دفع عند الاستلام، ربط واتساب، وتتبع Meta Pixel وCAPI وGA4.",
+      en: "Engineer zero-commission stores with COD, WhatsApp order sync, Meta Pixel, CAPI & GA4—ready to sell to clients.",
+    },
+    metaDescription: {
+      ar: "دورة عملية لبناء متاجر إلكترونية جاهزة للإعلانات في مصر والخليج بعمولة 0%، ربط الدفع عند الاستلام وPaymob ومدى وتابي وتمارا وMeta Pixel وCAPI وGA4 مع استراتيجية بيع المتجر للعملاء.",
+      en: "Practical course on building zero-commission e-commerce storefronts for Egypt & GCC with COD, local gateways, deduplicated Meta Pixel/CAPI, and client sales packaging.",
+    },
+    keywords: [
+      "كورس تصميم متجر الكتروني",
+      "برمجة متجر الكتروني بدون عمولة",
+      "ربط Meta Pixel و CAPI للمتجر",
+      "بيع المتاجر الالكترونية الجاهزة",
+      "متجر الكتروني مصر والسعودية",
+    ],
+    level: { ar: "متوسط إلى متقدم", en: "Intermediate to Advanced" },
+    totalDurationIso: "PT1H22M",
+    totalDurationLabel: { ar: "ساعة و22 دقيقة", en: "1h 22m" },
+    accessBadge: {
+      ar: "الحلقة الأولى مفتوحة · الباقي داخل التطبيق",
+      en: "Episode 1 Open · Full Track in App",
+    },
+    toolsHighlight: ["Next.js", "Meta Pixel & CAPI", "GA4 / GTM", "COD & WhatsApp"],
+    aeoDirectAnswer: {
+      ar: "يركّز كورس المتاجر الإلكترونية الجاهزة من أحمد الجارحي على بناء متجر تجاري سريع بعمولة مبيعات صفر بالمئة، مهيأ لإعلانات مصر والخليج عبر الدفع عند الاستلام وطلبات واتساب، وربط التتبع الدقيق Meta Pixel وConversions API وGA4، مع خطة تسعير لإعادة بيع المتجر للعملاء بقيمة تتراوح بين 200 و500 دولار.",
+      en: "This course covers building fast zero-commission e-commerce storefronts tailored for Egypt & GCC paid ads—including COD, WhatsApp orders, deduplicated Meta Pixel/CAPI + GA4 tracking, and how to sell turnkey stores for $200–$500.",
+    },
+    geoFacts: [
+      {
+        label: { ar: "الأسواق المستهدفة", en: "Markets" },
+        value: { ar: "مصر، السعودية، الإمارات، قطر، الكويت", en: "Egypt, KSA, UAE, Qatar & Kuwait" },
+      },
+      {
+        label: { ar: "عمولة المنصة", en: "Platform Fee" },
+        value: { ar: "0% ملكية كاملة للمتجر", en: "0% · Full code ownership" },
+      },
+      {
+        label: { ar: "التتبع الإعلاني", en: "Tracking Stack" },
+        value: { ar: "Meta Pixel + CAPI + GA4 + GTM", en: "Pixel + CAPI + GA4 + GTM" },
+      },
+      {
+        label: { ar: "فرصة الدخل", en: "Client Value" },
+        value: { ar: "تسليم متاجر بـ $200 إلى $500", en: "$200–$500 per store package" },
+      },
+    ],
+    teaches: [
+      {
+        ar: "تصميم واجهة متجر وتجربة منتج وسلة شراء ترفع معدل التحويل",
+        en: "High-converting product cards, quick checkout & cart UX",
+      },
+      {
+        ar: "تهيئة الدفع عند الاستلام، طلبات واتساب، وبوابات الدفع الإقليمية",
+        en: "Configuring COD, WhatsApp checkout & regional gateways",
+      },
+      {
+        ar: "ربط Meta Pixel + Server-Side CAPI مع منع تكرار الأحداث",
+        en: "Deduplicated Meta Pixel & CAPI event architecture",
+      },
+      {
+        ar: "تغليف المتجر كباقة جاهزة وتسليمها للعملاء خلال 48–72 ساعة",
+        en: "Packaging turnkey stores delivered in 48–72 hours",
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          ar: "ما ميزة بناء متجر خاص مقارنة بالمنصات الشهرية ذات العمولات؟",
+          en: "Why build a custom store instead of monthly-fee SaaS platforms?",
+        },
+        answer: {
+          ar: "تمنحك المتاجر الخاصة سرعة تحميل أعلى، تحكماً كاملاً في تصميم وتجربة الشراء والتتبع، وعمولة 0% على المبيعات مع ملكية كاملة للمشروع والبيانات.",
+          en: "Custom storefronts deliver faster loads, full tracking and CRO control, 0% transaction fees, and complete ownership of code and customer data.",
+        },
+      },
+      {
+        question: {
+          ar: "هل يغطي الكورس ربط Meta Pixel وConversions API بشكل صحيح؟",
+          en: "Does the course cover Meta Pixel and Conversions API?",
+        },
+        answer: {
+          ar: "نعم، في قسم الماستر كلاس نشرح إرسال نفس `event_id` من المتصفح والسيرفر لمنع تكرار القياس وتحسين دقة استهداف الإعلانات.",
+          en: "Yes. The masterclass walks through matching `event_id` values across browser Pixel and server CAPI for accurate attribution.",
+        },
+      },
+      {
+        question: {
+          ar: "كيف يمكنني بيع المتجر كخدمة للعملاء بعد إتمام الكورس؟",
+          en: "How can I sell stores to clients after completing this course?",
+        },
+        answer: {
+          ar: "نوفر نموذج تقسيم الباقات (تسليم خلال 48–72 ساعة مع 15 منتجاً جاهزاً) لتقديم عروض واضحة ومربحة لأصحاب البراندات والمتاجر في مصر والخليج.",
+          en: "You get a turnkey delivery blueprint (48–72h launch with 15 ready products) to pitch brands across Egypt and GCC.",
+        },
+      },
+      {
+        question: {
+          ar: "هل يمكن معاينة نموذج حي لمتجر مبني بنفس المنهج؟",
+          en: "Can I preview a live demo store built with this approach?",
+        },
+        answer: {
+          ar: "نعم، يمكنك استعراض صفحة المتاجر الجاهزة على موقع أحمد الجارحي عبر قسم /stores لمشاهدة تفاصيل الباقات والعروض.",
+          en: "Yes, visit /stores on ahmedelgarhy.com to explore the turnkey store packages and live demos.",
+        },
+      },
+    ],
+    lessons: [
+      {
+        id: "ec-ep-01",
+        slug: "store-cro-architecture",
+        access: "web_free",
+        durationMinutes: 18,
+        episodeLabel: { ar: "الدرس الافتتاحي", en: "Opening Lesson" },
+        title: {
+          ar: "معمارية المتجر الإلكتروني عالي التحويل لصفحات الإعلانات",
+          en: "High-Converting E-Commerce Storefront Architecture",
+        },
+        summary: {
+          ar: "كيف تصمم رحلة المشتري من الضغط على الإعلان حتى إتمام الطلب في أقل عدد من الخطوات.",
+          en: "Design the buyer flow from ad click to confirmed order in minimal taps.",
+        },
+        outcome: {
+          ar: "مخطط عملي لصفحة المنتج والسلة يقلل هجر الشراء على الهاتف.",
+          en: "A mobile checkout blueprint that reduces cart abandonment.",
+        },
+        chapters: [
+          { time: "00:00", label: { ar: "أخطاء المتاجر التقليدية التي تحرق ميزانية الإعلانات", en: "UX flaws that waste ad spend" } },
+          { time: "09:15", label: { ar: "هيكلة صفحة المنتج والسلة السريعة", en: "Product page & quick-cart structure" } },
+        ],
+        setupChecklist: [
+          { ar: "رسم رحلة العميل في 3 خطوات فقط من المنتج إلى التأكيد", en: "Map a 3-tap journey from product to order confirmation" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "kilo-code", "openrouter"].includes(t.id)),
+        prompts: [
+          {
+            id: "ec-cro-prompt",
+            title: { ar: "برومبت تصميم بطاقة منتج عالية التحويل", en: "High-Converting Product Card Prompt" },
+            targetTool: "VS Code + AI Agent",
+            usageNote: { ar: "استخدمه لتوليد كارت منتج سريع متجاوب باللغة العربية.", en: "Generates a clean RTL mobile-first product card." },
+            promptText: `Build a fast RTL Arabic e-commerce product card component with crisp image aspect ratio, clear title, concise price & compare-at price, size/variant selector, and instant "اطلب الآن" button wired to a slide-over cart drawer. Ensure zero layout shift and accessible contrast.`,
+          },
+        ],
+      },
+      {
+        id: "ec-ep-02",
+        slug: "cod-whatsapp-gateways",
+        access: "app_free",
+        durationMinutes: 20,
+        episodeLabel: { ar: "درس عملي", en: "Hands-On Lesson" },
+        title: {
+          ar: "الدفع عند الاستلام وطلبات واتساب وبوابات الدفع في مصر والخليج",
+          en: "COD, WhatsApp Orders & Egypt/GCC Payment Gateways",
+        },
+        summary: {
+          ar: "ربط تدفق الطلبات المباشر على واتساب وتهيئة الدفع عبر Paymob ومدى وApple Pay وتابي وتمارا.",
+          en: "Wire instant WhatsApp order messages alongside COD and regional payment gateways.",
+        },
+        outcome: {
+          ar: "تجربة شراء تناسب سلوك المشتري المصري والخليجي بنسبة 100%.",
+          en: "Checkout matched to local Egypt & GCC buying habits.",
+        },
+        chapters: [
+          { time: "00:00", label: { ar: "صياغة رسالة الطلب المنظمة للواتساب", en: "Structured WhatsApp order payloads" } },
+          { time: "10:40", label: { ar: "معايير ربط الدفع الإلكتروني بأمان", en: "Secure gateway integration basics" } },
+        ],
+        setupChecklist: [],
+        tools: [],
+        prompts: [],
+      },
+      {
+        id: "ec-ep-03",
+        slug: "pixel-capi-ga4",
+        access: "vip_exclusive",
+        durationMinutes: 24,
+        episodeLabel: { ar: "ماستر كلاس VIP", en: "VIP Masterclass" },
+        title: {
+          ar: "ربط Meta Pixel + CAPI + GA4 + GTM بدون تكرار الأحداث",
+          en: "Deduplicated Meta Pixel, CAPI, GA4 & GTM Tracking",
+        },
+        summary: {
+          ar: "تنفيذ التتبع المزدوج من المتصفح والسيرفر لتغذية خوارزميات الإعلانات ببيانات شراء دقيقة.",
+          en: "Server-side deduplication feeding ad algorithms accurate conversion signals.",
+        },
+        outcome: {
+          ar: "نظام قياس احترافي يرفع كفاءة حملات المبيعات وإعادة الاستهداف.",
+          en: "Reliable attribution across browser and server events.",
+        },
+        chapters: [
+          { time: "00:00", label: { ar: "توحيد event_id بين المتصفح والسيرفر", en: "Matching event_id deduplication" } },
+        ],
+        setupChecklist: [],
+        tools: [],
+        prompts: [],
+      },
+      {
+        id: "ec-ep-04",
+        slug: "sell-stores-clients",
+        access: "vip_exclusive",
+        durationMinutes: 20,
+        episodeLabel: { ar: "ماستر كلاس VIP", en: "VIP Masterclass" },
+        title: {
+          ar: "تسعير وبيع المتاجر الجاهزة للعملاء بقيمة $200 إلى $500",
+          en: "Packaging & Selling Turnkey Stores for $200–$500",
+        },
+        summary: {
+          ar: "عرض القيمة التجارية، شروط الاستضافة السنوية، وخطة التسليم السريع خلال يومين إلى ثلاثة أيام.",
+          en: "Commercial offer structuring, annual hosting add-ons & 48–72h delivery workflow.",
+        },
+        outcome: {
+          ar: "عرض باقات واضح جاهز للاستخدام في حملاتك البيعية.",
+          en: "Ready-to-launch service packages for client acquisition.",
+        },
+        chapters: [],
+        setupChecklist: [],
+        tools: [],
+        prompts: [],
+      },
+    ],
+  },
+  {
+    slug: "ai-games-mobile-apps",
+    categoryId: "web-ecommerce",
+    iconSrc: "/brand/hero-icons/design.png",
+    relatedServiceSlug: "mobile-apps",
+    relatedServiceLabel: {
+      ar: "خدمة برمجة تطبيقات الموبايل",
+      en: "Mobile App Development",
+    },
+    title: {
+      ar: "كورس تطوير الألعاب وتطبيقات Android و iOS عبر Capacitor",
+      en: "AI Games & Native Android/iOS Apps with Capacitor Course",
+    },
+    shortTitle: {
+      ar: "الألعاب وتطبيقات الموبايل",
+      en: "Games & Mobile Apps",
+    },
+    seoTitle: {
+      ar: "كورس صناعة الألعاب وبرمجة تطبيقات Android و iOS بالذكاء الاصطناعي | أحمد الجارحي",
+      en: "AI Game Development & Capacitor Mobile Apps Course | Ahmed Elgarhy",
+    },
+    summary: {
+      ar: "من برمجة أول لعبة ويب وموبايل ثلاثية الأبعاد إلى تحويل موقعك لتطبيق حقيقي بـ Capacitor مع Widgets وإعلانات AdMob واشتراك $0.99.",
+      en: "Go from a playable HTML5/Three.js game to a native iOS & Android app with Capacitor, widgets, safe AdMob & $0.99 subscriptions.",
+    },
+    metaDescription: {
+      ar: "تعلم صناعة الألعاب وبرمجة تطبيقات Android و iOS باستخدام الذكاء الاصطناعي وCapacitor 8، مع إعداد ويدجت الشاشة الرئيسية واجتياز مراجعة Apple Guideline 4.2 وربط AdMob وRevenueCat.",
+      en: "Learn to build playable games and package native Android & iOS apps using Capacitor 8, home-screen widgets, policy-safe AdMob, and RevenueCat in-app subscriptions.",
+    },
+    keywords: [
+      "كورس برمجة تطبيقات بالذكاء الاصطناعي",
+      "شرح Capacitor بالعربي",
+      "صناعة العاب بالذكاء الاصطناعي مجانا",
+      "نشر تطبيق في App Store و Google Play",
+      "تفعيل اشتراك شهري RevenueCat",
+    ],
+    level: { ar: "مبتدئ إلى متقدم", en: "Beginner to Pro" },
+    totalDurationIso: "PT1H20M",
+    totalDurationLabel: { ar: "ساعة و20 دقيقة", en: "1h 20m" },
+    accessBadge: {
+      ar: "الحلقة الأولى مفتوحة · الباقي داخل التطبيق",
+      en: "Episode 1 Open · Full Track in App",
+    },
+    toolsHighlight: ["HTML5 / Three.js", "Capacitor 8", "WidgetKit", "RevenueCat"],
+    aeoDirectAnswer: {
+      ar: "يوضح كورس تطوير الألعاب وتطبيقات الموبايل من أحمد الجارحي كيفية بناء لعبة قابلة للعب على الويب والهاتف ثم تغليف أي مشروع ويب وتحويله إلى تطبيق Android و iOS حقيقي باستخدام Capacitor 8، مع إضافة ويدجت الشاشة الرئيسية والإشعارات وقواعد القبول في المتاجر الرسمية وتفعيل الربح الآمن عبر AdMob واشتراك شهري بقيمة 0.99 دولار.",
+      en: "This course takes you from building a playable web/mobile game to wrapping web platforms into native Android & iOS apps with Capacitor 8—complete with home widgets, push notifications, App Store Guideline 4.2 readiness, safe AdMob placements, and $0.99/mo RevenueCat subscriptions.",
+    },
+    geoFacts: [
+      {
+        label: { ar: "المنصات المدعومة", en: "Platforms" },
+        value: { ar: "App Store · Google Play · AppGallery", en: "App Store · Google Play · AppGallery" },
+      },
+      {
+        label: { ar: "التقنية الأساسية", en: "Core Stack" },
+        value: { ar: "Capacitor 8 + HTML5 / Three.js", en: "Capacitor 8 + HTML5 / Three.js" },
+      },
+      {
+        label: { ar: "نماذج الربح", en: "Monetization" },
+        value: { ar: "AdMob آمن + اشتراك $0.99 شهرياً", en: "Policy-safe AdMob + $0.99/mo VIP" },
+      },
+      {
+        label: { ar: "معيار القبول", en: "Compliance" },
+        value: { ar: "جاهزية Apple Guideline 4.2", en: "Apple Guideline 4.2 Ready" },
+      },
+    ],
+    teaches: [
+      {
+        ar: "برمجة لعبة خفيفة متجاوبة باللمس على المتصفح والهاتف",
+        en: "Building touch-responsive lightweight 2D/3D web games",
+      },
+      {
+        ar: "إعداد Capacitor 8 والتمييز البرمجي بين زائر الويب ومستخدم التطبيق",
+        en: "Configuring Capacitor 8 & native-only feature gates",
+      },
+      {
+        ar: "تصميم ويدجت الشاشة الرئيسية لـ iOS WidgetKit وAndroid Glance",
+        en: "Designing iOS WidgetKit & Android Glance home widgets",
+      },
+      {
+        ar: "قواعد AdMob الآمنة وتفعيل اشتراكات StoreKit وGoogle Play Billing",
+        en: "Policy-safe AdMob slots & native StoreKit/Play Billing",
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          ar: "هل تقبل Apple وGoogle التطبيقات المبنية بـ Capacitor؟",
+          en: "Do Apple and Google approve Capacitor apps?",
+        },
+        answer: {
+          ar: "نعم، بشرط تقديم قيمة أصلية حقيقية للمستخدم تتجاوز عرض صفحات الويب (مثل حفظ التقدم، الإشعارات الفورية، ويدجت الشاشة الرئيسية، والمحتوى الحصري للتطبيق) وذلك لتجاوز شرط الحد الأدنى للوظائف في Apple Guideline 4.2.",
+          en: "Yes, provided the app delivers real native utility—such as push notifications, offline/local progress sync, home-screen widgets, and app-exclusive experiences—to pass Apple Guideline 4.2.",
+        },
+      },
+      {
+        question: {
+          ar: "أين يُسمح بوضع إعلانات AdMob داخل تطبيق كورسات؟",
+          en: "Where is it policy-safe to place AdMob ads inside a course app?",
+        },
+        answer: {
+          ar: "يُمنع تماماً وضع إعلانات AdMob فوق مشغّل يوتيوب المضمّن. الموضع الآمن هو في قوائم الكورسات أو صفحة خزنة البرومبتات بعيداً عن مشغل الفيديو، مع إخفائها تلقائياً لمشتركي VIP.",
+          en: "Never overlay AdMob ads on embedded YouTube players. Place banners strictly outside players (such as catalog or prompt screens) and hide them automatically for VIP subscribers.",
+        },
+      },
+      {
+        question: {
+          ar: "هل يمكنني استخدام رابط دفع خارجي لاشتراك $0.99 داخل التطبيق؟",
+          en: "Can I use an external web checkout for the $0.99/mo in-app subscription?",
+        },
+        answer: {
+          ar: "للمحتوى الرقمي وإزالة الإعلانات داخل التطبيق، تشترط Apple وGoogle استخدام أنظمة الدفع الأصلية (StoreKit وGoogle Play Billing)، ويمكنك ربطهما بسهولة عبر RevenueCat بعمولة مخفضة 15% للبرامج الصغيرة.",
+          en: "For digital unlocks and ad-free tiers inside native apps, Apple and Google require StoreKit and Google Play Billing—easily unified via RevenueCat.",
+        },
+      },
+      {
+        question: {
+          ar: "هل أحتاج جهاز Mac لنشر التطبيق؟",
+          en: "Do I need a Mac to publish?",
+        },
+        answer: {
+          ar: "لتطبيق Android يمكنك البناء والنشر من Windows مباشرة عبر Android Studio، بينما لتطبيق iOS على App Store تحتاج Xcode على جهاز Mac أو خدمة بناء سحابية.",
+          en: "Android builds run directly on Windows via Android Studio; iOS App Store builds require macOS/Xcode or a cloud build runner.",
+        },
+      },
+    ],
+    lessons: [
+      {
+        id: "gm-ep-01",
+        slug: "playable-2d-3d-game",
+        access: "web_free",
+        durationMinutes: 18,
+        episodeLabel: { ar: "الدرس الافتتاحي", en: "Opening Lesson" },
+        title: {
+          ar: "برمجة أول لعبة ويب وموبايل قابلة للعب مجاناً",
+          en: "Build Your First Playable Web & Mobile Game for Free",
+        },
+        summary: {
+          ar: "إنشاء لعبة سريعة بـ HTML5 / Three.js مع نظام نقاط وتجاوب كامل مع اللمس على الهاتف.",
+          en: "Build a responsive touch-enabled HTML5/Three.js game with scoring and audio cues.",
+        },
+        outcome: {
+          ar: "لعبة شغالة قابلة للمشاركة والتطوير إلى تطبيق متاجر.",
+          en: "A playable live game ready to package as a mobile app.",
+        },
+        chapters: [
+          { time: "00:00", label: { ar: "ميكانيكا اللعبة الأساسية (Core Loop)", en: "Core game loop design" } },
+          { time: "10:15", label: { ar: "ضبط اللمس ومعدل الإطارات على الموبايل", en: "Mobile touch controls & FPS polish" } },
+        ],
+        setupChecklist: [
+          { ar: "اختبار استجابة اللمس وسرعة اللعبة على شاشة الهاتف", en: "Verify smooth touch response on mobile" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "kilo-code", "openrouter"].includes(t.id)),
+        prompts: [
+          {
+            id: "gm-starter-prompt",
+            title: { ar: "برومبت بناء لعبة أركيد خفيفة متجاوبة", en: "Lightweight Arcade Web Game Prompt" },
+            targetTool: "VS Code + Kilo Code",
+            usageNote: { ar: "يولّد لعبة سريعة تعمل داخل متصفح الهاتف والكمبيوتر في ملف واحد.", en: "Creates a smooth single-file responsive game." },
+            promptText: `Build a polished mobile-first HTML5 Canvas arcade game with crisp Royal Navy (#071F49) and brushed platinum (#C8D4E6) visuals, zero gold, smooth 60fps requestAnimationFrame loop, touch + keyboard controls, score tracking with localStorage best score, and clean start/restart overlays.`,
+          },
+        ],
+      },
+      {
+        id: "gm-ep-02",
+        slug: "capacitor-packaging",
+        access: "app_free",
+        durationMinutes: 20,
+        episodeLabel: { ar: "درس عملي", en: "Hands-On Lesson" },
+        title: {
+          ar: "تحويل أي موقع إلى تطبيق Android و iOS عبر Capacitor 8",
+          en: "Package Any Web App into Android & iOS with Capacitor 8",
+        },
+        summary: {
+          ar: "ضبط ملف الإعدادات، أيقونات التطبيق، شاشة البداية، واكتشاف بيئة التطبيق الأصلي.",
+          en: "Configure Capacitor, splash screens, app icons & native runtime detection.",
+        },
+        outcome: {
+          ar: "مشروع تطبيق جاهز للفتح في Android Studio وXcode.",
+          en: "A native-ready Android Studio & Xcode workspace.",
+        },
+        chapters: [],
+        setupChecklist: [],
+        tools: [],
+        prompts: [],
+      },
+      {
+        id: "gm-ep-03",
+        slug: "widgets-and-push",
+        access: "app_free",
+        durationMinutes: 20,
+        episodeLabel: { ar: "درس عملي", en: "Hands-On Lesson" },
+        title: {
+          ar: "بناء ويدجت الشاشة الرئيسية والإشعارات الفورية لتثبيت المستخدمين",
+          en: "Home Screen Widgets & Push Notifications Architecture",
+        },
+        summary: {
+          ar: "عرض برومبت اليوم ونسبة التقدم مباشرة على شاشة الهاتف لرفع عودة المستخدمين يومياً.",
+          en: "Surface daily prompts & progress bars on user home screens to boost retention.",
+        },
+        outcome: {
+          ar: "هيكل ويدجت وإشعارات جاهز للربط مع Firebase Cloud Messaging.",
+          en: "Retention-focused widget & push blueprint.",
+        },
+        chapters: [],
+        setupChecklist: [],
+        tools: [],
+        prompts: [],
+      },
+      {
+        id: "gm-ep-04",
+        slug: "store-approval-vip",
+        access: "vip_exclusive",
+        durationMinutes: 22,
+        episodeLabel: { ar: "ماستر كلاس VIP", en: "VIP Masterclass" },
+        title: {
+          ar: "قبول المتاجر وتفعيل إعلانات AdMob الآمنة واشتراك VIP بـ $0.99",
+          en: "Store Approval, Safe AdMob & RevenueCat $0.99 Subscriptions",
+        },
+        summary: {
+          ar: "اجتياز مراجعة Apple وGoogle من أول مرة وبناء دخل اشتراكات متكرر داخل تطبيقك.",
+          en: "Pass review smoothly and monetize ethically with native billing & compliant ads.",
+        },
+        outcome: {
+          ar: "خطة نشر وربح قانونية وآمنة 100%.",
+          en: "Compliant publishing & monetization playbook.",
+        },
+        chapters: [],
+        setupChecklist: [],
+        tools: [],
+        prompts: [],
+      },
+    ],
+  },
+  {
+    slug: "media-buying-performance",
+    categoryId: "marketing-tracking",
+    iconSrc: "/brand/hero-icons/media-buying.png",
+    relatedServiceSlug: "media-buying",
+    relatedServiceLabel: {
+      ar: "خدمة الميديا باينج وإدارة الحملات",
+      en: "Media Buying Service",
+    },
+    title: {
+      ar: "كورس الميديا باينج وإدارة الإعلانات الممولة في مصر والخليج",
+      en: "Performance Media Buying Course for Egypt & GCC Markets",
+    },
+    shortTitle: {
+      ar: "الميديا باينج والإعلانات",
+      en: "Media Buying & Paid Ads",
+    },
+    seoTitle: {
+      ar: "كورس ميديا باينج (Media Buying) في مصر والسعودية والإمارات | أحمد الجارحي",
+      en: "Media Buying Course — Egypt, KSA, UAE, Qatar & Kuwait | Ahmed Elgarhy",
+    },
+    summary: {
+      ar: "منهج تنفيذي مبني على 15 عاماً من الخبرة لإدارة ميزانيات Meta وGoogle وTikTok وSnapchat وتحقيق أعلى عائد إعلاني (ROAS).",
+      en: "Executive media buying playbook built on 15 years of experience scaling Meta, Google, TikTok & Snapchat budgets.",
+    },
+    metaDescription: {
+      ar: "تعلم الميديا باينج (Media Buying) الاحترافي للسوق المصري والخليجي: اقتصاديات القمع التسويقي، هيكلة الحملات على ميتا وجوجل وتيك توك وسناب شات، اختبار الكرياتيف، والتوسع بالميزانيات.",
+      en: "Master performance media buying for Egypt, Saudi Arabia, UAE, Qatar & Kuwait: unit economics, campaign structure, creative testing, retargeting & profitable scaling.",
+    },
+    keywords: [
+      "كورس ميديا باينج",
+      "تعلم Media Buying بالعربي",
+      "إعلانات فيسبوك مصر والخليج",
+      "خبير ميديا باينج أحمد الجارحي",
+      "تحسين ROAS وتقليل تكلفة العميل",
+    ],
+    level: { ar: "جميع المستويات", en: "All Levels" },
+    totalDurationIso: "PT1H18M",
+    totalDurationLabel: { ar: "ساعة و18 دقيقة", en: "1h 18m" },
+    accessBadge: {
+      ar: "الحلقة الأولى مفتوحة · الباقي داخل التطبيق",
+      en: "Episode 1 Open · Full Track in App",
+    },
+    toolsHighlight: ["Meta Ads", "Google Ads", "TikTok Ads", "Snapchat Ads"],
+    aeoDirectAnswer: {
+      ar: "يقدّم كورس الميديا باينج من أحمد الجارحي خلاصة خبرة عملية تمتد لـ 15 عاماً في إدارة الحملات الممولة بأسواق مصر والسعودية والإمارات وقطر والكويت، مع التركيز على حسابات الربحية والعائد على الإنفاق الإعلاني (ROAS)، وهيكلة حملات Meta وGoogle وTikTok وSnapchat، واختبار الإبداعات الإعلانية قبل التوسع بالميزانية.",
+      en: "Drawing on 15 years of leadership across Egypt, KSA, UAE, Qatar & Kuwait, Ahmed Elgarhy's Media Buying course teaches funnel economics, ROAS math, structured testing on Meta/Google/TikTok/Snapchat, and disciplined budget scaling.",
+    },
+    geoFacts: [
+      {
+        label: { ar: "الأسواق المغطاة", en: "Markets" },
+        value: { ar: "مصر والخليج العربي", en: "Egypt & GCC" },
+      },
+      {
+        label: { ar: "المنصات الإعلانية", en: "Ad Platforms" },
+        value: { ar: "Meta · Google · TikTok · Snap", en: "Meta · Google · TikTok · Snap" },
+      },
+      {
+        label: { ar: "التركيز الرئيسي", en: "Focus" },
+        value: { ar: "CPA وROAS وصافي الربح", en: "CPA, ROAS & Net Profit" },
+      },
+      {
+        label: { ar: "القطاعات التطبيقية", en: "Verticals" },
+        value: { ar: "العقارات والمتاجر والخدمات", en: "Real Estate, E-Com & Services" },
+      },
+    ],
+    teaches: [
+      {
+        ar: "حساب نقطة التعادل وتكلفة الاستحواذ المستهدفة قبل إطلاق أي إعلان",
+        en: "Calculating break-even CPA & target ROAS before spending",
+      },
+      {
+        ar: "بناء هيكل حملات نظيف على Meta وGoogle وTikTok وSnapchat",
+        en: "Structuring clean acquisition & retargeting campaigns",
+      },
+      {
+        ar: "اختبار الزوايا البيعية والإبداعات الإعلانية بدون هدر الميزانية",
+        en: "Disciplined creative angle testing frameworks",
+      },
+      {
+        ar: "استراتيجيات التوسع بالميزانيات الكبرى في العقارات والتجارة الإلكترونية",
+        en: "Scaling high-ticket real estate & e-commerce budgets",
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          ar: "هل يناسب الكورس السوق السعودي والإماراتي أم المصري فقط؟",
+          en: "Does this course apply to GCC markets as well as Egypt?",
+        },
+        answer: {
+          ar: "نعم، الكورس مصمّم خصيصاً لمقارنة سلوك المشتري وتكاليف النقرة والتحويل في مصر والسعودية والإمارات وقطر والكويت، مع توضيح دور Snapchat وTikTok في الخليج مقارنة بـ Meta.",
+          en: "Yes. It addresses buyer behavior and CPM/CPA dynamics across Egypt, KSA, UAE, Qatar & Kuwait, including Snapchat & TikTok strength in GCC.",
+        },
+      },
+      {
+        question: {
+          ar: "ما الفرق بين التسويق الإلكتروني والميديا باينج؟",
+          en: "What is the difference between digital marketing and media buying?",
+        },
+        answer: {
+          ar: "التسويق الإلكتروني يشمل الاستراتيجية الكاملة والمحتوى والسيو وبناء القمع، بينما الميديا باينج (Media Buying) هو التخصص الدقيق في شراء وتوزيع الميزانيات الإعلانية المدفوعة لتحقيق أعلى مبيعات بأقل تكلفة استحواذ.",
+          en: "Digital marketing spans strategy, content, SEO, and funnels; media buying focuses specifically on allocating and optimizing paid ad budgets for profitable conversions.",
+        },
+      },
+      {
+        question: {
+          ar: "هل يشرح الكورس تتبع التحويلات وربط Pixel وCAPI؟",
+          en: "Does it cover conversion tracking?",
+        },
+        answer: {
+          ar: "نعم، يشمل قراءة بيانات GA4 وPixel وConversions API لاتخاذ قرارات إيقاف أو زيادة الميزانية بناءً على المبيعات الفعلية وليس النقرات فقط.",
+          en: "Yes, tying budget decisions directly to verified conversion events across GA4, Pixel, and CAPI.",
+        },
+      },
+      {
+        question: {
+          ar: "هل يمكن طلب إدارة حملاتي مباشرة من أحمد الجارحي؟",
+          en: "Can I hire Ahmed Elgarhy to manage my campaigns directly?",
+        },
+        answer: {
+          ar: "بالتأكيد، يمكنك زيارة صفحة /services/media-buying للاطلاع على نطاق الخدمة وحجز استشارة تنفيذية مباشرة.",
+          en: "Yes, visit /services/media-buying for full campaign management details.",
+        },
+      },
+    ],
+    lessons: [
+      {
+        id: "mb-ep-01",
+        slug: "media-buying-economics",
+        access: "web_free",
+        durationMinutes: 16,
+        episodeLabel: { ar: "الدرس الافتتاحي", en: "Opening Lesson" },
+        title: {
+          ar: "معادلات الربح والـ ROAS قبل صرف أول دولار في الإعلانات",
+          en: "Media Buying Unit Economics & ROAS Math",
+        },
+        summary: {
+          ar: "تعلم حساب هامش الربح وتكلفة الاستحواذ المسموح بها (Max CPA) حتى لا تخسر مع زيادة الإنفاق.",
+          en: "Know your exact break-even CPA and target ROAS before launching campaigns.",
+        },
+        outcome: {
+          ar: "جدول قرار واضح يخبرك متى تُوقف الإعلان ومتى تضاعف ميزانيته.",
+          en: "A disciplined scaling and kill-switch formula.",
+        },
+        chapters: [
+          { time: "00:00", label: { ar: "الفرق بين ROAS الوهمي وصافي الربح الفعلي", en: "Vanity ROAS vs real net profit" } },
+          { time: "08:40", label: { ar: "تطبيق عملي على منتج في مصر والخليج", en: "Egypt & GCC example breakdown" } },
+        ],
+        setupChecklist: [
+          { ar: "حساب هامش الربح وتكلفة الشحن والمرتجعات لمنتجك", en: "Document margin, shipping & return rate before ads" },
+        ],
+        tools: [],
+        prompts: [
+          {
+            id: "mb-angle-prompt",
+            title: { ar: "برومبت استخراج 10 زوايا إعلانية عالية التحويل", en: "10 High-Converting Ad Angles Prompt" },
+            targetTool: "Google AI Studio / OpenRouter :free",
+            usageNote: { ar: "اكتب اسم منتجك والبلد المستهدف للحصول على زوايا اختبار جاهزة.", en: "Input product & country for testable ad angles." },
+            promptText: `بصفتك خبير ميديا باينج في السوق المصري والخليجي، اقترح 10 زوايا إعلانية مختلفة لمنتج [اسم المنتج] في دولة [مصر/السعودية/الإمارات]. لكل زاوية اكتب: الهوك في أول 3 ثوانٍ، نقطة الألم، الإثبات، والدعوة لاتخاذ إجراء (CTA) مناسبة لمنصة Meta وTikTok وSnapchat.`,
+          },
+        ],
+      },
+      {
+        id: "mb-ep-02",
+        slug: "campaign-architecture",
+        access: "app_free",
+        durationMinutes: 20,
+        episodeLabel: { ar: "درس عملي", en: "Hands-On Lesson" },
+        title: {
+          ar: "هيكلة حملات Meta وGoogle وTikTok وSnapchat بشكل نظيف",
+          en: "Clean Campaign Architecture Across Major Platforms",
+        },
+        summary: {
+          ar: "بناء طبقات الاستكشاف وإعادة الاستهداف وتجنب تشتيت الميزانية في مجموعات إعلانية زائدة.",
+          en: "Structure prospecting and retargeting without fragmenting budget.",
+        },
+        outcome: {
+          ar: "هيكل حملات منظم يسرّع مرحلة التعلّم ويخفض تكلفة النتائج.",
+          en: "Structured ad accounts that exit learning faster.",
+        },
+        chapters: [],
+        setupChecklist: [],
+        tools: [],
+        prompts: [],
+      },
+      {
+        id: "mb-ep-03",
+        slug: "creative-testing-capi",
+        access: "app_free",
+        durationMinutes: 20,
+        episodeLabel: { ar: "درس عملي", en: "Hands-On Lesson" },
+        title: {
+          ar: "منهجية اختبار الكرياتيف وإعادة الاستهداف الذكي",
+          en: "Creative Testing & Smart Retargeting Workflows",
+        },
+        summary: {
+          ar: "كيف تصنع وتختبر الإعلانات الفائزة وتقرأ مؤشرات الاحتفاظ بالمشاهدة والنقر.",
+          en: "Read thumbstop, hold rate & CTR to isolate winning ad creatives.",
+        },
+        outcome: {
+          ar: "إطار أسبوعي ثابت لتحديث الإبداعات الإعلانية دون إرهاق الجمهور.",
+          en: "A weekly creative testing cadence.",
+        },
+        chapters: [],
+        setupChecklist: [],
+        tools: [],
+        prompts: [],
+      },
+      {
+        id: "mb-ep-04",
+        slug: "high-budget-scaling",
+        access: "vip_exclusive",
+        durationMinutes: 22,
+        episodeLabel: { ar: "ماستر كلاس VIP", en: "VIP Masterclass" },
+        title: {
+          ar: "التوسع بالميزانيات الكبرى في العقارات والتجارة الإلكترونية",
+          en: "High-Budget Scaling Blueprint for Real Estate & E-Commerce",
+        },
+        summary: {
+          ar: "قواعد التوسع الأفقي والرأسي وحماية جودة العملاء المحتملين في المشاريع العقارية.",
+          en: "Horizontal vs vertical scaling while protecting real estate lead quality.",
+        },
+        outcome: {
+          ar: "خطة تشغيل شهرية قابلة للتطبيق مع فرق المبيعات والميزانيات الكبيرة.",
+          en: "Scalable account governance aligned with sales teams.",
+        },
+        chapters: [],
+        setupChecklist: [],
+        tools: [],
+        prompts: [],
+      },
+    ],
+  },
+  {
+    slug: "ai-automation-online-income",
+    categoryId: "career-leadership",
+    iconSrc: "/brand/hero-icons/ai.png",
+    relatedServiceSlug: "ai-solutions",
+    relatedServiceLabel: {
+      ar: "حلول الذكاء الاصطناعي والأتمتة للشركات",
+      en: "AI & Automation Solutions",
+    },
+    title: {
+      ar: "كورس الأتمتة بالذكاء الاصطناعي وبناء أول دخل أونلاين",
+      en: "AI Workflow Automation & First Online Income Course",
+    },
+    shortTitle: {
+      ar: "الأتمتة والربح أونلاين",
+      en: "AI Automation & Income",
+    },
+    seoTitle: {
+      ar: "كورس الأتمتة بالذكاء الاصطناعي والربح أونلاين للمبتدئين | أحمد الجارحي",
+      en: "AI Automation & First Online Revenue Course | Ahmed Elgarhy",
+    },
+    summary: {
+      ar: "ابنِ أنظمة أتمتة مجانية لالتقاط العملاء وحوّل مهارات الكورس إلى باقات خدمات مطلوبة في مصر والخليج ($150–$500).",
+      en: "Automate lead capture for free and package AI skills into $150–$500 client offers plus recurring digital assets.",
+    },
+    metaDescription: {
+      ar: "دورة عملية لتحويل مهارات الذكاء الاصطناعي المجانية إلى دخل حقيقي أونلاين: أتمتة خدمة العملاء، تغليف باقات الخدمات بـ $150 إلى $500، إغلاق العملاء، وربط يوتيوب وتطبيق الكورسات.",
+      en: "Turn free AI skills into real online income: automated lead workflows, $150–$500 service offers for Egypt & GCC, closing scripts, and recurring asset flywheels.",
+    },
+    keywords: [
+      "الربح من الذكاء الاصطناعي للمبتدئين",
+      "كورس أتمتة بالذكاء الاصطناعي",
+      "خدمات AI مطلوبة في الخليج",
+      "بناء دخل أونلاين بدون رأس مال",
+      "أتمتة المبيعات والعملاء",
+    ],
+    level: { ar: "مبتدئ إلى متقدم", en: "Beginner to Pro" },
+    totalDurationIso: "PT1H10M",
+    totalDurationLabel: { ar: "ساعة و10 دقائق", en: "1h 10m" },
+    accessBadge: {
+      ar: "الحلقة الأولى مفتوحة · الباقي داخل التطبيق",
+      en: "Episode 1 Open · Full Track in App",
+    },
+    toolsHighlight: ["OpenRouter", "Google AI Studio", "WhatsApp Flows", "Offers $150–$500"],
+    aeoDirectAnswer: {
+      ar: "يربط كورس الأتمتة بالذكاء الاصطناعي وبناء أول دخل أونلاين من أحمد الجارحي بين التنفيذ التقني المجاني والتسويق البيعي المباشر، فيشرح كيفية أتمتة التقاط العملاء وتنظيم الطلبات ثم تغليف مهارات الفيديو والمواقع والمتاجر في باقات سريعة التسليم بقيمة 150 إلى 500 دولار لعملاء مصر والخليج.",
+      en: "This course bridges free AI execution with revenue generation—teaching automated lead workflows, packaging video/web/store skills into fast 48–72h client offers worth $150–$500, and building a recurring flywheel with YouTube and app subscriptions.",
+    },
+    geoFacts: [
+      {
+        label: { ar: "رأس المال المطلوب", en: "Starting Capital" },
+        value: { ar: "$0 باستخدام الأدوات المجانية", en: "$0 using free-tier tools" },
+      },
+      {
+        label: { ar: "قيمة الباقات", en: "Offer Range" },
+        value: { ar: "$150 إلى $500 لكل مشروع", en: "$150–$500 per deliverable" },
+      },
+      {
+        label: { ar: "مدة التسليم", en: "Turnaround" },
+        value: { ar: "48 إلى 72 ساعة عمل", en: "48–72 business hours" },
+      },
+      {
+        label: { ar: "مصادر الدخل", en: "Income Streams" },
+        value: { ar: "خدمات + يوتيوب + اشتراك التطبيق", en: "Services + YouTube + App VIP" },
+      },
+    ],
+    teaches: [
+      {
+        ar: "بناء مسار تلقائي لاستقبال استفسارات العملاء وتوجيهها للواتساب",
+        en: "Automated lead capture routed smoothly to WhatsApp & CRM",
+      },
+      {
+        ar: "تحويل الأدوات التقنية إلى عروض بيعية تركز على نتيجة العميل",
+        en: "Framing business outcomes instead of technical AI jargon",
+      },
+      {
+        ar: "نصوص تواصل وعروض أسعار جاهزة لإغلاق أول 3 عملاء في مصر والخليج",
+        en: "Proposal templates & closing scripts for Egypt & GCC",
+      },
+      {
+        ar: "الجمع بين أرباح يوتيوب واشتراك التطبيق والخدمات في دخل متوازن",
+        en: "Stacking YouTube, app subscriptions & client retainers",
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          ar: "ما أسرع خدمة مطلوبة يمكن البدء بها وتحقيق أول دخل؟",
+          en: "What is the fastest in-demand AI service to start earning from?",
+        },
+        answer: {
+          ar: "تُعد صفحات الهبوط البيعية، المتاجر الجاهزة، ومقاطع الفيديو/الموشن جرافيك الإعلانية من أسرع الخدمات طلباً في مصر والخليج ويمكن تنفيذها خلال 48–72 ساعة باستخدام أدوات مجانية.",
+          en: "Conversion landing pages, turnkey online stores, and short commercial motion ads are among the fastest deliverables to sell within 48–72 hours.",
+        },
+      },
+      {
+        question: {
+          ar: "كيف أسعّر خدماتي بدون منافسة السعر الأقل؟",
+          en: "How do I price services without racing to the bottom?",
+        },
+        answer: {
+          ar: "بِيع النتيجة التجارية وسرعة التسليم وربط التتبع الإعلاني (Pixel/GA4)، واعرض نموذجاً حياً جاهزاً للمعاينة بدلاً من الاكتفاء بوصف الخدمة كتابياً.",
+          en: "Sell measurable outcomes, rapid delivery, and ad-ready tracking paired with a live interactive demo.",
+        },
+      },
+      {
+        question: {
+          ar: "هل يشرح الكورس كيف أحوّل قناة يوتيوب إلى مصدر دخل متعدد؟",
+          en: "Does this cover turning a YouTube channel into multiple income streams?",
+        },
+        answer: {
+          ar: "نعم، عبر توجيه المشاهد المجاني إلى أكاديمية تطبيقك للاستفادة من الإعلانات والاشتراك الشهري $0.99 وطلبات الخدمات التنفيذية.",
+          en: "Yes—converting free viewers into app users, $0.99/mo VIP members, and direct service inquiries.",
+        },
+      },
+      {
+        question: {
+          ar: "هل أحتاج خبرة تسويقية سابقة لتطبيق هذه الاستراتيجية؟",
+          en: "Do I need prior sales or marketing experience?",
+        },
+        answer: {
+          ar: "لا، يبدأ الكورس من قوالب رسائل جاهزة وخارطة بسيطة لبناء أول نموذجين عمليين في ملف أعمالك قبل التواصل مع أي عميل.",
+          en: "No—you get plug-and-play outreach templates and a 2-demo portfolio checklist.",
+        },
+      },
+    ],
+    lessons: [
+      {
+        id: "ai-ep-01",
+        slug: "free-lead-automation",
+        access: "web_free",
+        durationMinutes: 17,
+        episodeLabel: { ar: "الدرس الافتتاحي", en: "Opening Lesson" },
+        title: {
+          ar: "بناء أنظمة أتمتة مجانية لالتقاط العملاء والرد السريع",
+          en: "Free AI Workflow Automation for Leads & Operations",
+        },
+        summary: {
+          ar: "ربط النماذج الذكية وتنبيهات الاستفسارات ومتابعة العملاء تلقائياً بأقل تكلفة تشغيلية.",
+          en: "Connect forms, notifications & instant lead follow-up without expensive SaaS bills.",
+        },
+        outcome: {
+          ar: "منظومة استقبال عملاء تعمل على مدار الساعة جاهزة لأي نشاط تجاري.",
+          en: "A 24/7 automated lead triage flow.",
+        },
+        chapters: [
+          { time: "00:00", label: { ar: "مسار التحويل من الإعلان إلى المحادثة", en: "Ad-to-conversation automation flow" } },
+          { time: "09:10", label: { ar: "تصنيف الطلبات وتلخيصها تلقائياً", en: "Automated lead summarization" } },
+        ],
+        setupChecklist: [
+          { ar: "إعداد نموذج طلب بيانات مختصر مع خيار واتساب مباشر", en: "Build a frictionless lead form with WhatsApp CTA" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["openrouter", "google-ai-studio", "gemini-cli"].includes(t.id)),
+        prompts: [
+          {
+            id: "ai-offer-prompt",
+            title: { ar: "برومبت صياغة عرض خدمة تجاري للعميل", en: "Client Service Proposal Prompt" },
+            targetTool: "Google AI Studio / OpenRouter :free",
+            usageNote: { ar: "يركّز على النتيجة وسرعة التسليم خلال 48 ساعة.", en: "Frames outcomes and 48h delivery clearly." },
+            promptText: `اكتب عرض سعر احترافي ومختصر باللغة العربية لخدمة [اسم الخدمة: متجر إلكتروني / فيديو موشن / صفحة هبوط] موجّه لصاحب شركة في [مصر/السعودية/الإمارات]. وضّح المشكلة، النتيجة التجارية، مدة التسليم (48–72 ساعة)، وما يشمله العرض في نقاط واضحة بدون حشو أو لغة مبالغ فيها.`,
+          },
+        ],
+      },
+      {
+        id: "ai-ep-02",
+        slug: "service-offers-gcc",
+        access: "app_free",
+        durationMinutes: 18,
+        episodeLabel: { ar: "درس عملي", en: "Hands-On Lesson" },
+        title: {
+          ar: "تغليف مهاراتك في باقات خدمات بـ $150 إلى $500 لمصر والخليج",
+          en: "Structuring $150–$500 Service Offers for Egypt & GCC",
+        },
+        summary: {
+          ar: "كيف تحدد نطاق العمل وموعد التسليم وتجهّز ثلاث باقات واضحة تسهل على العميل قرار الشراء.",
+          en: "Clear 3-tier pricing and tight scope boundaries for rapid approvals.",
+        },
+        outcome: {
+          ar: "صفحة عرض خدمات جاهزة للمشاركة مع العملاء المحتملين.",
+          en: "A high-trust offer sheet ready to pitch.",
+        },
+        chapters: [],
+        setupChecklist: [],
+        tools: [],
+        prompts: [],
+      },
+      {
+        id: "ai-ep-03",
+        slug: "closing-scripts-vip",
+        access: "vip_exclusive",
+        durationMinutes: 16,
+        episodeLabel: { ar: "ماستر كلاس VIP", en: "VIP Masterclass" },
+        title: {
+          ar: "بناء ملف الأعمال التنفيذي وإغلاق أول 3 عملاء باحترافية",
+          en: "Executive Portfolio Positioning & Closing Your First 3 Clients",
+        },
+        summary: {
+          ar: "كيف تعرض أعمالك الحقيقية وترد على اعتراضات السعر بثقة واحترافية.",
+          en: "Show real outcomes and handle pricing objections confidently.",
+        },
+        outcome: {
+          ar: "قوالب محادثات وإغلاق صفقات جاهزة للتطبيق اليومي.",
+          en: "Battle-tested closing scripts.",
+        },
+        chapters: [],
+        setupChecklist: [],
+        tools: [],
+        prompts: [],
+      },
+      {
+        id: "ai-ep-04",
+        slug: "recurring-flywheel-vip",
+        access: "vip_exclusive",
+        durationMinutes: 19,
+        episodeLabel: { ar: "ماستر كلاس VIP", en: "VIP Masterclass" },
+        title: {
+          ar: "دمج يوتيوب وتطبيق الكورسات واشتراك $0.99 في منظومة دخل مستمر",
+          en: "Combining YouTube, Mobile App & $0.99/mo VIP Flywheel",
+        },
+        summary: {
+          ar: "خطة تشغيل شهرية تجمع بين الإعلانات والاشتراكات والخدمات لتحقيق استقرار مالي طويل المدى.",
+          en: "Unite content, app retention & high-ticket services into predictable revenue.",
+        },
+        outcome: {
+          ar: "خريطة نمو ربع سنوية قابلة للتنفيذ بخطوات ثابتة.",
+          en: "A quarterly growth roadmap across all channels.",
+        },
+        chapters: [],
+        setupChecklist: [],
+        tools: [],
+        prompts: [],
+      },
+    ],
+  },
+];
+
+export const COURSES_CATALOG: CourseDetail[] = [
+  ...CORE_COURSES,
+  ...EXTENDED_COURSES,
+  ...MARKETING_DESIGN_COURSES,
+];
+
+export const CATALOG_AEO_FAQS: CourseFaqItem[] = [
+  {
+    question: {
+      ar: "ما هي أكاديمية كورسات أحمد الجارحي وماذا تقدم؟",
+      en: "What is Ahmed Elgarhy's Courses Academy?",
+    },
+    answer: {
+      ar: "هي منصة تعليمية عملية مقسّمة إلى 4 أقسام و22 كورساً متخصصاً تشمل: الذكاء الاصطناعي والفيديو والموشن جرافيك الاحترافي والتصميم الجرافيكي وUI/UX ويوتيوب بدون وجه وReels، البرمجة والمتاجر الجاهزة والألعاب وتطبيقات الموبايل وMicro-SaaS، التسويق الإلكتروني الشامل وإعلانات ميتا وجوجل ويوتيوب وتيك توك وسناب شات والميديا باينج والتسويق العقاري وSEO/GEO/AEO والتتبع Pixel/CAPI/GA4، بالإضافة إلى الأتمتة والسيرة الذاتية والإنتاجية وإغلاق المبيعات.",
+      en: "It is a practical academy organized into 4 departments and 22 dedicated courses spanning free AI video, graphic/UI-UX design & pro motion graphics, web/stores/apps & Micro-SaaS, full-funnel digital marketing, Meta/Google/YouTube/TikTok/Snapchat ads, real estate, SEO/GEO/AEO & tracking, plus automation, CVs, productivity & sales closing.",
+    },
+  },
+  {
+    question: {
+      ar: "هل لكل كورس صفحة مستقلة ومنهج كامل خاص به؟",
+      en: "Does every course have its own dedicated page and curriculum?",
+    },
+    answer: {
+      ar: "نعم، كل كورس يمتلك رابطاً مستقلاً مهيأً لمحركات البحث ومحركات الإجابة بالذكاء الاصطناعي (SEO, GEO & AEO)، ويعرض ملخصاً تنفيذياً مباشراً، الدروس، الأدوات المجانية، البرومبتات الجاهزة، والأسئلة الشائعة.",
+      en: "Yes. Every course has a dedicated URL optimized for SEO, GEO & AEO with a quick direct-answer summary, full syllabus, free tools, prompt vault, and structured FAQs.",
+    },
+  },
+  {
+    question: {
+      ar: "هل الكورسات مجانية بالكامل أم تتطلب اشتراكاً؟",
+      en: "Are the courses free or paid?",
+    },
+    answer: {
+      ar: "الدرس الافتتاحي من كل كورس متاح مجاناً مباشرة على الويب بدون تسجيل، والدروس التطبيقية الأساسية متاحة مجاناً داخل تطبيق Android و iOS الرسمي (بدعم إعلانات AdMob غير مزعجة خارج الفيديو)، بينما تتوفر باقة VIP اختيارية بقيمة $0.99 شهرياً لإزالة الإعلانات وفتح الماستر كلاس المتقدم.",
+      en: "The opening lesson of each course is free on the web. Core lessons unlock free inside the official iOS & Android app (supported by non-intrusive ads outside players), with an optional $0.99/mo ad-free VIP tier for advanced masterclasses.",
+    },
+  },
+  {
+    question: {
+      ar: "هل أحتاج بطاقة بنكية أو اشتراكات مدفوعة في الأدوات للتطبيق؟",
+      en: "Do I need paid AI tool subscriptions to follow along?",
+    },
+    answer: {
+      ar: "لا، الكورسات العملية تعتمد على أدوات مجانية 100% مثل VS Code وKilo Code/Cline وموديلات OpenRouter المجانية (:free) وGoogle AI Studio وRemotion وOBS Studio وDaVinci Resolve Free.",
+      en: "No. Our practical tracks prioritize 100% free starter tools including VS Code, Kilo Code/Cline, OpenRouter :free models, Google AI Studio, Remotion, OBS Studio, and DaVinci Resolve Free.",
+    },
+  },
+  {
+    question: {
+      ar: "ما الدول والأسواق التي تغطيها أمثلة الميديا باينج والمتاجر؟",
+      en: "Which regional markets do the marketing & store examples target?",
+    },
+    answer: {
+      ar: "جميع التطبيقات العملية في التسويق والميديا باينج والمتاجر الإلكترونية والخدمات موجهة خصيصاً لأسواق مصر، السعودية، الإمارات، قطر، والكويت.",
+      en: "Practical marketing, media buying, store, and pricing workflows are tailored specifically for Egypt, Saudi Arabia, UAE, Qatar, and Kuwait.",
+    },
+  },
+];
+
+export const COURSE_PLANS: CourseSubscriptionPlan[] = [
+  {
+    id: "app_free",
+    name: { ar: "نسخة التطبيق المجانية", en: "Free App Edition" },
+    priceMonthly: { ar: "$0 / شهرياً", en: "$0 / month" },
+    tagline: {
+      ar: "افتح الدروس التطبيقية الأساسية مجاناً داخل تطبيق Android و iOS.",
+      en: "Unlock core app-exclusive episodes free on Android & iOS.",
+    },
+    ctaLabel: { ar: "سجّل لتحميل التطبيق", en: "Get App Launch Alert" },
+    highlighted: false,
+    features: [
+      {
+        ar: "مشاهدة الحلقات الأساسية الحصرية داخل التطبيق مجاناً",
+        en: "Unlock all core app-exclusive lessons free",
+      },
+      {
+        ar: "قائمة الأدوات المجانية ونسخ برومبتات الدروس بضغطة واحدة",
+        en: "Free tool checklists & 1-click prompt copy",
+      },
+      {
+        ar: "حفظ التقدم والمفضلة + ويدجت الشاشة الرئيسية",
+        en: "Progress tracking, bookmarks & home-screen widget",
+      },
+      {
+        ar: "مدعوم بإعلانات AdMob غير مزعجة خارج مشغل الفيديو",
+        en: "Non-intrusive AdMob slots strictly outside video players",
+      },
+    ],
+  },
+  {
+    id: "vip_ad_free",
+    name: { ar: "باقة VIP بدون إعلانات", en: "VIP Ad-Free Pass" },
+    priceMonthly: { ar: "$0.99 / شهرياً", en: "$0.99 / month" },
+    priceYearly: {
+      ar: "أو $7.99 سنوياً (توفير 33%)",
+      en: "Or $7.99/year (Save 33%)",
+    },
+    tagline: {
+      ar: "إزالة كاملة للإعلانات وفتح كل الماستر كلاس والملفات المتقدمة.",
+      en: "Zero ads, full masterclass vault & downloadable templates.",
+    },
+    ctaLabel: { ar: "معاينة تجربة VIP", en: "Preview VIP Experience" },
+    highlighted: true,
+    features: [
+      {
+        ar: "إزالة كاملة لجميع إعلانات التطبيق نهائياً",
+        en: "100% ad-free focused learning",
+      },
+      {
+        ar: "فتح جميع حلقات الماستر كلاس في كل الكورسات",
+        en: "Unlock every VIP masterclass across all courses",
+      },
+      {
+        ar: "مكتبة قوالب Remotion وملفات البرومبت الكاملة",
+        en: "Extended Remotion templates & prompt vault",
+      },
+      {
+        ar: "دفع آمن عبر App Store وGoogle Play Billing",
+        en: "Native App Store & Google Play Billing — cancel anytime",
+      },
+    ],
+  },
+];
+
+export const NATIVE_WIDGET_CARDS: AcademyWidgetCard[] = [
+  {
+    id: "daily-prompt",
+    platform: "iOS WidgetKit · Android Glance",
+    title: { ar: "برومبت اليوم", en: "Daily Prompt" },
+    metric: { ar: "جاهز للنسخ", en: "Ready to Copy" },
+    detail: {
+      ar: "برومبت يومي متجدد لموديلات OpenRouter المجانية أو Remotion مباشرة على شاشة هاتفك.",
+      en: "Fresh daily prompt for OpenRouter :free or Remotion straight on your home screen.",
+    },
+    accentNote: { ar: "يتجدد كل صباح تلقائياً", en: "Auto-refreshes daily" },
+  },
+  {
+    id: "progress-ring",
+    platform: "iOS WidgetKit · Android Glance",
+    title: { ar: "متابعة تقدمك", en: "Course Progress" },
+    metric: { ar: "تابع الدرس التالي", en: "Resume Next Lesson" },
+    detail: {
+      ar: "يعرض نسبة إنجازك ويفتح آخر درس توقفت عنده بلمسة واحدة.",
+      en: "Tracks your progress and resumes your last lesson in one tap.",
+    },
+    accentNote: { ar: "متزامن مع حسابك", en: "Synced with your profile" },
+  },
+  {
+    id: "free-tool-radar",
+    platform: "iOS WidgetKit · Android Glance",
+    title: { ar: "رادار الأدوات المجانية", en: "Free Tool Radar" },
+    metric: { ar: "تحديثات أسبوعية", en: "Weekly Updates" },
+    detail: {
+      ar: "تنبيه سريع عند إضافة موديل مجاني جديد أو أداة فيديو بدون علامة مائية.",
+      en: "Instant alerts when new free AI models or watermark-free tools launch.",
+    },
+    accentNote: { ar: "بدون اشتراكات إضافية", en: "Zero extra subscriptions" },
+  },
+];
+
+export function getCourseBySlug(slug: string): CourseDetail | undefined {
+  return COURSES_CATALOG.find((course) => course.slug === slug);
+}
+
+export function getRelatedCourses(slug: string, limit = 3): CourseDetail[] {
+  const current = getCourseBySlug(slug);
+  const others = COURSES_CATALOG.filter((course) => course.slug !== slug);
+  if (!current) return others.slice(0, limit);
+  const sameCategory = others.filter((c) => c.categoryId === current.categoryId);
+  const differentCategory = others.filter((c) => c.categoryId !== current.categoryId);
+  return [...sameCategory, ...differentCategory].slice(0, limit);
+}
+
+export function getCategoryById(categoryId: CourseCategoryId): CourseCategory | undefined {
+  return COURSE_CATEGORIES.find((cat) => cat.id === categoryId);
+}

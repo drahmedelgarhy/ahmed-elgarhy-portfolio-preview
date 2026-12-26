@@ -22,13 +22,13 @@ export function Button({
 }: ButtonProps) {
   const variantStyles: Record<NonNullable<ButtonProps["variant"]>, string> = {
     primary:
-      "bg-[#071F49] text-white hover:bg-[#0A2858] shadow-[0_8px_24px_-8px_rgba(7,31,73,0.45)] border border-[#071F49]",
+      "ae-btn-primary bg-[#071F49] text-white hover:bg-[#0A2858] shadow-[0_8px_24px_-8px_rgba(7,31,73,0.45)] border border-[#071F49]",
     secondary:
-      "bg-white/85 text-[#071F49] hover:bg-white border border-[#DCE2EA] shadow-sm backdrop-blur-md",
+      "ae-btn-secondary bg-white/85 text-[#071F49] hover:bg-white border border-[#DCE2EA] shadow-sm backdrop-blur-md",
     outline:
-      "bg-transparent text-[#071F49] hover:bg-[#071F49]/5 border border-[#071F49]/25",
+      "ae-btn-outline bg-transparent text-[#071F49] hover:bg-[#071F49]/5 border border-[#071F49]/25",
     ghost:
-      "bg-transparent text-[#17243A] hover:bg-[#DCE2EA]/40 border border-transparent",
+      "ae-btn-ghost bg-transparent text-[#17243A] hover:bg-[#DCE2EA]/40 border border-transparent",
     danger:
       "bg-red-700 text-white hover:bg-red-800 border border-red-700",
   };

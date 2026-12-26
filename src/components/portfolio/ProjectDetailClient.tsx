@@ -2,26 +2,38 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle2, Code2, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Code2, ExternalLink, Globe, MessageCircle } from "lucide-react";
+import { getFlagshipBySlug } from "@/data/flagship-projects";
 import { useLocale } from "@/i18n/LocaleContext";
+import { trackPortfolioInteraction, trackWhatsAppClick } from "@/lib/analytics/tracking";
 import { getPublishedProjects } from "@/lib/firebase/firestore-service";
 import type { ProjectItem } from "@/types/ecosystem";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { GlassCard } from "@/components/ui/GlassCard";
 
 export function ProjectDetailClient({ slug }: { slug: string }) {
   const { locale, dict, tText, tList } = useLocale();
-  const [project, setProject] = useState<ProjectItem | null>(null);
-  const [loading, setLoading] = useState(true);
+  const initialFlagship = getFlagshipBySlug(slug) || null;
+  const [project, setProject] = useState<ProjectItem | null>(initialFlagship);
+  const [loading, setLoading] = useState(!initialFlagship);
 
   useEffect(() => {
     getPublishedProjects()
-      .then((list) => setProject(list.find((p) => p.slug === slug) || null))
+      .then((list) => setProject(list.find((p) => p.slug === slug) || initialFlagship))
       .catch(() => undefined)
       .finally(() => setLoading(false));
-  }, [slug]);
+  }, [slug, initialFlagship]);
+
+  useEffect(() => {
+    if (!project) return;
+    trackPortfolioInteraction({
+      action: "case_study_view",
+      projectSlug: project.slug,
+      projectTitle: project.title.ar,
+      liveUrl: project.liveUrl,
+    });
+  }, [project]);
 
   const DirectionalArrow = locale === "ar" ? ArrowLeft : ArrowRight;
 
@@ -61,9 +73,10 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
 
       <GlassCard strong className="space-y-6 p-6 sm:p-10">
         <div className="space-y-3">
-          <Badge variant="blue">
-            {dict.projectCategories[project.category] || project.category}
-          </Badge>
+          <div className="inline-flex items-center gap-2 text-xs font-extrabold tracking-wide text-[#4A6284] uppercase">
+            <span aria-hidden="true" className="h-[2px] w-6 bg-[#071F49]" />
+            <span>{dict.projectCategories[project.category] || project.category}</span>
+          </div>
           <h1 className="text-3xl font-extrabold text-[#071F49] sm:text-4xl">
             {tText(project.title)}
           </h1>
@@ -72,7 +85,7 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
           </p>
         </div>
 
-        {project.coverImage && (
+        {project.coverImage ? (
           <div className="overflow-hidden rounded-2xl border border-[#DCE2EA]">
             <img
               src={project.coverImage}
@@ -80,20 +93,93 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
               className="w-full max-h-[520px] object-cover"
             />
           </div>
-        )}
+        ) : initialFlagship ? (
+          <div className="overflow-hidden rounded-2xl border border-[#C8D4E6] bg-[#F7F9FC]">
+            <div className="flex items-center justify-between bg-[#071F49] px-5 py-3 text-white">
+              <span dir="ltr" className="font-mono text-xs font-bold">
+                https://{initialFlagship.domainLabel}
+              </span>
+              <span className="text-xs font-semibold text-[#C8D4E6]">
+                {initialFlagship.sector[locale]}
+              </span>
+            </div>
+            <div className="grid gap-4 p-5 sm:grid-cols-3">
+              {initialFlagship.impactHighlights.map((item) => (
+                <div key={item.label.en} className="rounded-xl border border-[#C8D4E6] bg-white p-4">
+                  <div className="text-xs font-semibold text-[#4A6284]">{item.label[locale]}</div>
+                  <div className="mt-1.5 text-sm font-extrabold text-[#071F49]">
+                    {item.value[locale]}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
 
         <div className="flex flex-wrap gap-3">
           {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackPortfolioInteraction({
+                  action: "visit_live",
+                  projectSlug: project.slug,
+                  projectTitle: tText(project.title),
+                  liveUrl: project.liveUrl,
+                })
+              }
+            >
               <Button>
-                <ExternalLink className="h-4 w-4" />
-                <span>{locale === "ar" ? "معاينة المشروع" : "Visit Project"}</span>
+                <Globe className="h-4 w-4" />
+                <span>{locale === "ar" ? "زيارة الموقع الحي" : "Visit Live Platform"}</span>
+                <ExternalLink className="h-3.5 w-3.5" />
               </Button>
             </a>
           )}
+          <Link
+            href={`/contact?type=service&subject=${encodeURIComponent(
+              locale === "ar"
+                ? `طلب مشروع مشابه لـ ${tText(project.title)}`
+                : `Request project similar to ${tText(project.title)}`
+            )}`}
+            onClick={() =>
+              trackPortfolioInteraction({
+                action: "request_similar",
+                projectSlug: project.slug,
+                projectTitle: tText(project.title),
+              })
+            }
+          >
+            <Button variant="secondary">
+              <span>{locale === "ar" ? "اطلب مشروعاً مشابهاً" : "Build a Similar Project"}</span>
+              <DirectionalArrow className="h-4 w-4" />
+            </Button>
+          </Link>
+          <a
+            href={`https://wa.me/mr.elgarhy?text=${encodeURIComponent(
+              initialFlagship?.whatsappPrefill ||
+                (locale === "ar"
+                  ? `مرحبًا أستاذ أحمد، أرغب في تنفيذ مشروع مشابه لـ ${tText(project.title)}`
+                  : `Hello Ahmed, I would like to request a project similar to ${tText(project.title)}`)
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackWhatsAppClick({
+                source: "portfolio_detail",
+                serviceSlug: project.slug,
+              })
+            }
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#071F49]/25 bg-white px-4 py-2 text-sm font-bold text-[#071F49] transition hover:border-[#071F49] hover:bg-[#071F49] hover:text-white"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>{locale === "ar" ? "واتساب مباشر" : "Direct WhatsApp"}</span>
+          </a>
           {project.repoUrl && (
             <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-              <Button variant="secondary">
+              <Button variant="outline">
                 <Code2 className="h-4 w-4" />
                 <span>{locale === "ar" ? "المستودع التقني" : "Repository"}</span>
               </Button>
@@ -124,12 +210,8 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
             {locale === "ar" ? "دوري في المشروع" : "My Role"}
           </h2>
           <p className="text-sm leading-relaxed text-[#17243A]/85">{tText(project.role)}</p>
-          <div className="flex flex-wrap gap-2 pt-2">
-            {project.technologies.map((tech) => (
-              <Badge key={tech} variant="silver">
-                {tech}
-              </Badge>
-            ))}
+          <div className="mt-3 border-t border-[#DCE4F0] pt-3 text-xs font-bold text-[#4A6284]">
+            {project.technologies.join("  ·  ")}
           </div>
         </GlassCard>
 

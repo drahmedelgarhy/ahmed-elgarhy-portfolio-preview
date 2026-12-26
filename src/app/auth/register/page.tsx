@@ -14,7 +14,7 @@ import { useToast } from "@/components/ui/ToastProvider";
 export default function RegisterPage() {
   const router = useRouter();
   const { locale, dict } = useLocale();
-  const { user, loading, signUpEmail, signInGoogle } = useAuth();
+  const { user, loading, signUpEmail, signInGoogle, signInApple } = useAuth();
   const { showToast } = useToast();
 
   const [displayName, setDisplayName] = useState("");
@@ -76,19 +76,38 @@ export default function RegisterPage() {
           </p>
         </div>
 
-        <Button
-          type="button"
-          variant="secondary"
-          size="lg"
-          className="w-full"
-          loading={submitting}
-          onClick={() => signInGoogle(locale).catch((e) => showToast(String(e), "error"))}
-        >
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#071F49] text-[11px] font-bold text-white">
-            G
-          </span>
-          <span>{dict.auth.googleBtn}</span>
-        </Button>
+        <div className="space-y-2.5">
+          <Button
+            type="button"
+            variant="secondary"
+            size="lg"
+            className="w-full"
+            loading={submitting}
+            onClick={() => signInGoogle(locale).catch((e) => showToast(String(e), "error"))}
+          >
+            <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="#071F49"
+                d="M21.35 11.1h-9.17v2.98h5.27c-.23 1.49-1.74 4.38-5.27 4.38-3.17 0-5.76-2.63-5.76-5.86s2.59-5.86 5.76-5.86c1.81 0 3.02.77 3.71 1.43l2.53-2.44C16.79 4.22 14.68 3.3 12.18 3.3 7.05 3.3 2.9 7.45 2.9 12.6s4.15 9.3 9.28 9.3c5.36 0 8.91-3.77 8.91-9.08 0-.61-.07-1.08-.14-1.72z"
+              />
+            </svg>
+            <span>{dict.auth.googleBtn}</span>
+          </Button>
+
+          <Button
+            type="button"
+            variant="primary"
+            size="lg"
+            className="w-full"
+            loading={submitting}
+            onClick={() => signInApple(locale).catch((e) => showToast(String(e), "error"))}
+          >
+            <svg className="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16.36 12.76c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.34-.14-2.64.8-3.32.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.58 2.18-1.54 2.66-.39 6.6 1.09 8.75.73 1.05 1.59 2.23 2.72 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.69.71 2.85.69 1.18-.02 1.92-1.07 2.64-2.12.83-1.22 1.17-2.4 1.19-2.46-.03-.01-2.24-.86-2.26-3.52zm-2.19-6.51c.61-.74 1.02-1.77.91-2.8-.88.04-1.95.59-2.58 1.32-.56.65-1.06 1.7-.92 2.7.98.08 1.98-.49 2.59-1.22z" />
+            </svg>
+            <span>{dict.auth.appleBtn}</span>
+          </Button>
+        </div>
 
         <form onSubmit={handleRegister} className="space-y-3.5">
           <div className="relative">

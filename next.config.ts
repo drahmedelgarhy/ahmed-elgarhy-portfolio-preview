@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "ahmed-b7e70.firebasestorage.app",
+      },
+      {
+        protocol: "https",
         hostname: "ahmedelgarhy-dc160.firebasestorage.app",
       },
       {

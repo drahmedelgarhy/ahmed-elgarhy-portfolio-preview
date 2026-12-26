@@ -144,11 +144,6 @@ export function ExecutiveHero({
       data-hero-theme="pearl-white-luxury"
       onPointerMove={handleStagePointerMove}
       onPointerLeave={resetStageParallax}
-      style={{
-        backgroundColor: "#F8FAFF",
-        backgroundImage:
-          "radial-gradient(ellipse 68% 62% at 16% 18%, rgba(255, 255, 255, 0.98) 0%, transparent 58%), radial-gradient(ellipse 64% 66% at 84% 22%, rgba(226, 236, 250, 0.78) 0%, transparent 62%), radial-gradient(ellipse 72% 58% at 24% 88%, rgba(18, 80, 194, 0.11) 0%, transparent 64%), radial-gradient(ellipse 58% 54% at 78% 92%, rgba(7, 31, 73, 0.09) 0%, transparent 62%), linear-gradient(135deg, #FFFFFF 0%, #F5F8FE 46%, #EBF1FB 76%, #F2F6FD 100%)",
-      }}
       className="hero-pearl-stage relative overflow-hidden border-b border-[#071F49]/12"
     >
       {/* Subtle Pearl White & Fine Architectural Grid Backdrop */}
@@ -161,11 +156,7 @@ export function ExecutiveHero({
         <div className="hero-motion-royal-wave-b absolute -top-20 right-[4%] h-[380px] w-[380px] rounded-full sm:h-[520px] sm:w-[520px]" />
         <div
           ref={ambientLightRef}
-          style={{
-            background:
-              "radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(218, 232, 252, 0.36) 46%, transparent 72%)",
-          }}
-          className="absolute left-1/4 top-1/4 h-[420px] w-[420px] rounded-full transition-transform duration-500 ease-out will-change-transform"
+          className="hero-ambient-spotlight absolute left-1/4 top-1/4 h-[420px] w-[420px] rounded-full transition-transform duration-500 ease-out will-change-transform"
         />
         <motion.div
           style={reducedMotion ? undefined : { y: bgGridScrollY }}

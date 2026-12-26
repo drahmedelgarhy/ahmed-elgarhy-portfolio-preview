@@ -149,8 +149,8 @@ export const DEFAULT_OWNER_PROFILE: OwnerProfile = {
       visible: true,
     },
   ],
-  standingPortraitUrl: "/images/ahmed-portrait-standing.jpg",
-  executivePortraitUrl: "/images/ahmed-portrait-executive.jpg",
+  standingPortraitUrl: "/images/ahmed-portrait-original.png",
+  executivePortraitUrl: "/images/ahmed-portrait-original.png",
   logoUrl: "/brand/ae-infinity.png",
   cvPublishedAr: false,
   cvPublishedEn: false,
@@ -707,6 +707,58 @@ export const DEFAULT_EXPERTISE: ExpertiseItem[] = [
     order: 14,
     status: "published",
   },
+  {
+    id: "ai-solutions",
+    slug: "ai-solutions",
+    title: { ar: "الذكاء الاصطناعي وأتمتة الأعمال", en: "AI Solutions & Business Automation" },
+    tagline: { ar: "موظفو مبيعات ذكاء اصطناعي وأتمتة تربط موقعك وواتساب وCRM لتسريع المبيعات", en: "AI sales agents and automated workflows connecting web, WhatsApp, and CRM" },
+    description: {
+      ar: "تصميم وبناء وكلاء مبيعات وخدمة عملاء بالذكاء الاصطناعي يعملون على مدار الساعة باللهجتين العربية والخليجية والإنجليزية، وربط أنظمة الأتمتة لتسجيل العملاء المحتملين وإصدار العروض تلقائياً.",
+      en: "Architecting 24/7 bilingual AI sales and support agents alongside n8n/API automation pipelines connecting storefronts, WhatsApp, Google Sheets, and CRMs.",
+    },
+    skills: {
+      ar: ["بناء وكلاء المبيعات AI", "أتمتة واتساب وCRM", "تكامل API وWebhooks", "توليد المحتوى والإعلانات بالـ AI"],
+      en: ["AI Sales Agent Engineering", "WhatsApp & CRM Automation", "API & Webhook Orchestration", "AI Commercial Creative Workflows"],
+    },
+    services: {
+      ar: ["موظف مبيعات ذكاء اصطناعي للموقع وواتساب", "أتمتة تسجيل الليدز وإرسال العروض", "بناء أدوات AI داخلية لملفات الشركة"],
+      en: ["24/7 Website & WhatsApp AI Agent", "Automated Lead & Quote Pipelines", "Private RAG & Internal AI Tools"],
+    },
+    tools: ["Gemini & LLM APIs", "n8n / Make Workflows", "WhatsApp Business API", "Next.js Edge Functions", "RAG Knowledge Bases"],
+    practicalExperience: {
+      ar: "دمج تقنيات الذكاء الاصطناعي التطبيقي في منصات مثل العقار والأسواق الرقمية لأتمتة التفاعل وتقليل وقت الاستجابة.",
+      en: "Applied production AI systems powering lead qualification, semantic workflows, and automated client onboarding across regional platforms.",
+    },
+    relatedProjectCategories: ["ai-automation", "web-development"],
+    order: 15,
+    status: "published",
+  },
+  {
+    id: "game-development",
+    slug: "game-development",
+    title: { ar: "تصميم وبرمجة الألعاب والتجارب التفاعلية", en: "Game Development & Interactive Gamification" },
+    tagline: { ar: "ألعاب ويب وموبايل تفاعلية وتجارب 2D/3D ترفع التفاعل والمبيعات", en: "Interactive 2D/3D web, mobile, and branded promotional games that drive retention" },
+    description: {
+      ar: "تصميم وبرمجة الألعاب التفاعلية لمتصفحات الويب والهواتف (HTML5 / Three.js / WebGL / Mobile)، بما يشمل ألعاب التلعيب التسويقي للبراندات (Gamification) وتجميع بيانات العملاء المحتملين بأسلوب مبتكر.",
+      en: "Engineering smooth 2D/3D browser and cross-platform mobile games plus branded gamification experiences (Spin & Win, seasonal quests) built for engagement and lead capture.",
+    },
+    skills: {
+      ar: ["محركات HTML5 وWebGL", "تطوير ألعاب Three.js وCanvas", "تصميم اقتصاد اللعبة والمراحل", "ألعاب التلعيب التسويقي للبراندات"],
+      en: ["HTML5 & WebGL Game Loops", "Three.js & Canvas 2D/3D", "Core Loop & Progression Design", "Branded Lead-Gen Gamification"],
+    },
+    services: {
+      ar: ["ألعاب ترويجية وتفاعلية للعلامات التجارية", "ألعاب ويب وموبايل 2D و3D خفيفة", "لوحات صدارة ونظام نقاط ومكافآت"],
+      en: ["Branded Promotional Mini-Games", "2D/3D Web & Mobile Arcade Builds", "Leaderboards & Reward Engines"],
+    },
+    tools: ["TypeScript", "Three.js", "HTML5 Canvas / Phaser", "Capacitor Mobile Packaging", "Firebase Realtime"],
+    practicalExperience: {
+      ar: "بناء واجهات وتجارب تفاعلية ثلاثية الأبعاد سريعة التحميل ومتوافقة مع أجهزة الجوال والمتصفحات الحديثة.",
+      en: "Built high-frame-rate WebGL interactive scenes and mobile-ready client-side experiences optimized for instant browser playback.",
+    },
+    relatedProjectCategories: ["mobile-applications", "web-development", "ui-ux"],
+    order: 16,
+    status: "published",
+  },
 ];
 
 export const DEFAULT_SKILLS: SkillItem[] = [
@@ -988,7 +1040,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     telegram: "https://t.me/ahmedelgarhyone",
     snapchat: "https://www.snapchat.com/add/mr.elgarhy",
   },
-  gaMeasurementId: "G-Z0FPFCEDTY",
+  gaMeasurementId: "G-NNF03718MC",
   homeSections: {
     showTestimonials: true,
     showArticles: true,

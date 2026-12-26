@@ -25,7 +25,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="mt-20 border-t border-[#DCE2EA] bg-white/90 pb-20 md:pb-8">
+    <footer className="ae-portfolio-footer mt-20 border-t border-[#DCE2EA] bg-white/90 pb-20 md:pb-8">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="space-y-4">
@@ -69,8 +69,18 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/stores" className="hover:text-[#071F49]">
+                  {locale === "ar" ? "المتاجر الإلكترونية الجاهزة" : "Ready-Made Online Stores"}
+                </Link>
+              </li>
+              <li>
                 <Link href="/services/ecommerce" className="hover:text-[#071F49]">
                   {locale === "ar" ? "التجارة الإلكترونية" : "E-Commerce Growth"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/ai-solutions" className="hover:text-[#071F49]">
+                  {locale === "ar" ? "الذكاء الاصطناعي والأتمتة" : "AI & Business Automation"}
                 </Link>
               </li>
               <li>
@@ -86,6 +96,16 @@ export function Footer() {
               <li>
                 <Link href="/services/mobile-apps" className="hover:text-[#071F49]">
                   {locale === "ar" ? "برمجة تطبيقات الجوال" : "Mobile App Development"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/game-development" className="hover:text-[#071F49]">
+                  {locale === "ar" ? "تصميم وبرمجة الألعاب" : "Game Development"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/motion-graphics" className="hover:text-[#071F49]">
+                  {locale === "ar" ? "موشن جرافيك" : "Motion Graphics"}
                 </Link>
               </li>
               <li>
@@ -115,6 +135,7 @@ export function Footer() {
             </h3>
             <ul className="space-y-2 text-sm text-[#17243A]/80">
               <li><Link href="/certifications" className="hover:text-[#071F49]">{dict.nav.certifications}</Link></li>
+              <li><Link href="/courses" className="font-semibold text-[#071F49] hover:text-[#1250C2]">{locale === "ar" ? "أكاديمية الكورسات المجانية" : "AI Courses Academy"}</Link></li>
               <li><Link href="/training" className="hover:text-[#071F49]">{dict.nav.training}</Link></li>
               <li><Link href="/articles" className="hover:text-[#071F49]">{dict.nav.articles}</Link></li>
               <li><Link href="/portal" className="hover:text-[#071F49]">{dict.nav.portal}</Link></li>

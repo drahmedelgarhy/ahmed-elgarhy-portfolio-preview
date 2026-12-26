@@ -5,6 +5,7 @@ import {
   createUserWithEmailAndPassword,
   getRedirectResult,
   GoogleAuthProvider,
+  OAuthProvider,
   onAuthStateChanged,
   sendEmailVerification,
   sendPasswordResetEmail,
@@ -17,6 +18,7 @@ import {
 } from "firebase/auth";
 import { addDoc, collection, doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 import { OWNER_ADMIN_EMAIL } from "@/data/verified-content";
+import { trackAuthEvent } from "@/lib/analytics/tracking";
 import type { Locale, UserProfile, UserRole } from "@/types/ecosystem";
 import { getFirebaseServices, hasFirebaseConfig } from "./client";
 
@@ -48,6 +50,7 @@ interface AuthContextValue {
   signInEmail: (email: string, password: string) => Promise<User>;
   signUpEmail: (input: RegisterInput) => Promise<User>;
   signInGoogle: (preferredLocale?: Locale) => Promise<User | null>;
+  signInApple: (preferredLocale?: Locale) => Promise<User | null>;
   sendResetEmail: (email: string) => Promise<void>;
   resendVerificationEmail: () => Promise<void>;
   logout: () => Promise<void>;
@@ -83,8 +86,12 @@ async function upsertUserDoc(
 
   const fallbackProfile: UserProfile = {
     uid: firebaseUser.uid,
-    email: firebaseUser.email || "",
-    displayName: extra?.displayName || firebaseUser.displayName || firebaseUser.email?.split("@")[0] || "User",
+    email: firebaseUser.email || extra?.email || "",
+    displayName:
+      extra?.displayName ||
+      firebaseUser.displayName ||
+      firebaseUser.email?.split("@")[0] ||
+      "Client",
     phone: extra?.phone || "",
     company: extra?.company || "",
     jobTitle: extra?.jobTitle || "",
@@ -200,6 +207,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setAuthError(null);
     const { auth } = getFirebaseServices();
     const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+    trackAuthEvent("login", "email");
     return cred.user;
   }, []);
 
@@ -227,6 +235,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       adminStatus
     );
     setProfile(created);
+    trackAuthEvent("sign_up", "email");
     return cred.user;
   }, []);
 
@@ -242,6 +251,35 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const synced = await upsertUserDoc(result.user, { preferredLocale }, adminStatus);
       setProfile(synced);
       setIsAdmin(adminStatus);
+      trackAuthEvent("login", "google");
+      return result.user;
+    } catch (err: unknown) {
+      const code = typeof err === "object" && err && "code" in err ? String((err as { code: string }).code) : "";
+      if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+        await signInWithRedirect(auth, provider);
+        return null;
+      }
+      throw err;
+    }
+  }, []);
+
+  const signInApple = useCallback(async (preferredLocale: Locale = "ar") => {
+    setAuthError(null);
+    const { auth } = getFirebaseServices();
+    const provider = new OAuthProvider("apple.com");
+    provider.addScope("email");
+    provider.addScope("name");
+    provider.setCustomParameters({
+      locale: preferredLocale === "ar" ? "ar" : "en",
+    });
+
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const adminStatus = await resolveIsAdmin(result.user);
+      const synced = await upsertUserDoc(result.user, { preferredLocale }, adminStatus);
+      setProfile(synced);
+      setIsAdmin(adminStatus);
+      trackAuthEvent("login", "apple");
       return result.user;
     } catch (err: unknown) {
       const code = typeof err === "object" && err && "code" in err ? String((err as { code: string }).code) : "";
@@ -311,6 +349,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signInEmail,
       signUpEmail,
       signInGoogle,
+      signInApple,
       sendResetEmail,
       resendVerificationEmail,
       logout,
@@ -326,6 +365,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signInEmail,
       signUpEmail,
       signInGoogle,
+      signInApple,
       sendResetEmail,
       resendVerificationEmail,
       logout,

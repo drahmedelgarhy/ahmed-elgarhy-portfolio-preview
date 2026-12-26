@@ -2,12 +2,13 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Briefcase, ExternalLink, Search, Video } from "lucide-react";
+import { Briefcase, Search } from "lucide-react";
+import { FLAGSHIP_PROJECTS } from "@/data/flagship-projects";
 import { useLocale } from "@/i18n/LocaleContext";
 import { useAuth } from "@/lib/firebase/auth-context";
 import { getPublishedProjects } from "@/lib/firebase/firestore-service";
 import type { ProjectCategory, ProjectItem } from "@/types/ecosystem";
-import { Badge } from "@/components/ui/Badge";
+import { FlagshipPortfolioShowcase } from "@/components/portfolio/FlagshipPortfolioShowcase";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -29,10 +30,10 @@ const CATEGORIES: ("all" | ProjectCategory)[] = [
 ];
 
 export default function PortfolioPage() {
-  const { locale, dict, tText } = useLocale();
+  const { locale, dict } = useLocale();
   const { isAdmin } = useAuth();
-  const [projects, setProjects] = useState<ProjectItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [projects, setProjects] = useState<ProjectItem[]>(FLAGSHIP_PROJECTS);
+  const [loading, setLoading] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<"all" | ProjectCategory>("all");
   const [queryText, setQueryText] = useState("");
 
@@ -138,56 +139,7 @@ export default function PortfolioPage() {
           }
         />
       ) : (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project) => (
-            <Link key={project.id} href={`/portfolio/${project.slug}`}>
-              <GlassCard interactive padding="none" className="flex h-full flex-col overflow-hidden">
-                <div className="relative aspect-video w-full overflow-hidden bg-[#ECEFF4]">
-                  {project.coverImage ? (
-                    <img
-                      src={project.coverImage}
-                      alt={tText(project.title)}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-[#6682AA]">
-                      <Briefcase className="h-10 w-10" />
-                    </div>
-                  )}
-                  {project.videoUrl && (
-                    <span className="absolute top-3 end-3 inline-flex items-center gap-1 rounded-full bg-[#071F49]/85 px-2.5 py-1 text-[11px] font-semibold text-white">
-                      <Video className="h-3 w-3" />
-                      <span>Video</span>
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex flex-1 flex-col justify-between gap-4 p-5">
-                  <div className="space-y-2">
-                    <Badge variant="blue">
-                      {dict.projectCategories[project.category] || project.category}
-                    </Badge>
-                    <h2 className="text-lg font-bold text-[#071F49]">{tText(project.title)}</h2>
-                    <p className="text-sm text-[#17243A]/75 line-clamp-2">
-                      {tText(project.summary)}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-[#DCE2EA] pt-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.technologies.slice(0, 3).map((tech) => (
-                        <Badge key={tech} variant="silver">
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-                    <ExternalLink className="h-4 w-4 shrink-0 text-[#6682AA]" />
-                  </div>
-                </div>
-              </GlassCard>
-            </Link>
-          ))}
-        </div>
+        <FlagshipPortfolioShowcase projects={filtered} />
       )}
     </div>
   );

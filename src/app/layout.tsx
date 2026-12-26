@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Alexandria, Cairo, Inter } from "next/font/google";
 import { EcosystemProviders } from "@/components/providers/EcosystemProviders";
+import { TrackingScripts } from "@/components/analytics/TrackingScripts";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
@@ -81,9 +82,9 @@ export const metadata: Metadata = {
       "خدمات الميديا باينج، التسويق الإلكتروني والتجارة الإلكترونية، التسويق العقاري، وتصميم وبرمجة المواقع وتطبيقات App Store وGoogle Play وAppGallery في مصر والسعودية والإمارات وقطر والكويت.",
     images: [
       {
-        url: withBasePath("/images/ahmed-portrait-executive.jpg"),
-        width: 1024,
-        height: 682,
+        url: withBasePath("/images/ahmed-portrait-original.png"),
+        width: 682,
+        height: 1024,
         alt: "Ahmed Elgarhy — خبير ميديا باينج وتسويق إلكتروني وبرمجة مواقع وتطبيقات",
       },
     ],
@@ -93,12 +94,17 @@ export const metadata: Metadata = {
     title: "أحمد الجارحي | ميديا باينج، تسويق إلكتروني، برمجة المواقع والتطبيقات",
     description:
       "خبرة 15 عامًا في الميديا باينج، التسويق العقاري والتجارة الإلكترونية، وتصميم وبرمجة المواقع وتطبيقات App Store وGoogle Play وAppGallery في مصر والخليج.",
-    images: [withBasePath("/images/ahmed-portrait-executive.jpg")],
+    images: [withBasePath("/images/ahmed-portrait-original.png")],
   },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
     title: "Ahmed Elgarhy",
+  },
+  verification: {
+    other: {
+      "facebook-domain-verification": "vvjx2lxg1ss9xu5tn5yw6t4a9ji7bb",
+    },
   },
 };
 
@@ -111,10 +117,19 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
+      suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={`${alexandria.variable} ${cairo.variable} ${inter.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('ae_theme_v1');if(t==='dark'){document.documentElement.dataset.theme='dark';document.documentElement.classList.add('dark');}else{document.documentElement.dataset.theme='light';}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col pearl-grid-bg text-[#17243A] selection:bg-[#071F49] selection:text-white">
+        <TrackingScripts />
         <PersonStructuredData />
         <EcosystemProviders>
           <Navbar />

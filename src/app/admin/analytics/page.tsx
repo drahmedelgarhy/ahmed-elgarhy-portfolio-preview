@@ -50,7 +50,7 @@ export default function AdminAnalyticsPage() {
         <div>
           <h1 className="text-2xl font-extrabold text-[#071F49]">{dict.admin.analytics}</h1>
           <p className="text-sm text-[#6682AA]">
-            GA4 Property ID: {process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-Z0FPFCEDTY"}
+            GA4 Property ID: {process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-NNF03718MC"}
           </p>
         </div>
         <Badge variant="navy">Firebase + GA4 Active</Badge>

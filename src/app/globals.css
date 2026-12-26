@@ -93,6 +93,15 @@ html[lang="en"] body {
     linear-gradient(135deg, #ffffff 0%, #f5f8fe 44%, #ebf1fb 74%, #f2f6fd 100%);
 }
 
+.hero-ambient-spotlight {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(218, 232, 252, 0.36) 46%,
+    transparent 72%
+  );
+}
+
 @keyframes heroMotionDriftA {
   0% {
     transform: translate3d(-4%, -3%, 0) scale(1) rotate(0deg);
@@ -464,3 +473,478 @@ html[lang="en"] body {
     animation: none;
   }
 }
+
+/* ============================================================================
+   ROYAL NAVY DARK THEME (data-theme="dark")
+   Matches the Royal Navy 3D portrait studio backdrop (#051636 / #071F49 / #0A2858)
+   with Brushed Platinum (#C8D4E6 / #94A7C2) and Pure White (#FFFFFF) contrast.
+   ============================================================================ */
+html[data-theme="dark"] {
+  --pearl-white: #071F49;
+  --pure-white: #0A2858;
+  --soft-silver: rgba(200, 212, 230, 0.24);
+  --muted-blue: #C8D4E6;
+  --text-dark: #F7F9FC;
+  --glass-bg: rgba(10, 40, 88, 0.76);
+  --glass-bg-strong: rgba(12, 45, 102, 0.92);
+  --glass-border: rgba(200, 212, 230, 0.26);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: #071F49;
+  color: #F7F9FC;
+}
+
+html[data-theme="dark"] .pearl-grid-bg {
+  background-color: #061A3D;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(200, 212, 230, 0.11) 0%, transparent 44%),
+    radial-gradient(circle at 88% 12%, rgba(18, 80, 194, 0.18) 0%, transparent 42%),
+    linear-gradient(to right, rgba(200, 212, 230, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 212, 230, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Executive Hero — Deep Royal Navy Studio Stage */
+html[data-theme="dark"] .hero-pearl-stage {
+  background-color: #051636;
+  border-color: rgba(200, 212, 230, 0.22);
+  background-image:
+    radial-gradient(ellipse 68% 62% at 16% 18%, rgba(200, 212, 230, 0.12) 0%, transparent 58%),
+    radial-gradient(ellipse 64% 66% at 84% 22%, rgba(18, 80, 194, 0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 72% 58% at 24% 88%, rgba(200, 212, 230, 0.09) 0%, transparent 64%),
+    radial-gradient(ellipse 58% 54% at 78% 92%, rgba(4, 14, 34, 0.65) 0%, transparent 62%),
+    linear-gradient(135deg, #051636 0%, #071F49 44%, #0A2858 76%, #0C2D66 100%);
+}
+
+html[data-theme="dark"] .hero-ambient-spotlight {
+  background: radial-gradient(
+    circle,
+    rgba(200, 212, 230, 0.14) 0%,
+    rgba(18, 80, 194, 0.12) 46%,
+    transparent 72%
+  );
+}
+
+html[data-theme="dark"] .hero-motion-royal-wave-a {
+  background: radial-gradient(
+    ellipse 70% 65% at 50% 50%,
+    rgba(200, 212, 230, 0.14) 0%,
+    rgba(18, 80, 194, 0.14) 46%,
+    transparent 74%
+  );
+}
+
+html[data-theme="dark"] .hero-motion-royal-wave-b {
+  background: radial-gradient(
+    circle,
+    rgba(200, 212, 230, 0.12) 0%,
+    rgba(148, 167, 194, 0.08) 44%,
+    transparent 72%
+  );
+}
+
+html[data-theme="dark"] .hero-motion-navy-pool-a {
+  background: radial-gradient(
+    circle,
+    rgba(18, 80, 194, 0.18) 0%,
+    rgba(200, 212, 230, 0.07) 45%,
+    transparent 72%
+  );
+}
+
+html[data-theme="dark"] .hero-motion-navy-pool-b {
+  background: radial-gradient(
+    ellipse 75% 60% at 50% 50%,
+    rgba(200, 212, 230, 0.10) 0%,
+    rgba(13, 60, 145, 0.14) 48%,
+    transparent 76%
+  );
+}
+
+html[data-theme="dark"] .hero-motion-pearl-sheen {
+  background: linear-gradient(
+    118deg,
+    transparent 12%,
+    rgba(200, 212, 230, 0.12) 38%,
+    rgba(255, 255, 255, 0.06) 54%,
+    rgba(148, 167, 194, 0.08) 68%,
+    transparent 88%
+  );
+}
+
+html[data-theme="dark"] .hero-fine-grid {
+  background-image:
+    linear-gradient(to right, rgba(200, 212, 230, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 212, 230, 0.07) 1px, transparent 1px);
+}
+
+html[data-theme="dark"] .hero-logo-depth-aura {
+  background: radial-gradient(
+    ellipse 66% 56% at 50% 50%,
+    rgba(200, 212, 230, 0.24) 0%,
+    rgba(148, 167, 194, 0.12) 44%,
+    transparent 84%
+  );
+}
+
+html[data-theme="dark"] .hero-portrait-pearl-shadow {
+  filter: drop-shadow(-10px 22px 32px rgba(3, 10, 26, 0.70))
+    drop-shadow(0 0 18px rgba(200, 212, 230, 0.14));
+}
+
+/* Preserve 100% Original Sculpted Wordmark & Eagle Emblem Colors on Dark Royal Navy */
+html[data-theme="dark"] img[src*="ae-wordmark.png"],
+html[data-theme="dark"] img[src*="wordmark-parts"] {
+  filter: drop-shadow(0 6px 16px rgba(3, 10, 26, 0.55));
+}
+
+html[data-theme="dark"] img[src*="ae-infinity.png"] {
+  filter: drop-shadow(0 4px 16px rgba(200, 212, 230, 0.30));
+}
+
+html[data-theme="dark"] .hero-wordmark-stage {
+  filter: drop-shadow(0 2px 14px rgba(200, 212, 230, 0.24));
+}
+
+/* Header, Footer & Mobile Bottom Navigation */
+html[data-theme="dark"] header.sticky {
+  background-color: rgba(5, 22, 54, 0.90);
+  border-color: rgba(200, 212, 230, 0.20);
+}
+
+html[data-theme="dark"] footer {
+  background-color: rgba(5, 22, 54, 0.94);
+  border-color: rgba(200, 212, 230, 0.20);
+}
+
+html[data-theme="dark"] nav[aria-label="Mobile Quick Navigation"] {
+  background-color: rgba(5, 22, 54, 0.96);
+  border-color: rgba(200, 212, 230, 0.22);
+}
+
+/* Architectural Matte Glass Surfaces */
+html[data-theme="dark"] .glass-surface {
+  background: rgba(10, 40, 88, 0.78);
+  border-color: rgba(200, 212, 230, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 16px 36px -16px rgba(3, 10, 26, 0.65);
+}
+
+html[data-theme="dark"] .glass-surface-strong {
+  background: rgba(12, 45, 102, 0.92);
+  border-color: rgba(200, 212, 230, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 24px 52px -18px rgba(3, 10, 26, 0.78);
+}
+
+/* Global Surface & Typography Harmonization */
+html[data-theme="dark"] [class*="bg-white"]:not(.ae-btn-primary):not(.ae-nav-active):not(.hero-btn-primary),
+html[data-theme="dark"] [class*="bg-[#FFFFFF]"]:not(.ae-btn-primary):not(.ae-nav-active):not(.hero-btn-primary) {
+  background-color: #0A2858;
+}
+
+html[data-theme="dark"] [class*="bg-[#F7F8FA]"],
+html[data-theme="dark"] [class*="bg-[#F7F9FC]"],
+html[data-theme="dark"] [class*="bg-[#F8FAFF]"],
+html[data-theme="dark"] [class*="bg-[#F9FBFF]"],
+html[data-theme="dark"] [class*="bg-[#EEF3FA]"],
+html[data-theme="dark"] [class*="bg-[#ECEFF4]"] {
+  background-color: #08224D;
+}
+
+html[data-theme="dark"] [class*="bg-[#071F49]"]:not(.ae-btn-primary):not(.ae-nav-active):not(.hero-btn-primary) {
+  background-color: #051636;
+  border-color: rgba(200, 212, 230, 0.28);
+}
+
+/* Structural Micro-Accents (3px top bars, 2px eyebrow rules, square bullets, progress fills) */
+html[data-theme="dark"] [class*="h-[3px]"][class*="bg-[#071F49]"],
+html[data-theme="dark"] [class*="h-[2px]"][class*="bg-[#071F49]"],
+html[data-theme="dark"] [class*="h-1.5"][class*="w-1.5"][class*="bg-[#071F49]"],
+html[data-theme="dark"] [class*="rounded-full"][class*="bg-[#071F49]"] {
+  background-color: #C8D4E6;
+}
+
+html[data-theme="dark"] [class*="bg-[#DCE2EA]"] {
+  background-color: rgba(200, 212, 230, 0.18);
+}
+
+/* Primary & Dark Ink Typography -> Pure Crisp White */
+html[data-theme="dark"] [class*="text-[#071F49]"],
+html[data-theme="dark"] [class*="text-[#0A2858]"],
+html[data-theme="dark"] [class*="text-[#0B224C]"],
+html[data-theme="dark"] [class*="text-[#17243A]"],
+html[data-theme="dark"] [class*="text-[#1F314F]"],
+html[data-theme="dark"] [class*="text-[#253652]"] {
+  color: #F7F9FC;
+}
+
+/* Secondary Taglines, Responsibilities & Muted Labels -> High-Contrast Platinum */
+html[data-theme="dark"] [class*="text-[#2E4364]"],
+html[data-theme="dark"] [class*="text-[#2E4B7C]"],
+html[data-theme="dark"] [class*="text-[#3B5172]"] {
+  color: #DCE6F4;
+}
+
+html[data-theme="dark"] [class*="text-[#4A6284]"],
+html[data-theme="dark"] [class*="text-[#4F6486]"],
+html[data-theme="dark"] [class*="text-[#5B7294]"],
+html[data-theme="dark"] [class*="text-[#6682AA]"],
+html[data-theme="dark"] [class*="text-[#1250C2]"] {
+  color: #B8CBE4;
+}
+
+html[data-theme="dark"] a[class*="text-[#1250C2]"]:hover {
+  color: #FFFFFF;
+}
+
+/* Crisp Platinum Borders */
+html[data-theme="dark"] [class*="border-[#DCE2EA]"],
+html[data-theme="dark"] [class*="border-[#C8D4E6]"],
+html[data-theme="dark"] [class*="border-[#DCE4F0]"],
+html[data-theme="dark"] [class*="border-[#D4DFEE]"],
+html[data-theme="dark"] [class*="border-[#C7D4E6]"],
+html[data-theme="dark"] [class*="border-[#C6D2E3]"],
+html[data-theme="dark"] [class*="border-[#C6D3E6]"],
+html[data-theme="dark"] [class*="border-[#E6EDF7]"] {
+  border-color: rgba(200, 212, 230, 0.26);
+}
+
+html[data-theme="dark"] [class*="border-[#071F49]"] {
+  border-color: rgba(200, 212, 230, 0.36);
+}
+
+html[data-theme="dark"] [class*="border-t-[#071F49]"] {
+  border-top-color: #C8D4E6;
+}
+
+html[data-theme="dark"] [class*="border-s-[#071F49]"] {
+  border-inline-start-color: #C8D4E6;
+}
+
+/* Sculptural 3D Card Shadows (Replace Light-Mode #DCE5F2 / #C6D3E6 Bottom Lips) */
+html[data-theme="dark"] [class*="#DCE5F2"][class*="shadow-"],
+html[data-theme="dark"] [class*="#C6D3E6"][class*="shadow-"] {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 5px 0 -1px #04122B,
+    0 20px 44px -18px rgba(2, 8, 22, 0.80);
+}
+
+html[data-theme="dark"] .group:hover > [class*="#DCE5F2"][class*="shadow-"],
+html[data-theme="dark"] .group:hover > [class*="#C6D3E6"][class*="shadow-"],
+html[data-theme="dark"] [class*="#DCE5F2"][class*="shadow-"]:hover,
+html[data-theme="dark"] [class*="#C6D3E6"][class*="shadow-"]:hover {
+  border-color: rgba(200, 212, 230, 0.55);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 7px 0 -1px #030D20,
+    0 28px 56px -18px rgba(2, 8, 22, 0.92);
+}
+
+/* Card Hover Arrow Circle Inversion (ExpertiseCard3D & ServicesHubPage) */
+html[data-theme="dark"] .group:hover [class*="group-hover:bg-[#071F49]"] {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #071F49;
+}
+
+html[data-theme="dark"] .group:hover [class*="group-hover:bg-[#071F49]"] * {
+  color: #071F49;
+}
+
+/* Brushed Platinum Trust Pill keeps Royal Navy ink on silver surface */
+html[data-theme="dark"] [class*="from-[#DCE5F2]"] {
+  color: #071F49;
+}
+
+/* Hero Service Pills, CV Group, and Orbit Labels */
+html[data-theme="dark"] [data-hero-ui="service-selector"] a,
+html[data-theme="dark"] [data-hero-cv-group="true"] {
+  background-color: rgba(12, 45, 102, 0.86);
+  border-color: rgba(200, 212, 230, 0.30);
+  color: #F7F9FC;
+}
+
+html[data-theme="dark"] [data-hero-ui="service-selector"] a:hover {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #071F49;
+}
+
+html[data-theme="dark"] [data-hero-cv-group="true"] button {
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] [data-hero-cv-group="true"] button:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] [data-hero-cv-group="true"] svg {
+  color: #C8D4E6;
+}
+
+html[data-theme="dark"] [data-portrait-locked="true"] a span.rounded-full {
+  background-color: rgba(7, 31, 73, 0.92);
+  border-color: rgba(200, 212, 230, 0.34);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] [data-portrait-locked="true"] a:hover span.rounded-full {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #071F49;
+}
+
+/* Primary, Secondary, Outline & Ghost Buttons + Active Nav (High Specificity) */
+html[data-theme="dark"] .hero-btn-primary,
+html[data-theme="dark"] .ae-btn-primary,
+html[data-theme="dark"] .ae-nav-active {
+  background: #FFFFFF;
+  background-color: #FFFFFF;
+  color: #071F49;
+  border-color: #FFFFFF;
+  box-shadow: 0 12px 28px -10px rgba(3, 10, 26, 0.65);
+}
+
+html[data-theme="dark"] .hero-btn-primary *,
+html[data-theme="dark"] .ae-btn-primary *,
+html[data-theme="dark"] .ae-nav-active * {
+  color: #071F49;
+}
+
+html[data-theme="dark"] .hero-btn-primary:hover,
+html[data-theme="dark"] .ae-btn-primary:hover {
+  background: #DCE5F2;
+  background-color: #DCE5F2;
+  color: #071F49;
+}
+
+html[data-theme="dark"] .hero-btn-secondary,
+html[data-theme="dark"] .ae-btn-secondary {
+  background: rgba(12, 45, 102, 0.88);
+  background-color: rgba(12, 45, 102, 0.88);
+  color: #FFFFFF;
+  border-color: rgba(200, 212, 230, 0.38);
+}
+
+html[data-theme="dark"] .hero-btn-secondary:hover,
+html[data-theme="dark"] .ae-btn-secondary:hover {
+  background: rgba(200, 212, 230, 0.18);
+  background-color: rgba(200, 212, 230, 0.18);
+  color: #FFFFFF;
+  border-color: #C8D4E6;
+}
+
+html[data-theme="dark"] .ae-btn-outline {
+  color: #FFFFFF;
+  border-color: rgba(200, 212, 230, 0.42);
+}
+
+html[data-theme="dark"] .ae-btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .ae-btn-ghost,
+html[data-theme="dark"] .ae-nav-link {
+  color: #E8EFFA;
+}
+
+html[data-theme="dark"] .ae-nav-link:hover,
+html[data-theme="dark"] .ae-btn-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+}
+
+/* Section Eyebrow Rules & Badges */
+html[data-theme="dark"] .ae-eyebrow-rule {
+  background-color: #C8D4E6;
+}
+
+html[data-theme="dark"] .ae-badge-navy {
+  border-color: #C8D4E6;
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .ae-badge-silver {
+  border-color: rgba(200, 212, 230, 0.35);
+  color: #C8D4E6;
+}
+
+/* Form Controls */
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background-color: #061A3D;
+  color: #FFFFFF;
+  border-color: rgba(200, 212, 230, 0.30);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #94A7C2;
+}
+
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] select:focus {
+  border-color: #C8D4E6;
+}
+
+/* ==========================================================================
+   STANDALONE 2035 STOREFRONT SHELL ISOLATION (AURA ATELIER)
+   Prevents portfolio dark-mode CSS rules & chrome from affecting standalone stores
+   ========================================================================== */
+body:has([data-standalone-store="true"]) header.ae-portfolio-header,
+body:has([data-standalone-store="true"]) footer.ae-portfolio-footer,
+body:has([data-standalone-store="true"]) nav[aria-label="Mobile Quick Navigation"],
+body:has([data-standalone-store="true"]) .ae-portfolio-cookie,
+body:has([data-native-app-shell="true"]) header.ae-portfolio-header,
+body:has([data-native-app-shell="true"]) footer.ae-portfolio-footer,
+body:has([data-native-app-shell="true"]) nav[aria-label="Mobile Quick Navigation"],
+body:has([data-native-app-shell="true"]) .ae-portfolio-cookie {
+  display: none !important;
+}
+
+.aura-spatial-grid {
+  background-image:
+    linear-gradient(to right, rgba(124, 201, 245, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 201, 245, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+html[data-theme="dark"] .aura-spatial-dark,
+.aura-spatial-dark {
+  background-color: #07090d !important;
+  color: #f4f6fa !important;
+}
+
+html[data-theme="dark"] .aura-spatial-light,
+.aura-spatial-light {
+  background-color: #eceff4 !important;
+  color: #0a0b0f !important;
+}
+
+html[data-theme="dark"] .aura-spatial-dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-theme="dark"] .aura-spatial-dark textarea,
+html[data-theme="dark"] .aura-spatial-dark select {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  color: #f4f6fa !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-theme="dark"] .aura-spatial-light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-theme="dark"] .aura-spatial-light textarea,
+html[data-theme="dark"] .aura-spatial-light select {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  color: #0a0b0f !important;
+  border-color: rgba(199, 208, 220, 0.9) !important;
+}
+

@@ -14,7 +14,7 @@
         "oAuthBrandDisplayName": "Ahmed Elgarhy",
         "supportEmail": "ahmed.elgarhy10@gmail.com",
         "authorizedRedirectUris": [
-          "https://ahmedelgarhy-dc160.firebaseapp.com/__/auth/handler",
+          "https://ahmed-b7e70.firebaseapp.com/__/auth/handler",
           "https://ahmedelgarhy.com/__/auth/handler",
           "http://localhost:3070/__/auth/handler"
         ]

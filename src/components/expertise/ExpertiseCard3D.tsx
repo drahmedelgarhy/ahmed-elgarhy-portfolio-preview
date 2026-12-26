@@ -21,6 +21,8 @@ const EXPERTISE_ICON_MAP: Record<string, string> = {
   "life-coaching": "/brand/hero-icons/coaching.png",
   "professional-training": "/brand/expertise-icons/training-education.png",
   "marketing-education": "/brand/expertise-icons/training-education.png",
+  "ai-solutions": "/brand/hero-icons/ai.png",
+  "game-development": "/brand/hero-icons/software.png",
 };
 
 interface ExpertiseCard3DProps {

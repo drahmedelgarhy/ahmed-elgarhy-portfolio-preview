@@ -30,6 +30,20 @@ export async function generateMetadata({
       url: canonical,
       title: `${service.metaTitle.ar} | أحمد الجارحي`,
       description: service.metaDescription.ar,
+      images: [
+        {
+          url: "/images/ahmed-portrait-original.png",
+          width: 682,
+          height: 1024,
+          alt: service.metaTitle.ar,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${service.metaTitle.ar} | أحمد الجارحي`,
+      description: service.metaDescription.ar,
+      images: ["/images/ahmed-portrait-original.png"],
     },
   };
 }
@@ -65,6 +79,18 @@ export default async function ServiceDetailPage({
           { "@type": "Country", name: "Bahrain" },
           { "@type": "Country", name: "Oman" },
         ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${serviceUrl}#faq`,
+        mainEntity: service.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question.ar,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer.ar,
+          },
+        })),
       },
       {
         "@type": "BreadcrumbList",

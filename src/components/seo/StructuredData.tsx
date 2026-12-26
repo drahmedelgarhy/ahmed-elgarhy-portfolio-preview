@@ -1,5 +1,6 @@
 import React from "react";
 import { SEO_SERVICES } from "@/data/seo-services";
+import { FLAGSHIP_PROJECTS } from "@/data/flagship-projects";
 
 export function PersonStructuredData() {
   const areaServed = [
@@ -29,7 +30,7 @@ export function PersonStructuredData() {
         name: "Ahmed Elgarhy",
         alternateName: ["أحمد الجارحي", "د. أحمد الجارحي"],
         url: "https://ahmedelgarhy.com",
-        image: "https://ahmedelgarhy.com/images/ahmed-portrait-standing.jpg",
+        image: "https://ahmedelgarhy.com/images/ahmed-portrait-original.png",
         jobTitle:
           "خبير ميديا باينج، مدير تسويق إلكتروني وعقاري، مهندس برمجة مواقع وتطبيقات موبايل ومصمم UI/UX",
         description:
@@ -53,6 +54,8 @@ export function PersonStructuredData() {
           "Real Estate Marketing",
           "E-Commerce Growth",
           "Full-Stack Software Development",
+          "Game Development",
+          "Motion Graphics & Video Ads",
           "UI/UX Design",
           "Life Coaching",
           "TOT Training",
@@ -87,6 +90,8 @@ export function PersonStructuredData() {
           "تصميم المواقع وواجهات المستخدم UI/UX",
           "برمجة المواقع والأنظمة السحابية",
           "برمجة تطبيقات الموبايل (App Store وGoogle Play وAppGallery)",
+          "تصميم وبرمجة الألعاب التفاعلية 2D و 3D",
+          "إنتاج الموشن جرافيك والفيديوهات الإعلانية",
           "اللايف كوتشينج والتدريب القيادي TOT",
         ],
         hasOfferCatalog: {
@@ -103,6 +108,24 @@ export function PersonStructuredData() {
             },
           })),
         },
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://ahmedelgarhy.com/#portfolio",
+        name: "Flagship Platforms & Case Studies by Ahmed Elgarhy",
+        itemListElement: FLAGSHIP_PROJECTS.map((proj, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          item: {
+            "@type": "SoftwareApplication",
+            name: proj.title.ar,
+            alternateName: proj.title.en,
+            url: proj.liveUrl || `https://ahmedelgarhy.com/portfolio/${proj.slug}`,
+            applicationCategory: proj.sector.en,
+            description: proj.summary.ar,
+            creator: { "@id": "https://ahmedelgarhy.com/#person" },
+          },
+        })),
       },
     ],
   };

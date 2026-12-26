@@ -160,6 +160,7 @@ export const arDictionary = {
     registerBtn: "إنشاء الحساب",
     resetBtn: "إرسال رابط الاستعادة",
     googleBtn: "المتابعة بحساب Google",
+    appleBtn: "المتابعة بحساب Apple",
     noAccount: "ليس لديك حساب؟",
     createAccount: "أنشئ حسابًا الآن",
     hasAccount: "لديك حساب بالفعل؟",

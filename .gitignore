@@ -43,3 +43,6 @@ ui-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local large media exports
+*.mp4

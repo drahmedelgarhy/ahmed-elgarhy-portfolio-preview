@@ -35,6 +35,17 @@ rules_version = '2';
 //   - CMS collections with status ('draft'|'published').
 //   - Publicly readable ONLY when status == 'published'; full access for admin.
 //
+// Collection: courses/{courseId}
+//   - Academy / courses CMS collection with status ('draft'|'published').
+//   - Publicly readable ONLY when status == 'published'; full access for admin.
+//   - Fields: slug (req string 2..120), categoryId (req enum),
+//     title/shortTitle/summary/level/totalDurationLabel (req BilingualText),
+//     iconSrc (req asset URL string 1..300), status ('draft'|'published'),
+//     lessons (req list <= 60); opt id, order, relatedServiceSlug,
+//     relatedServiceLabel, seoTitle, metaDescription, keywords, totalDurationIso,
+//     accessBadge, toolsHighlight, aeoDirectAnswer, geoFacts, teaches, faqs,
+//     createdAt, updatedAt.
+//
 // Collection: skills/{id}
 //   - Publicly readable ONLY when visible == true; full access for admin.
 //   - Fields: id (opt string), name (req BilingualText), category (req enum),
@@ -512,6 +523,51 @@ service cloud.firestore {
         isValidBilingualText(data.description, 0, 3500) &&
         isValidBilingualList(data.topics, 40) &&
         data.order is number && data.order >= 0 && data.order <= 10000 &&
+        data.status in ['draft', 'published'] &&
+        isOptionalTimestamp('createdAt') &&
+        isOptionalTimestamp('updatedAt');
+    }
+
+    function isValidCourse(data) {
+      return hasOnlyAllowedFields([
+          'id', 'slug', 'categoryId', 'order', 'relatedServiceSlug',
+          'relatedServiceLabel', 'title', 'shortTitle', 'seoTitle',
+          'summary', 'metaDescription', 'keywords', 'iconSrc', 'level',
+          'totalDurationIso', 'totalDurationLabel', 'accessBadge',
+          'toolsHighlight', 'aeoDirectAnswer', 'geoFacts', 'teaches',
+          'faqs', 'lessons', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'slug', 'categoryId', 'title', 'shortTitle', 'summary',
+          'iconSrc', 'level', 'totalDurationLabel', 'status', 'lessons'
+        ]) &&
+        isValidOptionalString('id', 1, 140) &&
+        isValidString(data.slug, 2, 120) &&
+        data.categoryId in [
+          'ai-video-motion', 'web-ecommerce',
+          'marketing-tracking', 'career-leadership'
+        ] &&
+        (!('order' in data) || (data.order is number && data.order >= 0 && data.order <= 10000)) &&
+        isValidOptionalString('relatedServiceSlug', 0, 120) &&
+        isValidOptionalBilingualText('relatedServiceLabel', 0, 200) &&
+        isValidBilingualText(data.title, 1, 250) &&
+        isValidBilingualText(data.shortTitle, 1, 150) &&
+        isValidOptionalBilingualText('seoTitle', 0, 250) &&
+        isValidBilingualText(data.summary, 0, 2500) &&
+        isValidOptionalBilingualText('metaDescription', 0, 600) &&
+        (!('keywords' in data) || isValidList(data.keywords, 30)) &&
+        isValidString(data.iconSrc, 1, 300) &&
+        isValidAssetUrl(data.iconSrc, 300) &&
+        isValidBilingualText(data.level, 0, 120) &&
+        isValidOptionalString('totalDurationIso', 0, 40) &&
+        isValidBilingualText(data.totalDurationLabel, 0, 120) &&
+        isValidOptionalBilingualText('accessBadge', 0, 150) &&
+        (!('toolsHighlight' in data) || isValidList(data.toolsHighlight, 20)) &&
+        isValidOptionalBilingualText('aeoDirectAnswer', 0, 2000) &&
+        (!('geoFacts' in data) || isValidList(data.geoFacts, 12)) &&
+        (!('teaches' in data) || isValidList(data.teaches, 20)) &&
+        (!('faqs' in data) || isValidList(data.faqs, 20)) &&
+        isValidList(data.lessons, 60) &&
         data.status in ['draft', 'published'] &&
         isOptionalTimestamp('createdAt') &&
         isOptionalTimestamp('updatedAt');
@@ -1001,6 +1057,12 @@ service cloud.firestore {
     match /training/{id} {
       allow read: if resource.data.status == 'published' || isAdmin();
       allow create, update: if isAdmin() && isValidTraining(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /courses/{courseId} {
+      allow read: if isAdmin() || (resource != null && resource.data.status == 'published');
+      allow create, update: if isAdmin() && isValidCourse(request.resource.data);
       allow delete: if isAdmin();
     }
 

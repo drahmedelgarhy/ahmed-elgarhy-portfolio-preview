@@ -26,6 +26,13 @@ import {
   DEFAULT_SKILLS,
   DEFAULT_TRAINING_PROGRAMS,
 } from "@/data/verified-content";
+import { FLAGSHIP_PROJECTS, mergeWithFlagshipProjects } from "@/data/flagship-projects";
+import {
+  COURSES_CATALOG,
+  type CourseCategoryId,
+  type CourseDetail,
+  type CourseLesson,
+} from "@/data/courses";
 import type {
   ActivityLogItem,
   AnalyticsEvent,
@@ -140,7 +147,7 @@ export async function getPublishedSkills(): Promise<SkillItem[]> {
 }
 
 export async function getPublishedProjects(): Promise<ProjectItem[]> {
-  if (!hasFirebaseConfig()) return [];
+  if (!hasFirebaseConfig()) return FLAGSHIP_PROJECTS;
   try {
     const { db } = getFirebaseServices();
     const q = query(
@@ -149,9 +156,9 @@ export async function getPublishedProjects(): Promise<ProjectItem[]> {
       orderBy("order", "asc")
     );
     const snap = await getDocs(q);
-    return mapDocs<ProjectItem>(snap as never);
+    return mergeWithFlagshipProjects(mapDocs<ProjectItem>(snap as never));
   } catch {
-    return [];
+    return FLAGSHIP_PROJECTS;
   }
 }
 
@@ -870,3 +877,427 @@ export type AdminSnapshotPayload = {
   analytics: AnalyticsEvent[];
   activityLogs: ActivityLogItem[];
 };
+
+// ---------- Dynamic Cloud-Synced Courses CMS (Zero App-Store Rebuild) ----------
+
+export type AdminCourseRecord = CourseDetail & {
+  id?: string;
+  status: "published" | "draft";
+  order?: number;
+  isRemote?: boolean;
+  isBuiltIn?: boolean;
+};
+
+const VALID_COURSE_CATEGORIES: CourseCategoryId[] = [
+  "ai-video-motion",
+  "web-ecommerce",
+  "marketing-tracking",
+  "career-leadership",
+];
+
+function safeCategory(value: unknown): CourseCategoryId {
+  if (typeof value === "string" && VALID_COURSE_CATEGORIES.includes(value as CourseCategoryId)) {
+    return value as CourseCategoryId;
+  }
+  return "ai-video-motion";
+}
+
+function safeBilingual(value: unknown, fallbackAr = "", fallbackEn = ""): { ar: string; en: string } {
+  if (value && typeof value === "object") {
+    const obj = value as { ar?: unknown; en?: unknown };
+    const ar = typeof obj.ar === "string" ? obj.ar : fallbackAr;
+    const en = typeof obj.en === "string" ? obj.en : fallbackEn || ar;
+    return { ar, en };
+  }
+  return { ar: fallbackAr, en: fallbackEn || fallbackAr };
+}
+
+export function normalizeCourseVideoUrl(rawUrl?: string): string {
+  const input = (rawUrl || "").trim();
+  if (!input) return "";
+
+  // Standard YouTube watch URL -> embed
+  try {
+    const parsed = new URL(input);
+    const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+
+    if (host === "youtu.be") {
+      const id = parsed.pathname.split("/").filter(Boolean)[0];
+      if (id) return `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1`;
+    }
+
+    if (host === "youtube.com" || host === "m.youtube.com") {
+      if (parsed.pathname.startsWith("/embed/")) {
+        return input;
+      }
+      if (parsed.pathname === "/watch") {
+        const id = parsed.searchParams.get("v");
+        if (id) return `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1`;
+      }
+      if (parsed.pathname.startsWith("/shorts/")) {
+        const id = parsed.pathname.split("/")[2];
+        if (id) return `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1`;
+      }
+      if (parsed.pathname.startsWith("/live/")) {
+        const id = parsed.pathname.split("/")[2];
+        if (id) return `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1`;
+      }
+    }
+
+    if (host === "vimeo.com") {
+      const id = parsed.pathname.split("/").filter(Boolean)[0];
+      if (id && /^\d+$/.test(id)) return `https://player.vimeo.com/video/${id}`;
+    }
+  } catch {
+    // Allow relative or non-standard URLs to pass through unchanged
+  }
+
+  return input;
+}
+
+function hydrateCourseRecord(
+  raw: Partial<AdminCourseRecord> & { id: string },
+  base?: CourseDetail
+): CourseDetail {
+  const slug = (typeof raw.slug === "string" && raw.slug.trim()) || base?.slug || raw.id;
+  const title = safeBilingual(raw.title, base?.title.ar || slug, base?.title.en || slug);
+  const shortTitle = safeBilingual(raw.shortTitle, base?.shortTitle.ar || title.ar, base?.shortTitle.en || title.en);
+  const summary = safeBilingual(raw.summary, base?.summary.ar || "", base?.summary.en || "");
+
+  const rawLessons = Array.isArray(raw.lessons) ? (raw.lessons as CourseLesson[]) : base?.lessons || [];
+  const lessons: CourseLesson[] = rawLessons.map((lesson, idx) => ({
+    id: lesson?.id || `${slug}-ep-${idx + 1}`,
+    slug: lesson?.slug || `lesson-${idx + 1}`,
+    access:
+      lesson?.access === "web_free" || lesson?.access === "app_free" || lesson?.access === "vip_exclusive"
+        ? lesson.access
+        : idx === 0
+          ? "web_free"
+          : "app_free",
+    durationMinutes:
+      typeof lesson?.durationMinutes === "number" && Number.isFinite(lesson.durationMinutes)
+        ? Math.max(1, lesson.durationMinutes)
+        : 15,
+    title: safeBilingual(lesson?.title, `درس ${idx + 1}`, `Lesson ${idx + 1}`),
+    summary: safeBilingual(lesson?.summary, "", ""),
+    outcome: safeBilingual(lesson?.outcome, "", ""),
+    videoUrl: typeof lesson?.videoUrl === "string" ? lesson.videoUrl.trim() : "",
+    episodeLabel: safeBilingual(
+      lesson?.episodeLabel,
+      idx === 0 ? "الدرس الافتتاحي" : "درس عملي",
+      idx === 0 ? "Opening Lesson" : "Hands-On Lesson"
+    ),
+    chapters: Array.isArray(lesson?.chapters) ? lesson.chapters : [],
+    setupChecklist: Array.isArray(lesson?.setupChecklist) ? lesson.setupChecklist : [],
+    tools: Array.isArray(lesson?.tools) ? lesson.tools : [],
+    prompts: Array.isArray(lesson?.prompts) ? lesson.prompts : [],
+  }));
+
+  return {
+    slug,
+    categoryId: safeCategory(raw.categoryId ?? base?.categoryId),
+    iconSrc:
+      typeof raw.iconSrc === "string" && raw.iconSrc.trim()
+        ? raw.iconSrc.trim()
+        : base?.iconSrc || "/brand/hero-icons/ai.png",
+    relatedServiceSlug:
+      typeof raw.relatedServiceSlug === "string" && raw.relatedServiceSlug.trim()
+        ? raw.relatedServiceSlug.trim()
+        : base?.relatedServiceSlug || "digital-marketing",
+    relatedServiceLabel: safeBilingual(
+      raw.relatedServiceLabel,
+      base?.relatedServiceLabel.ar || "خدمات أحمد الجارحي",
+      base?.relatedServiceLabel.en || "Ahmed Elgarhy Services"
+    ),
+    title,
+    shortTitle,
+    seoTitle: safeBilingual(raw.seoTitle, base?.seoTitle.ar || title.ar, base?.seoTitle.en || title.en),
+    summary,
+    metaDescription: safeBilingual(
+      raw.metaDescription,
+      base?.metaDescription.ar || summary.ar,
+      base?.metaDescription.en || summary.en
+    ),
+    keywords: Array.isArray(raw.keywords) ? raw.keywords.filter((k) => typeof k === "string") : base?.keywords || [],
+    level: safeBilingual(raw.level, base?.level.ar || "مبتدئ إلى متقدم", base?.level.en || "Beginner to Pro"),
+    totalDurationIso:
+      typeof raw.totalDurationIso === "string" && raw.totalDurationIso.trim()
+        ? raw.totalDurationIso.trim()
+        : base?.totalDurationIso || "PT1H",
+    totalDurationLabel: safeBilingual(
+      raw.totalDurationLabel,
+      base?.totalDurationLabel.ar || "ساعة واحدة",
+      base?.totalDurationLabel.en || "1h"
+    ),
+    accessBadge: safeBilingual(
+      raw.accessBadge,
+      base?.accessBadge.ar || "متاح الآن داخل التطبيق",
+      base?.accessBadge.en || "Live in App"
+    ),
+    toolsHighlight: Array.isArray(raw.toolsHighlight)
+      ? raw.toolsHighlight.filter((t) => typeof t === "string")
+      : base?.toolsHighlight || [],
+    aeoDirectAnswer: safeBilingual(
+      raw.aeoDirectAnswer,
+      base?.aeoDirectAnswer.ar || summary.ar,
+      base?.aeoDirectAnswer.en || summary.en
+    ),
+    geoFacts: Array.isArray(raw.geoFacts) ? raw.geoFacts : base?.geoFacts || [],
+    teaches: Array.isArray(raw.teaches) ? raw.teaches : base?.teaches || [],
+    faqs: Array.isArray(raw.faqs) ? raw.faqs : base?.faqs || [],
+    lessons,
+  };
+}
+
+export function mergeCoursesWithRemote(
+  remoteDocs: Array<Partial<AdminCourseRecord> & { id: string }>
+): CourseDetail[] {
+  const builtInMap = new Map<string, CourseDetail>(COURSES_CATALOG.map((c) => [c.slug, c]));
+  const overrides = new Map<string, CourseDetail>();
+  const customAdditions: Array<{ order: number; course: CourseDetail }> = [];
+
+  for (const docItem of remoteDocs) {
+    if (docItem.status && docItem.status !== "published") continue;
+    const slug = (typeof docItem.slug === "string" && docItem.slug.trim()) || docItem.id;
+    const base = builtInMap.get(slug);
+    const hydrated = hydrateCourseRecord(docItem, base);
+    if (base) {
+      overrides.set(slug, hydrated);
+    } else {
+      customAdditions.push({
+        order: typeof docItem.order === "number" ? docItem.order : 0,
+        course: hydrated,
+      });
+    }
+  }
+
+  customAdditions.sort((a, b) => a.order - b.order);
+  const mergedBuiltIn = COURSES_CATALOG.map((course) => overrides.get(course.slug) || course);
+
+  return [...customAdditions.map((item) => item.course), ...mergedBuiltIn];
+}
+
+export function subscribePublishedCourses(
+  callback: (courses: CourseDetail[]) => void
+): Unsubscribe {
+  if (!hasFirebaseConfig()) {
+    callback(COURSES_CATALOG);
+    return () => undefined;
+  }
+
+  try {
+    const { db } = getFirebaseServices();
+    const q = query(collection(db, "courses"), where("status", "==", "published"));
+    return onSnapshot(
+      q,
+      (snap) => {
+        const remote = mapDocs<Partial<AdminCourseRecord> & { id: string }>(snap as never);
+        callback(mergeCoursesWithRemote(remote));
+      },
+      () => {
+        callback(COURSES_CATALOG);
+      }
+    );
+  } catch {
+    callback(COURSES_CATALOG);
+    return () => undefined;
+  }
+}
+
+export async function getPublishedCourses(): Promise<CourseDetail[]> {
+  if (!hasFirebaseConfig()) return COURSES_CATALOG;
+  try {
+    const { db } = getFirebaseServices();
+    const q = query(collection(db, "courses"), where("status", "==", "published"));
+    const snap = await getDocs(q);
+    const remote = mapDocs<Partial<AdminCourseRecord> & { id: string }>(snap as never);
+    return mergeCoursesWithRemote(remote);
+  } catch {
+    return COURSES_CATALOG;
+  }
+}
+
+export async function getAdminCourses(): Promise<AdminCourseRecord[]> {
+  const builtInDefaults: AdminCourseRecord[] = COURSES_CATALOG.map((course, idx) => ({
+    ...course,
+    id: course.slug,
+    status: "published" as const,
+    order: idx + 1,
+    isBuiltIn: true,
+    isRemote: false,
+  }));
+
+  if (!hasFirebaseConfig()) return builtInDefaults;
+
+  try {
+    const { db } = getFirebaseServices();
+    const snap = await getDocs(query(collection(db, "courses"), limit(200)));
+    const remoteDocs = mapDocs<Partial<AdminCourseRecord> & { id: string }>(snap as never);
+    const remoteMap = new Map<string, Partial<AdminCourseRecord> & { id: string }>();
+    for (const r of remoteDocs) {
+      const slug = (typeof r.slug === "string" && r.slug.trim()) || r.id;
+      remoteMap.set(slug, r);
+    }
+
+    const builtInSlugs = new Set(COURSES_CATALOG.map((c) => c.slug));
+    const mergedBuiltIn: AdminCourseRecord[] = builtInDefaults.map((item) => {
+      const remote = remoteMap.get(item.slug);
+      if (!remote) return item;
+      const hydrated = hydrateCourseRecord(remote, item);
+      return {
+        ...hydrated,
+        id: remote.id || item.slug,
+        status: remote.status === "draft" ? "draft" : "published",
+        order: typeof remote.order === "number" ? remote.order : item.order,
+        isBuiltIn: true,
+        isRemote: true,
+      };
+    });
+
+    const customOnly: AdminCourseRecord[] = [];
+    for (const remote of remoteDocs) {
+      const slug = (typeof remote.slug === "string" && remote.slug.trim()) || remote.id;
+      if (builtInSlugs.has(slug)) continue;
+      const hydrated = hydrateCourseRecord(remote);
+      customOnly.push({
+        ...hydrated,
+        id: remote.id || slug,
+        status: remote.status === "draft" ? "draft" : "published",
+        order: typeof remote.order === "number" ? remote.order : 0,
+        isBuiltIn: false,
+        isRemote: true,
+      });
+    }
+
+    customOnly.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    return [...customOnly, ...mergedBuiltIn];
+  } catch {
+    return builtInDefaults;
+  }
+}
+
+export async function saveAdminCourse(
+  course: AdminCourseRecord,
+  actor: { uid: string; email: string }
+): Promise<void> {
+  const cleanSlug = course.slug.trim().toLowerCase();
+  if (!cleanSlug || cleanSlug.length < 2) {
+    throw new Error("Course slug must be at least 2 characters.");
+  }
+
+  const sanitizedLessons: CourseLesson[] = (course.lessons || []).slice(0, 60).map((lesson, idx) => ({
+    id: lesson.id || `${cleanSlug}-ep-${idx + 1}`,
+    slug: lesson.slug || `lesson-${idx + 1}`,
+    access: lesson.access || (idx === 0 ? "web_free" : "app_free"),
+    durationMinutes: Math.max(1, Number(lesson.durationMinutes) || 15),
+    title: {
+      ar: (lesson.title?.ar || `درس ${idx + 1}`).trim(),
+      en: (lesson.title?.en || lesson.title?.ar || `Lesson ${idx + 1}`).trim(),
+    },
+    summary: {
+      ar: (lesson.summary?.ar || "").trim(),
+      en: (lesson.summary?.en || lesson.summary?.ar || "").trim(),
+    },
+    outcome: {
+      ar: (lesson.outcome?.ar || "").trim(),
+      en: (lesson.outcome?.en || lesson.outcome?.ar || "").trim(),
+    },
+    videoUrl: normalizeCourseVideoUrl(lesson.videoUrl),
+    episodeLabel: {
+      ar: (lesson.episodeLabel?.ar || (idx === 0 ? "الدرس الافتتاحي" : "درس عملي")).trim(),
+      en: (lesson.episodeLabel?.en || (idx === 0 ? "Opening Lesson" : "Hands-On Lesson")).trim(),
+    },
+    chapters: Array.isArray(lesson.chapters) ? lesson.chapters : [],
+    setupChecklist: Array.isArray(lesson.setupChecklist) ? lesson.setupChecklist : [],
+    tools: Array.isArray(lesson.tools) ? lesson.tools : [],
+    prompts: Array.isArray(lesson.prompts)
+      ? lesson.prompts.filter((p) => (p.promptText || "").trim().length > 0)
+      : [],
+  }));
+
+  const payload = {
+    id: cleanSlug,
+    slug: cleanSlug,
+    categoryId: safeCategory(course.categoryId),
+    status: course.status === "draft" ? "draft" : "published",
+    order: typeof course.order === "number" && Number.isFinite(course.order) ? course.order : 0,
+    iconSrc: (course.iconSrc || "/brand/hero-icons/ai.png").trim(),
+    relatedServiceSlug: (course.relatedServiceSlug || "digital-marketing").trim(),
+    relatedServiceLabel: {
+      ar: (course.relatedServiceLabel?.ar || "خدمات أحمد الجارحي").trim(),
+      en: (course.relatedServiceLabel?.en || "Ahmed Elgarhy Services").trim(),
+    },
+    title: {
+      ar: course.title.ar.trim(),
+      en: (course.title.en || course.title.ar).trim(),
+    },
+    shortTitle: {
+      ar: (course.shortTitle.ar || course.title.ar).trim(),
+      en: (course.shortTitle.en || course.shortTitle.ar || course.title.en || course.title.ar).trim(),
+    },
+    seoTitle: {
+      ar: (course.seoTitle?.ar || `${course.title.ar} | أحمد الجارحي`).trim(),
+      en: (course.seoTitle?.en || `${course.title.en || course.title.ar} | Ahmed Elgarhy`).trim(),
+    },
+    summary: {
+      ar: course.summary.ar.trim(),
+      en: (course.summary.en || course.summary.ar).trim(),
+    },
+    metaDescription: {
+      ar: (course.metaDescription?.ar || course.summary.ar).trim(),
+      en: (course.metaDescription?.en || course.summary.en || course.summary.ar).trim(),
+    },
+    keywords: (course.keywords || []).slice(0, 30),
+    level: {
+      ar: (course.level?.ar || "مبتدئ إلى متقدم").trim(),
+      en: (course.level?.en || "Beginner to Pro").trim(),
+    },
+    totalDurationIso: (course.totalDurationIso || "PT1H").trim(),
+    totalDurationLabel: {
+      ar: (course.totalDurationLabel?.ar || "ساعة واحدة").trim(),
+      en: (course.totalDurationLabel?.en || "1h").trim(),
+    },
+    accessBadge: {
+      ar: (course.accessBadge?.ar || "الحلقة الأولى مفتوحة · الباقي داخل التطبيق").trim(),
+      en: (course.accessBadge?.en || "Episode 1 Open · Full Track in App").trim(),
+    },
+    toolsHighlight: (course.toolsHighlight || []).slice(0, 20),
+    aeoDirectAnswer: {
+      ar: (course.aeoDirectAnswer?.ar || course.summary.ar).trim(),
+      en: (course.aeoDirectAnswer?.en || course.summary.en || course.summary.ar).trim(),
+    },
+    geoFacts: (course.geoFacts || []).slice(0, 12),
+    teaches: (course.teaches || []).slice(0, 20),
+    faqs: (course.faqs || []).slice(0, 20),
+    lessons: sanitizedLessons,
+    updatedAt: serverTimestamp(),
+  };
+
+  const { db } = getFirebaseServices();
+  await setDoc(doc(db, "courses", cleanSlug), payload, { merge: true });
+
+  await logAdminActivity({
+    actorUid: actor.uid,
+    actorEmail: actor.email,
+    action: "update",
+    collectionName: "courses",
+    targetId: cleanSlug,
+    summary: `Published/updated course "${course.shortTitle.ar || course.title.ar}" (${payload.status})`,
+  });
+}
+
+export async function deleteAdminCourse(
+  slug: string,
+  actor: { uid: string; email: string }
+): Promise<void> {
+  const { db } = getFirebaseServices();
+  await deleteDoc(doc(db, "courses", slug));
+  await logAdminActivity({
+    actorUid: actor.uid,
+    actorEmail: actor.email,
+    action: "delete",
+    collectionName: "courses",
+    targetId: slug,
+    summary: `Deleted cloud course document "${slug}"`,
+  });
+}

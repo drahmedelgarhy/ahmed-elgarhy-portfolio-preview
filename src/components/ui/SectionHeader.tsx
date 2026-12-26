@@ -37,7 +37,7 @@ export function SectionHeader({
               align === "center" && "mx-auto justify-center"
             )}
           >
-            <span aria-hidden="true" className="h-[2px] w-6 bg-[#071F49]" />
+            <span aria-hidden="true" className="ae-eyebrow-rule h-[2px] w-6 bg-[#071F49]" />
             <span>{eyebrow}</span>
           </div>
         )}

@@ -19,7 +19,7 @@ try {
   const admin = require("firebase-admin");
   if (!admin.apps.length) {
     admin.initializeApp({
-      projectId: "ahmedelgarhy-dc160",
+      projectId: "ahmed-b7e70",
     });
   }
 

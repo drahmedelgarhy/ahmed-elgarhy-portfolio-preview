@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/i18n/LocaleContext";
+import { updateAnalyticsConsent } from "@/lib/analytics/tracking";
 import { Button } from "../ui/Button";
 
 const CONSENT_KEY = "ae_cookie_consent";
@@ -28,11 +29,12 @@ export function CookieBanner() {
     } catch {
       // Ignore storage write error.
     }
+    updateAnalyticsConsent(choice);
     setVisible(false);
   };
 
   return (
-    <div className="fixed bottom-16 inset-x-3 z-50 mx-auto max-w-3xl md:bottom-4">
+    <div className="ae-portfolio-cookie fixed bottom-16 inset-x-3 z-50 mx-auto max-w-3xl md:bottom-4">
       <div className="flex flex-col items-start justify-between gap-2.5 rounded-2xl border border-[#DCE2EA] bg-white px-4 py-3 shadow-[0_16px_40px_-10px_rgba(7,31,73,0.22)] sm:flex-row sm:items-center">
         <p className="text-[11px] leading-relaxed text-[#17243A] sm:text-xs">
           {locale === "ar"

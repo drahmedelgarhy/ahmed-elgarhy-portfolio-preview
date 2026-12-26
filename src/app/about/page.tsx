@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Award, CheckCircle2, Compass, Download, Eye, Shield, Users } from "lucide-react";
 import { DEFAULT_CERTIFICATIONS, DEFAULT_OWNER_PROFILE } from "@/data/verified-content";
 import { useLocale } from "@/i18n/LocaleContext";
-import { withBasePath } from "@/lib/base-path";
 import { getPublicProfile, getPublishedCertifications } from "@/lib/firebase/firestore-service";
 import type { CertificationItem, OwnerProfile } from "@/types/ecosystem";
 import { Badge } from "@/components/ui/Badge";
@@ -13,6 +12,7 @@ import { Button } from "@/components/ui/Button";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { useCvEngine } from "@/components/cv/CvEngineProvider";
+import { AboutPortrait3DFrame } from "@/components/about/AboutPortrait3DFrame";
 
 export default function AboutPage() {
   const { locale, tText, tList } = useLocale();
@@ -65,21 +65,13 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 lg:col-span-5">
-          <GlassCard strong padding="sm" className="overflow-hidden rounded-3xl">
-            <img
-              src={withBasePath(profile.standingPortraitUrl || "/images/ahmed-portrait-standing.jpg")}
-              alt="Ahmed Elgarhy Standing Portrait"
-              className="aspect-[3/4] w-full rounded-2xl object-cover object-top"
-            />
-          </GlassCard>
-          <GlassCard strong padding="sm" className="mt-6 overflow-hidden rounded-3xl">
-            <img
-              src={withBasePath(profile.executivePortraitUrl || "/images/ahmed-portrait-executive.jpg")}
-              alt="Ahmed Elgarhy Executive Portrait"
-              className="aspect-[3/4] w-full rounded-2xl object-cover object-center"
-            />
-          </GlassCard>
+        <div className="flex justify-center lg:col-span-5">
+          <AboutPortrait3DFrame
+            nameAr={profile.nameAr}
+            nameEn={profile.nameEn}
+            yearsOfExperience={profile.yearsOfExperience}
+            locale={locale}
+          />
         </div>
       </section>
 
