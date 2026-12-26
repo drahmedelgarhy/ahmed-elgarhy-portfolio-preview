@@ -43,6 +43,7 @@ import { useLocale } from "@/i18n/LocaleContext";
 import { useTheme } from "@/components/theme/ThemeContext";
 import { useAuth } from "@/lib/firebase/auth-context";
 import {
+  isDirectVideoUrl,
   normalizeCourseVideoUrl,
   subscribePublishedCourses,
 } from "@/lib/firebase/firestore-service";
@@ -539,14 +540,30 @@ export function NativeAppShellClient() {
                     </button>
                   </div>
                 ) : activeLesson.videoUrl ? (
-                  <div className="relative h-full w-full">
-                    <iframe
-                      src={normalizeCourseVideoUrl(activeLesson.videoUrl)}
-                      title={isAr ? activeLesson.title.ar : activeLesson.title.en}
-                      className="h-full w-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
+                  <div className="relative h-full w-full bg-[#04122B]">
+                    {isDirectVideoUrl(activeLesson.videoUrl) ? (
+                      <video
+                        key={activeLesson.videoUrl}
+                        src={activeLesson.videoUrl}
+                        poster={
+                          selectedCourse.slug === "free-ai-video-motion" && activeLesson.id === "vm-ep-01"
+                            ? "https://media.ahmedelgarhy.com/courses/free-ai-video-motion/ep1-poster.jpg"
+                            : undefined
+                        }
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="h-full w-full bg-[#04122B] object-contain"
+                      />
+                    ) : (
+                      <iframe
+                        src={normalizeCourseVideoUrl(activeLesson.videoUrl)}
+                        title={isAr ? activeLesson.title.ar : activeLesson.title.en}
+                        className="h-full w-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    )}
                     <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between">
                       <button
                         type="button"
@@ -714,6 +731,82 @@ export function NativeAppShellClient() {
                     {isAr ? activeLesson.summary.ar : activeLesson.summary.en}
                   </p>
                 </div>
+
+                {/* Chapters (Timestamps synced to video!) */}
+                {activeLesson.chapters.length > 0 && (
+                  <div className="space-y-2">
+                    <h2 className={cn("text-sm font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                      {isAr ? "محاور وفصول الحلقة" : "Episode Chapters"}
+                    </h2>
+                    <div className="space-y-1.5">
+                      {activeLesson.chapters.map((ch) => (
+                        <div
+                          key={`${activeLesson.id}-${ch.time}`}
+                          className={cn("flex items-start gap-2.5 rounded-xl border px-3 py-2 text-xs", cardBg)}
+                        >
+                          <span
+                            dir="ltr"
+                            className={cn(
+                              "shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold",
+                              isDark ? "bg-[#04122B] text-[#60A5FA]" : "bg-[#F7F9FC] text-[#071F49]"
+                            )}
+                          >
+                            {ch.time}
+                          </span>
+                          <span className="leading-snug">{isAr ? ch.label.ar : ch.label.en}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Setup Checklist & Challenge */}
+                {activeLesson.setupChecklist.length > 0 && (
+                  <div className="space-y-2">
+                    <h2 className={cn("text-sm font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                      {isAr ? "خطوات التطبيق وتحدي الحلقة" : "Setup Checklist & Challenge"}
+                    </h2>
+                    <div className="space-y-1.5">
+                      {activeLesson.setupChecklist.map((step, idx) => (
+                        <div
+                          key={`${activeLesson.id}-chk-${idx}`}
+                          className={cn("flex items-start gap-2.5 rounded-xl border px-3 py-2.5 text-xs", cardBg)}
+                        >
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
+                          <span className="leading-snug">{isAr ? step.ar : step.en}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Free Tools Links */}
+                {activeLesson.tools.length > 0 && (
+                  <div className="space-y-2">
+                    <h2 className={cn("text-sm font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                      {isAr ? `روابط الأدوات المجانية (${activeLesson.tools.length})` : `Free Tool Links (${activeLesson.tools.length})`}
+                    </h2>
+                    <div className="grid grid-cols-2 gap-2">
+                      {activeLesson.tools.map((tool) => (
+                        <a
+                          key={tool.id}
+                          href={tool.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={cn("rounded-xl border p-2.5 transition", cardBg)}
+                        >
+                          <div className="flex items-start justify-between gap-1">
+                            <p className="text-[11px] font-bold leading-snug">{tool.name}</p>
+                            <ExternalLink className="h-3 w-3 shrink-0 opacity-70" />
+                          </div>
+                          <p className={cn("mt-0.5 text-[10px] leading-snug", mutedText)}>
+                            {isAr ? tool.freePlanNote.ar : tool.freePlanNote.en}
+                          </p>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* Syllabus Selector */}
                 <div className="space-y-2">

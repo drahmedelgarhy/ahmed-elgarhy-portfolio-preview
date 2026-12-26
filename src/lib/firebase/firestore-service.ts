@@ -917,6 +917,18 @@ function safeBilingual(value: unknown, fallbackAr = "", fallbackEn = ""): { ar: 
   return { ar: fallbackAr, en: fallbackEn || fallbackAr };
 }
 
+export function isDirectVideoUrl(rawUrl?: string): boolean {
+  const input = (rawUrl || "").trim().toLowerCase();
+  if (!input) return false;
+  const clean = input.split("?")[0].split("#")[0];
+  return (
+    clean.endsWith(".mp4") ||
+    clean.endsWith(".webm") ||
+    clean.endsWith(".m3u8") ||
+    clean.endsWith(".mov")
+  );
+}
+
 export function normalizeCourseVideoUrl(rawUrl?: string): string {
   const input = (rawUrl || "").trim();
   if (!input) return "";

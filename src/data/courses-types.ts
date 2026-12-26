@@ -123,6 +123,26 @@ export const FREE_CORE_TOOLS: CourseToolLink[] = [
     url: "https://cline.bot/",
   },
   {
+    id: "kilo-marketplace",
+    name: "Kilo Code Extension",
+    category: { ar: "وكيل برمجي مجاني داخل VS Code", en: "Free VS Code Agent" },
+    freePlanNote: {
+      ar: "مجاني داخل سوق إضافات VS Code",
+      en: "Free in VS Code Marketplace",
+    },
+    url: "https://marketplace.visualstudio.com/items?itemName=kilocode.Kilo-Code",
+  },
+  {
+    id: "github-copilot-free",
+    name: "GitHub Copilot Free",
+    category: { ar: "مساعد برمجة مدمج", en: "Built-in Coding Copilot" },
+    freePlanNote: {
+      ar: "2,000 إكمال شهرياً + Agent Mode مجاناً",
+      en: "2,000 completions/mo + free Agent Mode",
+    },
+    url: "https://github.com/features/copilot",
+  },
+  {
     id: "openrouter",
     name: "OpenRouter (:free)",
     category: { ar: "بوابة الموديلات المجانية", en: "Free Model Router" },
@@ -185,5 +205,40 @@ export const FREE_CORE_TOOLS: CourseToolLink[] = [
     category: { ar: "تسجيل الشاشة والصوت", en: "Screen & Audio Capture" },
     freePlanNote: { ar: "مفتوح المصدر ومجاني تماماً", en: "Open-source and free" },
     url: "https://obsproject.com/",
+  },
+  {
+    id: "adobe-podcast",
+    name: "Adobe Podcast Enhance",
+    category: { ar: "تنقية الصوت بالذكاء الاصطناعي", en: "AI Voice Cleanup" },
+    freePlanNote: { ar: "مجاني لتنقية صوت الموبايل كاستوديو", en: "Free studio-grade voice enhancement" },
+    url: "https://podcast.adobe.com/enhance",
+  },
+  {
+    id: "imagefx-whisk",
+    name: "Google ImageFX / Whisk",
+    category: { ar: "توليد الصور والمشاهد", en: "AI Image Generation" },
+    freePlanNote: { ar: "مجاني من جوجل لصور منتجات وخلفيات", en: "Free Google tool for crisp ad visuals" },
+    url: "https://labs.google/fx/tools/image-fx",
+  },
+  {
+    id: "leonardo-ai",
+    name: "Leonardo AI",
+    category: { ar: "توليد صور برصيد يومي", en: "Daily-Quota AI Images" },
+    freePlanNote: { ar: "خطة احتياطية برصيد يومي مجاني", en: "Backup tier with daily free tokens" },
+    url: "https://leonardo.ai/",
+  },
+  {
+    id: "kling-hailuo",
+    name: "Kling AI · Hailuo · PixVerse",
+    category: { ar: "تحريك الصور لفيديو سينمائي", en: "Image-to-Video Motion" },
+    freePlanNote: { ar: "تدوير الرصيد اليومي المجاني بين المنصات", en: "Rotate free daily video credits" },
+    url: "https://klingai.com/",
+  },
+  {
+    id: "canva-free",
+    name: "Canva Free",
+    category: { ar: "تصميم الصور المصغرة", en: "Thumbnail Design" },
+    freePlanNote: { ar: "مجاني لتصميم الثامبنيل والسوشيال", en: "Free tier for thumbnails & posts" },
+    url: "https://www.canva.com/",
   },
 ];

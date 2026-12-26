@@ -37,7 +37,13 @@ import {
   type CourseDetail,
   type CourseLesson,
 } from "@/data/courses";
-import { submitPublicInquiry } from "@/lib/firebase/firestore-service";
+import {
+  isDirectVideoUrl,
+  normalizeCourseVideoUrl,
+  submitPublicInquiry,
+  subscribePublishedCourses,
+} from "@/lib/firebase/firestore-service";
+import { getCourseRealMetrics, hasRealVideo } from "@/lib/courses/course-metrics";
 import { trackLeadConversion, trackWhatsAppClick } from "@/lib/analytics/tracking";
 import { cn } from "@/lib/utils";
 
@@ -68,6 +74,7 @@ export function CourseDetailClient({
   const checklistKey = `ae_course_chk_${course.slug}_v1`;
 
   // Deterministic initial state for SSR to prevent React #418 hydration mismatches
+  const [liveCourse, setLiveCourse] = useState<CourseDetail>(course);
   const [isNativeRuntime, setIsNativeRuntime] = useState(false);
   const [viewMode, setViewMode] = useState<PreviewMode>("web");
   const [activeLessonId, setActiveLessonId] = useState<string>(course.lessons[0]?.id || "");
@@ -113,15 +120,25 @@ export function CourseDetailClient({
     }
   }, [completedKey, bookmarkKey, checklistKey]);
 
+  useEffect(() => {
+    const unsub = subscribePublishedCourses((all) => {
+      const updated = all.find((c) => c.slug === course.slug);
+      if (updated) setLiveCourse(updated);
+    });
+    return () => unsub();
+  }, [course.slug]);
+
+  const realMetrics = useMemo(() => getCourseRealMetrics(liveCourse), [liveCourse]);
+
   const activeLesson: CourseLesson = useMemo(() => {
-    return course.lessons.find((l) => l.id === activeLessonId) || course.lessons[0];
-  }, [course.lessons, activeLessonId]);
+    return liveCourse.lessons.find((l) => l.id === activeLessonId) || liveCourse.lessons[0];
+  }, [liveCourse.lessons, activeLessonId]);
 
   const activeUnlocked = activeLesson ? isLessonUnlocked(activeLesson.access, viewMode) : false;
   const activeCompleted = activeLesson ? completedIds.includes(activeLesson.id) : false;
   const activeBookmarked = activeLesson ? bookmarkedIds.includes(activeLesson.id) : false;
-  const progressPercent = course.lessons.length
-    ? Math.round((completedIds.length / course.lessons.length) * 100)
+  const progressPercent = liveCourse.lessons.length
+    ? Math.round((completedIds.length / liveCourse.lessons.length) * 100)
     : 0;
 
   const toggleCompleted = (lessonId: string) => {
@@ -314,13 +331,21 @@ export function CourseDetailClient({
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#DCE4F0] pt-4 text-xs font-bold text-[#071F49]">
               <span className="inline-flex items-center gap-1.5">
                 <BookOpen className="h-4 w-4 text-[#4A6284]" />
-                {course.lessons.length} {isAr ? "دروس تطبيقية" : "Practical Lessons"}
+                {realMetrics.isLive
+                  ? `${realMetrics.uploadedVideoCount} ${isAr ? "فيديو متاح الآن" : "video(s) live"}`
+                  : `${liveCourse.lessons.length} ${isAr ? "دروس في الخطة" : "planned lessons"}`}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="h-4 w-4 text-[#4A6284]" />
-                {isAr ? course.totalDurationLabel.ar : course.totalDurationLabel.en}
+                {realMetrics.isLive
+                  ? isAr
+                    ? realMetrics.durationLabelAr
+                    : realMetrics.durationLabelEn
+                  : isAr
+                    ? "قريباً"
+                    : "Coming Soon"}
               </span>
-              <span>{isAr ? course.level.ar : course.level.en}</span>
+              <span>{isAr ? liveCourse.level.ar : liveCourse.level.en}</span>
             </div>
           </div>
 
@@ -482,14 +507,30 @@ export function CourseDetailClient({
               <div className="overflow-hidden rounded-3xl border border-[#C8D4E6] bg-white shadow-[0_14px_40px_-28px_rgba(7,31,73,0.22)]">
                 {activeUnlocked ? (
                   activeLesson.videoUrl ? (
-                    <div className="aspect-video w-full bg-[#071F49]">
-                      <iframe
-                        src={activeLesson.videoUrl}
-                        title={isAr ? activeLesson.title.ar : activeLesson.title.en}
-                        className="h-full w-full"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      />
+                    <div className="aspect-video w-full bg-[#04122B]">
+                      {isDirectVideoUrl(activeLesson.videoUrl) ? (
+                        <video
+                          key={activeLesson.videoUrl}
+                          src={activeLesson.videoUrl}
+                          poster={
+                            liveCourse.slug === "free-ai-video-motion" && activeLesson.id === "vm-ep-01"
+                              ? "https://media.ahmedelgarhy.com/courses/free-ai-video-motion/ep1-poster.jpg"
+                              : undefined
+                          }
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="h-full w-full bg-[#04122B] object-contain"
+                        />
+                      ) : (
+                        <iframe
+                          src={normalizeCourseVideoUrl(activeLesson.videoUrl)}
+                          title={isAr ? activeLesson.title.ar : activeLesson.title.en}
+                          className="h-full w-full"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        />
+                      )}
                     </div>
                   ) : (
                     <div className="relative flex aspect-video w-full flex-col justify-between overflow-hidden bg-[#071F49] p-6 text-white sm:p-8">
@@ -503,7 +544,11 @@ export function CourseDetailClient({
                           {isAr ? activeLesson.episodeLabel.ar : activeLesson.episodeLabel.en}
                         </span>
                         <span className="text-xs font-semibold text-[#C8D4E6]">
-                          {activeLesson.durationMinutes} {isAr ? "دقيقة" : "min"}
+                          {hasRealVideo(activeLesson)
+                            ? `${activeLesson.durationMinutes} ${isAr ? "دقيقة" : "min"}`
+                            : isAr
+                              ? "قريباً"
+                              : "Coming Soon"}
                         </span>
                       </div>
 

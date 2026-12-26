@@ -245,115 +245,153 @@ const CORE_COURSES: CourseDetail[] = [
         id: "vm-ep-01",
         slug: "free-ai-stack",
         access: "web_free",
-        durationMinutes: 15,
-        episodeLabel: { ar: "الحلقة الافتتاحية", en: "Opening Episode" },
+        durationMinutes: 7,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/free-ai-video-motion/ep1.mp4",
+        episodeLabel: { ar: "الحلقة الأولى (7:21)", en: "Episode 1 (7:21)" },
         title: {
           ar: "تجهيز أقوى بيئة ذكاء اصطناعي مجانية لصناعة الفيديو والموشن جرافيك",
           en: "Build a $0 AI Studio for Video & Motion Graphics",
         },
         summary: {
-          ar: "إعداد VS Code وKilo Code وOpenRouter ومفاتيح Google AI Studio وRemotion وTRAE بدون اشتراك شهري أو بطاقة بنكية.",
-          en: "Zero-cost setup combining VS Code, Kilo Code, OpenRouter :free, Google AI Studio, Remotion & TRAE IDE.",
+          ar: "إعداد كامل خطوة بخطوة لبيئة عمل مجانية 100% بدون فيزا: VS Code وKilo Code/Cline وOpenRouter (:free) وGoogle AI Studio وTRAE IDE وRemotion لموشن جرافيك 4K بلا علامة مائية، مع أدوات الصوت والصور والفيديو والمونتاج.",
+          en: "Step-by-step setup of a zero-card $0 AI studio combining VS Code, Kilo Code/Cline, OpenRouter :free, Google AI Studio, TRAE IDE, Remotion 4K motion graphics, voice, visuals & DaVinci Resolve.",
         },
         outcome: {
-          ar: "بيئة عمل مفعّلة بالكامل وجاهزة لإنتاج أول فيديو موشن جرافيك وأول تعديل برمجي فوراً.",
-          en: "A verified free workstation ready to produce your first motion graphic immediately.",
+          ar: "استوديو AI مجاني مفعّل بالكامل وجاهز لإنتاج أول فيديو موشن جرافيك 1080p/4K وأول موقع أو لعبة فوراً.",
+          en: "A verified zero-cost AI workstation ready to ship your first 1080p/4K motion video, website, or game.",
         },
         chapters: [
           {
             time: "00:00",
-            label: { ar: "عرض النتائج المصنوعة بـ $0", en: "Final outputs built for $0" },
-          },
-          {
-            time: "00:45",
             label: {
-              ar: "تثبيت VS Code وربط Kilo Code مع OpenRouter (:free)",
-              en: "Installing VS Code & Kilo Code with OpenRouter :free",
+              ar: "المقدمة: ليه أغلب الناس بتقف عند أول اشتراك $20 شهرياً؟",
+              en: "Intro: Why beginners stall at the first $20/mo paywall",
             },
           },
           {
-            time: "03:15",
+            time: "01:12",
             label: {
-              ar: "مفتاح Google AI Studio والوضع الهجين",
-              en: "Google AI Studio API key & hybrid quota strategy",
+              ar: "تثبيت الاستوديو المجاني VS Code + إضافة Kilo Code أو Cline",
+              en: "Installing free VS Code + Kilo Code or Cline extension",
             },
           },
           {
-            time: "05:30",
+            time: "02:00",
             label: {
-              ar: "سر Remotion لصناعة موشن جرافيك بلا حدود",
-              en: "Remotion breakthrough for unlimited motion graphics",
+              ar: "استخراج مفتاح OpenRouter المجاني لأكثر من 25 موديل (:free)",
+              en: "Getting a free OpenRouter key for 25+ :free models",
             },
           },
           {
-            time: "08:30",
+            time: "02:50",
             label: {
-              ar: "حزمة الصوت والصور والفيديو والمونتاج المجانية",
-              en: "Free voice, visual, video & DaVinci editing stack",
+              ar: "مصدر جوجل المجاني Google AI Studio وبدائل فورية (TRAE / Copilot / Gemini CLI)",
+              en: "Google AI Studio key + ready alternatives (TRAE, Copilot Free, Gemini CLI)",
             },
           },
           {
-            time: "12:00",
+            time: "03:35",
             label: {
-              ar: "تحدي عملي سريع في دقيقتين",
-              en: "2-minute live mini-build challenge",
+              ar: "القاعدة الذهبية: الوضع الهجين لتوفير 80% من الاستهلاك",
+              en: "Golden Rule: Hybrid Quota Strategy to save 80% usage",
+            },
+          },
+          {
+            time: "04:01",
+            label: {
+              ar: "سر Remotion: تحويل الكود لفيديو موشن جرافيك 1080p/4K بلا علامة مائية",
+              en: "Remotion breakthrough: Code-to-4K motion with zero watermark",
+            },
+          },
+          {
+            time: "05:08",
+            label: {
+              ar: "الأربع أدوات المكملة: الصوت والصور وتحريك الفيديو والمونتاج (OBS & DaVinci)",
+              en: "4 finishing free tools: Voice, Images, Video & Editing",
+            },
+          },
+          {
+            time: "06:24",
+            label: {
+              ar: "تحدي الحلقة العملي: خطوتان للتنفيذ الفوري",
+              en: "Episode 1 2-Step Action Challenge",
             },
           },
         ],
         setupChecklist: [
-          { ar: "تحميل وتثبيت Visual Studio Code", en: "Install Visual Studio Code" },
           {
-            ar: "تثبيت إضافة Kilo Code أو Cline من متجر الإضافات",
-            en: "Install Kilo Code or Cline extension",
+            ar: "الخطوة 1 (تحدي الحلقة): تحميل VS Code وإضافة Kilo Code أو Cline وربط مفتاح OpenRouter المجاني (:free)",
+            en: "Challenge Step 1: Install VS Code + Kilo Code/Cline and connect OpenRouter :free key",
           },
           {
-            ar: "إنشاء حساب OpenRouter واستخراج API Key مجاني",
-            en: "Create free OpenRouter account & API key",
+            ar: "إضافة مفتاح Google AI Studio المجاني كخط احتياطي لموديلات Gemini Flash السريعة والصوت المصري TTS",
+            en: "Add free Google AI Studio key for Gemini Flash & Egyptian Arabic TTS",
           },
           {
-            ar: "توليد مفتاح Google AI Studio وتجربة الصوت TTS",
-            en: "Generate free Google AI Studio key & test TTS",
+            ar: "تثبيت OBS Studio وDaVinci Resolve Free وتجربة Adobe Podcast Enhance للصوت النظيف",
+            en: "Install OBS Studio & DaVinci Resolve Free + bookmark Adobe Podcast Enhance",
           },
           {
-            ar: "تثبيت OBS Studio وDaVinci Resolve Free",
-            en: "Install OBS Studio & DaVinci Resolve Free",
+            ar: "الخطوة 2 (تحدي الحلقة): نسخ برومبت مقدمة Remotion (كحلي ملكي وفضي) وتجربة تصدير أول فيديو MP4",
+            en: "Challenge Step 2: Copy the 6s Remotion Royal Navy & Silver prompt and export your first MP4",
+          },
+          {
+            ar: "تنظيم روابط ImageFX وWhisk وLeonardo وKling وHailuo وPixVerse وCanva Free لتدوير الرصيد اليومي",
+            en: "Bookmark ImageFX, Whisk, Leonardo, Kling, Hailuo, PixVerse & Canva Free for daily quota rotation",
           },
         ],
         tools: FREE_CORE_TOOLS,
         prompts: [
-          HYBRID_CODING_PROMPT,
           {
             id: "ep1-remotion-prompt",
             title: {
-              ar: "برومبت أول مقدمة موشن جرافيك مجانية عبر Remotion",
-              en: "First Unlimited Remotion Motion Intro Prompt",
+              ar: "برومبت مقدمة موشن جرافيك 6 ثوانٍ عبر Remotion (المذكور بالحلقة)",
+              en: "6-Second Royal Navy & Silver Remotion Intro Prompt",
             },
-            targetTool: "Remotion + VS Code + AI Agent",
+            targetTool: "Remotion + VS Code + Kilo Code",
             usageNote: {
-              ar: "ينتج فيديو 1080p بسرعة 60fps بهوية كحلي ملكي وبلاتيني بدون علامة مائية.",
-              en: "Generates a 1080p 60fps Royal Navy & Platinum intro with zero watermark.",
+              ar: "هذا هو البرومبت الذي وعدنا به في الدقيقة 04:30 و06:40 — ينتج مقدمة 1080p بسرعة 60fps بهوية كحلي ملكي وفضي ونص عربي ناعم بدون علامة مائية.",
+              en: "Exact intro prompt referenced at 04:30 & 06:40 — renders a crisp 1080p 60fps Royal Navy & Platinum RTL intro with zero watermark.",
             },
-            promptText: `Build a 6-second 1920x1080 60fps Remotion composition named "AcademyIntro" with RTL Arabic support using Cairo/Alexandria Google Font.
+            promptText: `Build a 6-second 1920x1080 60fps Remotion composition named "AcademyIntro" with RTL Arabic support using Readex Pro / Alexandria Google Font.
 Palette strictly: Royal Navy #071F49 background, brushed platinum #C8D4E6 hairline accents, crisp white #FFFFFF typography. No gold or yellow.
 Animation timeline:
 - Frames 0-45: Smooth geometric line drawing radiating outward from center with spring damping.
-- Frames 30-110: Reveal main title "اصنع مستقبلك بالذكاء الاصطناعي المجاني" with subtle vertical mask wipe and crisp motion blur feel.
-- Frames 95-210: Reveal 4 crisp horizontal tags sliding softly: "فيديو • موشن جرافيك • متاجر • تطبيقات".
+- Frames 30-110: Reveal main title "اصنع مستقبلك بالذكاء الاصطناعي المجاني" with subtle vertical mask wipe and crisp easing.
+- Frames 95-210: Reveal 4 crisp horizontal tags sliding softly: "فيديو موشن • مواقع • متاجر • تطبيقات".
 - Frames 270-360: Subtle clean scale-down fade out ready for voice-over transition.
 Export exact Remotion Root registration and the render CLI command to produce out/intro.mp4.`,
           },
+          HYBRID_CODING_PROMPT,
           {
             id: "ep1-ad-scene-prompt",
             title: {
-              ar: "برومبت مشهد إعلان منتج احترافي بتكلفة صفر دولار",
+              ar: "برومبت مشهد إعلان منتج احترافي (ImageFX / Whisk + Kling / Hailuo)",
               en: "Zero-Dollar Commercial Product Shot Prompt",
             },
             targetTool: "Google ImageFX / Whisk + Kling / Hailuo",
             usageNote: {
-              ar: "ولّد الصورة الثابتة في ImageFX ثم حركها لمدة 5 ثوانٍ في Kling أو Hailuo.",
-              en: "Generate still in ImageFX first, then animate 5s in Kling or Hailuo.",
+              ar: "ولّد الصورة الثابتة في ImageFX أو Whisk أولاً ثم حركها لمدة 5 ثوانٍ في Kling أو Hailuo أو PixVerse.",
+              en: "Generate still in ImageFX/Whisk first, then animate 5s in Kling, Hailuo, or PixVerse.",
             },
             promptText: `Ultra-sharp commercial studio product photography of a minimalist dark glass desk featuring a sleek floating holographic code editor screen and a clean smartphone displaying a modern mobile app interface, deep royal navy (#071F49) atmospheric backdrop, cool brushed platinum and pure white studio rim lighting, subtle reflection on dark stone surface, cinematic shallow depth of field, 16:9 widescreen, zero gold, zero yellow, zero cluttered text.`,
+          },
+          {
+            id: "ep1-remotion-bootstrap-prompt",
+            title: {
+              ar: "برومبت تجهيز مشروع Remotion من الصفر وتصدير أول ملف MP4",
+              en: "Remotion Zero-to-MP4 Bootstrap Prompt",
+            },
+            targetTool: "Kilo Code / Cline / Gemini CLI",
+            usageNote: {
+              ar: "الصقه للوكيل البرمجي داخل VS Code لينشئ لك مشروع Remotion جاهز ويعطيك أمر التصيير الفوري.",
+              en: "Paste into your VS Code AI agent to scaffold Remotion and output your first MP4 command.",
+            },
+            promptText: `جهّز لي مشروع Remotion كامل من الصفر في مجلد جديد لإنتاج فيديوهات موشن جرافيك عربية RTL بدقة 1920x1080 بسرعة 30fps.
+1. أعطني أمر إنشاء المشروع وتثبيت الحزم المطلوبة فقط بدون اشتراكات مدفوعة.
+2. أنشئ مكون React واحد نظيف يدعم الخط العربي (Readex Pro أو Cairo) واتجاه dir="rtl".
+3. أضف خلفية كحلي ملكي #071F49 ونصوص بيضاء مع إطارات بلاتينية #C8D4E6 (بدون أي لون ذهبي أو أصفر).
+4. سجّل الـ Composition في Root.tsx وأعطني أمر npx remotion render لإخراج ملف MP4 نهائي جاهز بدون علامة مائية.`,
           },
         ],
       },
