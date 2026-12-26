@@ -119,7 +119,7 @@ const CORE_COURSES: CourseDetail[] = [
       en: "Free AI Video Production & Unlimited Motion Graphics Course",
     },
     shortTitle: {
-      ar: "فيديو وموشن جرافيك مجاني",
+      ar: "فيديو موشن جرافيك مجاني",
       en: "Free AI Video & Motion",
     },
     seoTitle: {

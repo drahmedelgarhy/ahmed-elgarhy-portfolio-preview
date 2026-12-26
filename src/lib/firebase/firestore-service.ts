@@ -33,6 +33,11 @@ import {
   type CourseDetail,
   type CourseLesson,
 } from "@/data/courses";
+import {
+  formatDurationIso,
+  formatRealDuration,
+  hasRealVideo,
+} from "@/lib/courses/course-metrics";
 import type {
   ActivityLogItem,
   AnalyticsEvent,
@@ -1215,12 +1220,21 @@ export async function saveAdminCourse(
       : [],
   }));
 
+  const realUploadedMinutes = sanitizedLessons
+    .filter(hasRealVideo)
+    .reduce((sum, l) => sum + l.durationMinutes, 0);
+  const realTotalDurationIso = formatDurationIso(realUploadedMinutes);
+  const realTotalDurationLabel = {
+    ar: realUploadedMinutes > 0 ? formatRealDuration(realUploadedMinutes, true) : "قريباً",
+    en: realUploadedMinutes > 0 ? formatRealDuration(realUploadedMinutes, false) : "Coming Soon",
+  };
+
   const payload = {
     id: cleanSlug,
     slug: cleanSlug,
     categoryId: safeCategory(course.categoryId),
     status: course.status === "draft" ? "draft" : "published",
-    order: typeof course.order === "number" && Number.isFinite(course.order) ? course.order : 0,
+    order: typeof course.order === "number" && Number.isFinite(course.order) ? Math.max(0, Math.min(10000, course.order)) : 0,
     iconSrc: (course.iconSrc || "/brand/hero-icons/ai.png").trim(),
     relatedServiceSlug: (course.relatedServiceSlug || "digital-marketing").trim(),
     relatedServiceLabel: {
@@ -1252,11 +1266,8 @@ export async function saveAdminCourse(
       ar: (course.level?.ar || "مبتدئ إلى متقدم").trim(),
       en: (course.level?.en || "Beginner to Pro").trim(),
     },
-    totalDurationIso: (course.totalDurationIso || "PT1H").trim(),
-    totalDurationLabel: {
-      ar: (course.totalDurationLabel?.ar || "ساعة واحدة").trim(),
-      en: (course.totalDurationLabel?.en || "1h").trim(),
-    },
+    totalDurationIso: realTotalDurationIso,
+    totalDurationLabel: realTotalDurationLabel,
     accessBadge: {
       ar: (course.accessBadge?.ar || "الحلقة الأولى مفتوحة · الباقي داخل التطبيق").trim(),
       en: (course.accessBadge?.en || "Episode 1 Open · Full Track in App").trim(),

@@ -46,6 +46,12 @@ import {
   normalizeCourseVideoUrl,
   subscribePublishedCourses,
 } from "@/lib/firebase/firestore-service";
+import {
+  getCatalogRealMetrics,
+  getCourseRealMetrics,
+  hasRealVideo,
+} from "@/lib/courses/course-metrics";
+import { BrandWordmark } from "@/components/layout/BrandLogo";
 import { withBasePath } from "@/lib/base-path";
 import {
   COURSE_CATEGORIES,
@@ -164,23 +170,34 @@ export function NativeAppShellClient() {
     }
   }, []);
 
+  const catalogMetrics = useMemo(() => getCatalogRealMetrics(courses), [courses]);
+
   const totalLessons = useMemo(
     () => courses.reduce((acc, c) => acc + c.lessons.length, 0),
     [courses]
   );
 
-  const overallProgress = totalLessons
-    ? Math.round((completedIds.length / totalLessons) * 100)
+  const firstLiveCourse: CourseDetail | null = useMemo(() => {
+    return courses.find((c) => getCourseRealMetrics(c).isLive) || null;
+  }, [courses]);
+
+  const overallProgress = catalogMetrics.liveVideosCount
+    ? Math.round((completedIds.length / catalogMetrics.liveVideosCount) * 100)
     : 0;
 
   const lastCourse: CourseDetail = useMemo(() => {
-    return courses.find((c) => c.slug === lastCourseSlug) || courses[0] || COURSES_CATALOG[0];
-  }, [courses, lastCourseSlug]);
+    return courses.find((c) => c.slug === lastCourseSlug) || firstLiveCourse || courses[0] || COURSES_CATALOG[0];
+  }, [courses, lastCourseSlug, firstLiveCourse]);
 
   const selectedCourse: CourseDetail | null = useMemo(() => {
     if (!selectedCourseSlug) return null;
     return courses.find((c) => c.slug === selectedCourseSlug) || null;
   }, [courses, selectedCourseSlug]);
+
+  const selectedCourseMetrics = useMemo(
+    () => (selectedCourse ? getCourseRealMetrics(selectedCourse) : null),
+    [selectedCourse]
+  );
 
   const activeLesson: CourseLesson | null = useMemo(() => {
     if (!selectedCourse) return null;
@@ -192,13 +209,20 @@ export function NativeAppShellClient() {
   }, [selectedCourse, selectedLessonId]);
 
   const homeFeaturedCourses = useMemo(() => {
-    if (homeCategory === "all") return courses;
-    return courses.filter((c) => c.categoryId === homeCategory);
+    const base =
+      homeCategory === "all"
+        ? courses
+        : courses.filter((c) => c.categoryId === homeCategory);
+    return [...base].sort((a, b) => {
+      const aLive = getCourseRealMetrics(a).isLive ? 1 : 0;
+      const bLive = getCourseRealMetrics(b).isLive ? 1 : 0;
+      return bLive - aLive;
+    });
   }, [courses, homeCategory]);
 
   const filteredCourses = useMemo(() => {
     const q = courseSearch.trim().toLowerCase();
-    return courses.filter((course) => {
+    const base = courses.filter((course) => {
       if (courseCategory !== "all" && course.categoryId !== courseCategory) return false;
       if (!q) return true;
       return [
@@ -213,6 +237,11 @@ export function NativeAppShellClient() {
         .join(" ")
         .toLowerCase()
         .includes(q);
+    });
+    return [...base].sort((a, b) => {
+      const aLive = getCourseRealMetrics(a).isLive ? 1 : 0;
+      const bLive = getCourseRealMetrics(b).isLive ? 1 : 0;
+      return bLive - aLive;
     });
   }, [courses, courseSearch, courseCategory]);
 
@@ -393,14 +422,99 @@ export function NativeAppShellClient() {
           frameBg
         )}
       >
+        {/* Sticky Safe-Area Top Header (prevents status bar / clock / 5G overlap) */}
+        {!selectedCourse && (
+          <header
+            className={cn(
+              "sticky top-0 z-30 border-b backdrop-blur-xl transition-colors",
+              isDark
+                ? "border-[#C8D4E6]/15 bg-[#071F49]/95"
+                : "border-[#DCE4F0] bg-[#F7F9FC]/95"
+            )}
+            style={{ paddingTop: "max(env(safe-area-inset-top), 12px)" }}
+          >
+            <div className="flex h-14 items-center justify-between gap-2 px-4">
+              <button
+                type="button"
+                onClick={() => {
+                  tapHaptic();
+                  setActiveTab("home");
+                }}
+                aria-label="Ahmed Elgarhy"
+                className="flex min-w-0 shrink cursor-pointer items-center"
+              >
+                <BrandWordmark
+                  size="sm"
+                  className={cn(
+                    "h-[22px] w-auto max-w-[190px] sm:h-[24px]",
+                    isDark && "brightness-125 drop-shadow-[0_2px_10px_rgba(200,212,230,0.22)]"
+                  )}
+                />
+              </button>
+
+              <div className="flex shrink-0 items-center gap-1.5">
+                {!isVip && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      tapHaptic();
+                      setVipSheetOpen(true);
+                    }}
+                    className={cn(
+                      "inline-flex h-9 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[10px] font-extrabold transition",
+                      isDark
+                        ? "bg-white text-[#071F49]"
+                        : "bg-[#071F49] text-white"
+                    )}
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                    <span className="whitespace-nowrap">{isAr ? "أزل الإعلانات" : "Ad-Free"}</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    tapHaptic();
+                    toggleTheme();
+                  }}
+                  aria-label={isAr ? "تبديل المظهر" : "Toggle Theme"}
+                  className={cn(
+                    "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border",
+                    cardBg
+                  )}
+                >
+                  {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    tapHaptic();
+                    setNotificationsOpen(true);
+                  }}
+                  aria-label={isAr ? "الإشعارات" : "Notifications"}
+                  className={cn(
+                    "relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border",
+                    cardBg
+                  )}
+                >
+                  <Bell className="h-4 w-4" />
+                  <span className="absolute end-2 top-2 h-2 w-2 rounded-full bg-[#3B82F6]" />
+                </button>
+              </div>
+            </div>
+          </header>
+        )}
+
         {/* Main Scroll Area */}
-        <main
-          className="flex-1 overflow-y-auto pb-28"
-          style={{ paddingTop: "max(env(safe-area-inset-top), 12px)" }}
-        >
+        <main className="flex-1 overflow-y-auto pb-24">
           {/* FULL-SCREEN COURSE VIDEO PLAYER VIEW */}
           {selectedCourse && activeLesson ? (
             <div className="min-h-full">
+              {/* Safe-Area Top Cap for Fullscreen Player */}
+              <div
+                className="w-full bg-[#04122B]"
+                style={{ paddingTop: "max(env(safe-area-inset-top), 0px)" }}
+              />
               {/* Top Cinema Video Stage */}
               <div className="relative aspect-video w-full overflow-hidden bg-[#04122B] text-white">
                 {activeLesson.access === "vip_exclusive" && !isVip ? (
@@ -502,8 +616,14 @@ export function NativeAppShellClient() {
                         <div className="h-full w-1/3 rounded-full bg-[#60A5FA]" />
                       </div>
                       <div className="flex justify-between text-[10px] font-mono text-[#C8D4E6]">
-                        <span>00:00</span>
-                        <span>{activeLesson.durationMinutes}:00</span>
+                        <span>{hasRealVideo(activeLesson) ? "00:00" : isAr ? "قريباً" : "Soon"}</span>
+                        <span>
+                          {hasRealVideo(activeLesson)
+                            ? `${activeLesson.durationMinutes}:00`
+                            : isAr
+                              ? "جاري رفع الفيديو"
+                              : "Uploading soon"}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -530,8 +650,11 @@ export function NativeAppShellClient() {
                       {isAr ? selectedCourse.title.ar : selectedCourse.title.en}
                     </h1>
                     <p className={cn("mt-1 text-xs", mutedText)}>
-                      {isAr ? selectedCourse.totalDurationLabel.ar : selectedCourse.totalDurationLabel.en} ·{" "}
-                      {selectedCourse.lessons.length} {isAr ? "دروس" : "lessons"}
+                      {selectedCourseMetrics?.isLive
+                        ? `${selectedCourseMetrics.uploadedVideoCount} ${isAr ? "فيديو" : "videos"} · ${isAr ? selectedCourseMetrics.durationLabelAr : selectedCourseMetrics.durationLabelEn}`
+                        : isAr
+                          ? "قريباً · جاري رفع الفيديوهات (المنهج والبرومبتات جاهزة)"
+                          : "Coming Soon · Videos uploading (Prompts ready)"}
                     </p>
                   </div>
                   <button
@@ -632,7 +755,11 @@ export function NativeAppShellClient() {
                                 : mutedText
                             )}
                           >
-                            {lesson.durationMinutes} {isAr ? "د" : "m"} ·{" "}
+                            {hasRealVideo(lesson)
+                              ? `${lesson.durationMinutes} ${isAr ? "دقيقة" : "min"} · `
+                              : isAr
+                                ? "قريباً · "
+                                : "Coming Soon · "}
                             {lesson.access === "vip_exclusive"
                               ? isAr
                                 ? "VIP · $0.99"
@@ -728,107 +855,160 @@ export function NativeAppShellClient() {
             <>
               {/* TAB 1: HOME DASHBOARD */}
               {activeTab === "home" && (
-                <div className="space-y-5 px-4 pt-2">
-                  {/* Top Greeting Bar */}
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
+                <div className="space-y-4 px-4 pt-4">
+                  {/* Top Ad-Free / VIP Upgrade Bar (moved right to the top!) */}
+                  {!isVip && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        tapHaptic();
+                        setVipSheetOpen(true);
+                      }}
+                      className={cn(
+                        "flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 text-start transition",
+                        isDark
+                          ? "border-[#60A5FA]/40 bg-[#0A2858] text-white"
+                          : "border-[#071F49]/20 bg-white text-[#071F49] shadow-xs"
+                      )}
+                    >
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#071F49] text-[#60A5FA] border border-[#C8D4E6]/20">
+                          <ShieldCheck className="h-4 w-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-black">
+                            {isAr
+                              ? "أزل الإعلانات واشترك VIP"
+                              : "Remove Ads · Go VIP"}
+                          </p>
+                          <p className={cn("truncate text-[10px] font-semibold", mutedText)}>
+                            {isAr ? (
+                              <>
+                                <span dir="ltr" className="inline-block">$0.99</span> شهرياً · أو{" "}
+                                <span dir="ltr" className="inline-block">$7.99</span> سنوياً
+                              </>
+                            ) : (
+                              "$0.99/mo · or $7.99/yr"
+                            )}
+                          </p>
+                        </div>
+                      </div>
+                      <span
+                        className={cn(
+                          "shrink-0 rounded-xl px-3 py-1.5 text-[11px] font-extrabold",
+                          isDark ? "bg-white text-[#071F49]" : "bg-[#071F49] text-white"
+                        )}
+                      >
+                        {isAr ? "اشترك الآن" : "Subscribe"}
+                      </span>
+                    </button>
+                  )}
+
+                  {/* Redesigned Executive Hero Card — Learn AI Free */}
+                  <div className="relative overflow-hidden rounded-3xl border border-[#C8D4E6]/25 bg-[#071F49] p-5 text-white shadow-[0_18px_40px_-18px_rgba(7,31,73,0.55)]">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -end-10 -top-10 h-36 w-36 rounded-full bg-[#3B82F6]/20 blur-2xl"
+                    />
+                    <div className="relative flex items-start justify-between gap-3">
+                      <div className="min-w-0 space-y-2">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C8D4E6]">
+                          {isAr ? "أحمد الجارحي | تعلّم AI مجاناً" : "AHMED ELGARHY | LEARN AI FREE"}
+                        </p>
+                        <h1 className="text-[20px] font-black leading-snug text-white">
+                          {isAr ? (
+                            <>
+                              تعلّم الذكاء الاصطناعي مجاناً بأدوات{" "}
+                              <span dir="ltr" className="inline-block">
+                                $0
+                              </span>
+                            </>
+                          ) : (
+                            "Learn AI Free With $0 Tools"
+                          )}
+                        </h1>
+                        <p className="text-[11px] leading-relaxed text-[#DCE6F4]">
+                          {isAr
+                            ? "فيديو موشن، مواقع وتطبيقات، متاجر إلكترونية وميديا باينج — تحديث سحابي فوري لكل فيديو يُرفع."
+                            : "Motion video, apps, stores & media buying — synced live as every episode uploads."}
+                        </p>
+                      </div>
                       <img
                         src={withBasePath("/brand/ae-infinity.png")}
-                        alt="Ahmed Elgarhy"
-                        className="h-11 w-11 rounded-2xl border border-[#C8D4E6]/40 bg-[#071F49] object-contain p-1.5"
+                        alt="AE Eagle Emblem"
+                        className="h-12 w-12 shrink-0 rounded-2xl border border-[#C8D4E6]/25 bg-[#04122B]/80 object-contain p-1.5"
                       />
+                    </div>
+
+                    <div className="relative mt-4 flex items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          tapHaptic();
+                          if (firstLiveCourse) {
+                            openCourse(firstLiveCourse.slug);
+                          } else {
+                            setActiveTab("courses");
+                          }
+                        }}
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-[#071F49] shadow-md transition active:scale-[0.98]"
+                      >
+                        <Play className="h-3.5 w-3.5 fill-current" />
+                        <span>
+                          {firstLiveCourse
+                            ? isAr
+                              ? "شاهد الآن"
+                              : "Watch Now"
+                            : isAr
+                              ? "استكشف الكورسات والبرومبتات"
+                              : "Explore Courses & Prompts"}
+                        </span>
+                      </button>
+
+                      {catalogMetrics.liveVideosCount > 0 && (
+                        <span className="text-[11px] font-bold text-[#C8D4E6]">
+                          {overallProgress}% {isAr ? "مكتمل" : "done"}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* 100% REAL Dynamic Metrics Card (Zero Fake Numbers!) */}
+                  <div className={cn("rounded-3xl border p-4", cardBg)}>
+                    <div className="grid grid-cols-3 text-center">
                       <div>
-                        <p className={cn("text-xs font-medium", mutedText)}>
-                          {isAr ? "أهلاً بك في الأكاديمية" : "Welcome back"}
+                        <p className="text-xl font-black">{catalogMetrics.liveCoursesCount}</p>
+                        <p className={cn("mt-0.5 text-[10px] font-semibold", mutedText)}>
+                          {isAr ? "كورس متاح" : "Live Courses"}
                         </p>
-                        <p className={cn("text-base font-black", isDark ? "text-white" : "text-[#071F49]")}>
-                          {user?.displayName || (isAr ? "أحمد الجارحي" : "Ahmed Elgarhy")}
+                      </div>
+                      <div className={cn("border-x", isDark ? "border-[#C8D4E6]/20" : "border-[#DCE4F0]")}>
+                        <p className="text-xl font-black">{catalogMetrics.liveVideosCount}</p>
+                        <p className={cn("mt-0.5 text-[10px] font-semibold", mutedText)}>
+                          {isAr ? "فيديو مرفوع" : "Videos Live"}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-base font-black leading-7">
+                          {isAr
+                            ? catalogMetrics.totalDurationLabelAr
+                            : catalogMetrics.totalDurationLabelEn}
+                        </p>
+                        <p className={cn("mt-0.5 text-[10px] font-semibold", mutedText)}>
+                          {isAr ? "إجمالي المدة" : "Total Duration"}
                         </p>
                       </div>
                     </div>
-
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={toggleTheme}
-                        aria-label={isAr ? "تبديل المظهر" : "Toggle Theme"}
-                        className={cn(
-                          "flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border",
-                          cardBg
-                        )}
-                      >
-                        {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setNotificationsOpen(true)}
-                        aria-label={isAr ? "الإشعارات" : "Notifications"}
-                        className={cn(
-                          "relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border",
-                          cardBg
-                        )}
-                      >
-                        <Bell className="h-4 w-4" />
-                        <span className="absolute end-2.5 top-2.5 h-2 w-2 rounded-full bg-[#3B82F6]" />
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Deep Royal Navy Hero Card — Continue Learning */}
-                  <div className="rounded-3xl bg-[#071F49] p-5 text-white shadow-[0_18px_40px_-18px_rgba(7,31,73,0.55)] border border-[#C8D4E6]/20">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="text-[11px] font-semibold text-[#C8D4E6]">
-                          {isAr ? "أكمل التعلّم من حيث توقفت" : "Continue Learning"}
-                        </p>
-                        <h1 className="mt-1 line-clamp-2 text-lg font-black leading-snug text-white">
-                          {isAr ? lastCourse.shortTitle.ar : lastCourse.shortTitle.en}
-                        </h1>
-                        <p className="mt-1 text-xs text-[#C8D4E6]">
-                          {completedIds.length} / {totalLessons} {isAr ? "درساً مكتملاً" : "lessons completed"}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => openCourse(lastCourse.slug)}
-                        aria-label={isAr ? "متابعة المشاهدة" : "Play Course"}
-                        className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-[#071F49] shadow-lg"
-                      >
-                        <Play className="ms-0.5 h-5 w-5 fill-current" />
-                      </button>
-                    </div>
-
-                    <div className="mt-4 flex items-center gap-3">
-                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/15">
-                        <div
-                          className="h-full rounded-full bg-[#60A5FA] transition-all duration-300"
-                          style={{ width: `${Math.max(overallProgress, 6)}%` }}
-                        />
-                      </div>
-                      <span className="text-xs font-extrabold text-white">{overallProgress}%</span>
-                    </div>
-                  </div>
-
-                  {/* 3-Column Metrics Card */}
-                  <div className={cn("grid grid-cols-3 rounded-3xl border p-4 text-center", cardBg)}>
-                    <div>
-                      <p className="text-xl font-black">{courses.length}</p>
-                      <p className={cn("mt-0.5 text-[11px] font-medium", mutedText)}>
-                        {isAr ? "كورس مستقل" : "Courses"}
-                      </p>
-                    </div>
-                    <div className={cn("border-x", isDark ? "border-[#C8D4E6]/20" : "border-[#DCE4F0]")}>
-                      <p className="text-xl font-black">{totalLessons}</p>
-                      <p className={cn("mt-0.5 text-[11px] font-medium", mutedText)}>
-                        {isAr ? "درس عملي" : "Lessons"}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-xl font-black">$0</p>
-                      <p className={cn("mt-0.5 text-[11px] font-medium", mutedText)}>
-                        {isAr ? "أدوات البداية" : "Starter Tools"}
-                      </p>
-                    </div>
+                    <p
+                      className={cn(
+                        "mt-3 border-t pt-2.5 text-center text-[10px] font-medium",
+                        isDark ? "border-[#C8D4E6]/15 text-[#C8D4E6]" : "border-[#E5ECF5] text-[#4A6284]"
+                      )}
+                    >
+                      {isAr
+                        ? `${courses.length} مساراً في الخطة · تزيد الأرقام والمدة تلقائياً مع كل فيديو يُرفع`
+                        : `${courses.length} planned tracks · counts & hours grow automatically with each upload`}
+                    </p>
                   </div>
 
                   {/* Quick Access 4 Circular Icons */}
@@ -924,43 +1104,55 @@ export function NativeAppShellClient() {
                     </div>
 
                     <div className="grid grid-cols-2 gap-3" data-featured-courses-grid="true">
-                      {homeFeaturedCourses.map((course) => (
-                        <button
-                          key={course.slug}
-                          type="button"
-                          onClick={() => openCourse(course.slug)}
-                          data-featured-course-card="true"
-                          className={cn(
-                            "flex h-full cursor-pointer flex-col justify-between rounded-2xl border p-3.5 text-start transition",
-                            cardBg
-                          )}
-                        >
-                          <div>
-                            <div className="flex items-start justify-between gap-2">
-                              <img
-                                src={withBasePath(course.iconSrc)}
-                                alt={isAr ? course.shortTitle.ar : course.shortTitle.en}
-                                className="h-11 w-11 rounded-xl bg-[#F7F9FC] object-contain p-1.5"
-                              />
-                              <span
-                                className={cn(
-                                  "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border",
-                                  isDark ? "border-[#C8D4E6]/30" : "border-[#D4DFEE]"
-                                )}
-                              >
-                                <NextArrow className="h-3 w-3" />
-                              </span>
+                      {homeFeaturedCourses.map((course) => {
+                        const cm = getCourseRealMetrics(course);
+                        return (
+                          <button
+                            key={course.slug}
+                            type="button"
+                            onClick={() => openCourse(course.slug)}
+                            data-featured-course-card="true"
+                            className={cn(
+                              "flex h-full cursor-pointer flex-col justify-between rounded-2xl border p-3.5 text-start transition",
+                              cardBg
+                            )}
+                          >
+                            <div>
+                              <div className="flex items-start justify-between gap-2">
+                                <img
+                                  src={withBasePath(course.iconSrc)}
+                                  alt={isAr ? course.shortTitle.ar : course.shortTitle.en}
+                                  className="h-11 w-11 rounded-xl bg-[#F7F9FC] object-contain p-1.5"
+                                />
+                                <span
+                                  className={cn(
+                                    "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border",
+                                    isDark ? "border-[#C8D4E6]/30" : "border-[#D4DFEE]"
+                                  )}
+                                >
+                                  <NextArrow className="h-3 w-3" />
+                                </span>
+                              </div>
+                              <p className="mt-2.5 line-clamp-2 text-xs font-extrabold leading-snug">
+                                {isAr ? course.shortTitle.ar : course.shortTitle.en}
+                              </p>
                             </div>
-                            <p className="mt-2.5 line-clamp-2 text-xs font-extrabold leading-snug">
-                              {isAr ? course.shortTitle.ar : course.shortTitle.en}
+                            <p className={cn("mt-2 inline-flex items-center gap-1.5 text-[10px] font-semibold", mutedText)}>
+                              {cm.isLive ? (
+                                <>
+                                  <span className="h-1.5 w-1.5 rounded-full bg-[#60A5FA]" />
+                                  <span>
+                                    {cm.uploadedVideoCount} {isAr ? "فيديو" : "vid"} ·{" "}
+                                    {isAr ? cm.durationLabelAr : cm.durationLabelEn}
+                                  </span>
+                                </>
+                              ) : (
+                                <span>{isAr ? "قريباً · برومبتات جاهزة" : "Coming Soon"}</span>
+                              )}
                             </p>
-                          </div>
-                          <p className={cn("mt-2 text-[10px] font-semibold", mutedText)}>
-                            {course.lessons.length} {isAr ? "دروس" : "lessons"} ·{" "}
-                            {isAr ? course.totalDurationLabel.ar : course.totalDurationLabel.en}
-                          </p>
-                        </button>
-                      ))}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -994,8 +1186,6 @@ export function NativeAppShellClient() {
                       </button>
                     </div>
                   </div>
-
-                  {renderPolicySafeAdBanner()}
                 </div>
               )}
 
@@ -1064,46 +1254,55 @@ export function NativeAppShellClient() {
 
                     {/* Courses Grid */}
                     <div className="space-y-3">
-                      {filteredCourses.map((course) => (
-                        <button
-                          key={course.slug}
-                          type="button"
-                          onClick={() => openCourse(course.slug)}
-                          className={cn(
-                            "flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border p-3.5 text-start shadow-xs transition",
-                            cardBg
-                          )}
-                        >
-                          <img
-                            src={withBasePath(course.iconSrc)}
-                            alt={isAr ? course.shortTitle.ar : course.shortTitle.en}
-                            className="h-14 w-14 shrink-0 rounded-xl bg-[#F7F9FC] p-2 object-contain"
-                          />
-                          <div className="min-w-0 flex-1">
-                            <p className="line-clamp-2 text-xs font-extrabold leading-snug">
-                              {isAr ? course.title.ar : course.title.en}
-                            </p>
-                            <div className={cn("mt-1.5 flex items-center gap-3 text-[10px] font-semibold", mutedText)}>
-                              <span className="inline-flex items-center gap-1">
-                                <BookOpen className="h-3 w-3" />
-                                {course.lessons.length}
-                              </span>
-                              <span className="inline-flex items-center gap-1">
-                                <Clock className="h-3 w-3" />
-                                {isAr ? course.totalDurationLabel.ar : course.totalDurationLabel.en}
-                              </span>
-                            </div>
-                          </div>
-                          <span
+                      {filteredCourses.map((course) => {
+                        const cm = getCourseRealMetrics(course);
+                        return (
+                          <button
+                            key={course.slug}
+                            type="button"
+                            onClick={() => openCourse(course.slug)}
                             className={cn(
-                              "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border",
-                              isDark ? "border-[#C8D4E6]/30" : "border-[#D4DFEE]"
+                              "flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border p-3.5 text-start shadow-xs transition",
+                              cardBg
                             )}
                           >
-                            <NextArrow className="h-3.5 w-3.5" />
-                          </span>
-                        </button>
-                      ))}
+                            <img
+                              src={withBasePath(course.iconSrc)}
+                              alt={isAr ? course.shortTitle.ar : course.shortTitle.en}
+                              className="h-14 w-14 shrink-0 rounded-xl bg-[#F7F9FC] p-2 object-contain"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <p className="line-clamp-2 text-xs font-extrabold leading-snug">
+                                {isAr ? course.title.ar : course.title.en}
+                              </p>
+                              <div className={cn("mt-1.5 flex items-center gap-3 text-[10px] font-semibold", mutedText)}>
+                                {cm.isLive ? (
+                                  <>
+                                    <span className="inline-flex items-center gap-1">
+                                      <BookOpen className="h-3 w-3 text-[#60A5FA]" />
+                                      {cm.uploadedVideoCount} {isAr ? "فيديو" : "vid"}
+                                    </span>
+                                    <span className="inline-flex items-center gap-1">
+                                      <Clock className="h-3 w-3 text-[#60A5FA]" />
+                                      {isAr ? cm.durationLabelAr : cm.durationLabelEn}
+                                    </span>
+                                  </>
+                                ) : (
+                                  <span>{isAr ? "قريباً · المنهج والبرومبتات جاهزة" : "Coming Soon · Prompts Ready"}</span>
+                                )}
+                              </div>
+                            </div>
+                            <span
+                              className={cn(
+                                "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border",
+                                isDark ? "border-[#C8D4E6]/30" : "border-[#D4DFEE]"
+                              )}
+                            >
+                              <NextArrow className="h-3.5 w-3.5" />
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
 
                     {renderPolicySafeAdBanner()}
@@ -1428,20 +1627,18 @@ export function NativeAppShellClient() {
           )}
         </main>
 
-        {/* FLOATING BOTTOM NAVIGATION BAR (Matches Reference 1 & 2 Pill Style) */}
+        {/* FLUSH NATIVE iOS BOTTOM TAB BAR (Zero floating gap, sits right above home indicator) */}
         <nav
           aria-label={isAr ? "التنقل الرئيسي للتطبيق" : "App Bottom Navigation"}
-          className="fixed bottom-3 left-1/2 z-40 w-[calc(100%-24px)] max-w-[436px] -translate-x-1/2"
-          style={{ marginBottom: "env(safe-area-inset-bottom)" }}
+          className={cn(
+            "fixed bottom-0 left-1/2 z-40 w-full -translate-x-1/2 border-t backdrop-blur-xl transition-colors md:max-w-[460px]",
+            isDark
+              ? "border-[#C8D4E6]/15 bg-[#04122B]/96"
+              : "border-[#DCE4F0] bg-white/96"
+          )}
+          style={{ paddingBottom: "max(env(safe-area-inset-bottom), 10px)" }}
         >
-          <div
-            className={cn(
-              "flex items-center justify-between rounded-full border p-1.5 shadow-[0_14px_38px_-10px_rgba(4,18,43,0.45)] backdrop-blur-xl",
-              isDark
-                ? "border-[#C8D4E6]/25 bg-[#0A2858]/95"
-                : "border-[#DCE4F0] bg-white/95"
-            )}
-          >
+          <div className="flex items-center justify-between px-3 pt-2">
             {navTabs.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.key && !selectedCourse;
@@ -1455,11 +1652,11 @@ export function NativeAppShellClient() {
                     setActiveTab(tab.key);
                   }}
                   className={cn(
-                    "flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[11px] font-bold transition-all",
+                    "flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-2 text-[11px] font-bold transition-all",
                     active
                       ? isDark
-                        ? "bg-white text-[#071F49] px-4"
-                        : "bg-[#071F49] text-white px-4"
+                        ? "bg-white px-3.5 text-[#071F49]"
+                        : "bg-[#071F49] px-3.5 text-white"
                       : isDark
                         ? "text-[#C8D4E6]"
                         : "text-[#4A6284]"
