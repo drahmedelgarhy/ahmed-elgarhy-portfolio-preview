@@ -11,7 +11,7 @@ on:
 jobs:
   build-and-upload-testflight:
     runs-on: macos-26-intel
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -102,11 +102,30 @@ jobs:
           """
           Path(os.environ["RUNNER_TEMP"], "ExportOptions.plist").write_text(plist, encoding="utf-8")
           '
-          xcodebuild -exportArchive \
-            -archivePath "$RUNNER_TEMP/AhmedElgarhy.xcarchive" \
-            -exportPath "$RUNNER_TEMP/export" \
-            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          python3 - <<'PY'
+          import os, subprocess, sys
+          runner_temp = os.environ["RUNNER_TEMP"]
+          key_id = os.environ["ASC_KEY_ID"]
+          issuer_id = os.environ["ASC_ISSUER_ID"]
+          cmd = [
+              "xcodebuild", "-exportArchive",
+              "-archivePath", f"{runner_temp}/AhmedElgarhy.xcarchive",
+              "-exportPath", f"{runner_temp}/export",
+              "-exportOptionsPlist", f"{runner_temp}/ExportOptions.plist",
+              "-allowProvisioningUpdates",
+              "-authenticationKeyPath", f"{runner_temp}/private_keys/AuthKey_{key_id}.p8",
+              "-authenticationKeyID", key_id,
+              "-authenticationKeyIssuerID", issuer_id,
+          ]
+          for attempt in (1, 2):
+              print(f"=== Export & Upload attempt {attempt}/2 (600s watchdog) ===", flush=True)
+              try:
+                  res = subprocess.run(cmd, timeout=600)
+                  if res.returncode == 0:
+                      print(f"=== Export & Upload succeeded on attempt {attempt} ===", flush=True)
+                      sys.exit(0)
+                  print(f"=== Attempt {attempt} exited with code {res.returncode} ===", flush=True)
+              except subprocess.TimeoutExpired:
+                  print(f"=== Attempt {attempt} timed out after 600s; retrying... ===", flush=True)
+          sys.exit(1)
+          PY
