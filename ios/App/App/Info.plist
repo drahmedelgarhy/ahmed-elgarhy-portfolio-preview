@@ -49,7 +49,7 @@
 	<string>Main</string>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
-		<string>armv7</string>
+		<string>arm64</string>
 	</array>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
@@ -68,5 +68,11 @@
 	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>Ahmed Elgarhy uses your camera when you choose to capture and upload project briefs, documents, or a profile photo inside the client portal.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Ahmed Elgarhy accesses your photo library only when you select an image or attachment to upload to your client portal or profile.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Ahmed Elgarhy saves exported certificates or visual assets to your photo library only when you explicitly request to download them.</string>
 </dict>
 </plist>
