@@ -14,6 +14,7 @@ import {
   Save,
   Search,
   Trash2,
+  Upload,
 } from "lucide-react";
 import { COURSE_CATEGORIES, type CourseAccessTier, type CourseCategoryId, type CourseLesson } from "@/data/courses";
 import { useLocale } from "@/i18n/LocaleContext";
@@ -113,6 +114,112 @@ export default function AdminCoursesPage() {
   const [toolsInput, setToolsInput] = useState("");
   const [isNewMode, setIsNewMode] = useState(true);
   const [slugLocked, setSlugLocked] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<Record<number, number | null>>({});
+  const [uploadErrors, setUploadErrors] = useState<Record<number, string>>({});
+
+  const readVideoDurationMinutes = (file: File): Promise<number | null> =>
+    new Promise((resolve) => {
+      try {
+        const objectUrl = URL.createObjectURL(file);
+        const video = document.createElement("video");
+        video.preload = "metadata";
+        video.onloadedmetadata = () => {
+          const secs = Number(video.duration);
+          URL.revokeObjectURL(objectUrl);
+          if (Number.isFinite(secs) && secs > 0) {
+            resolve(Math.max(1, Math.round(secs / 60)));
+          } else {
+            resolve(null);
+          }
+        };
+        video.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          resolve(null);
+        };
+        video.src = objectUrl;
+      } catch {
+        resolve(null);
+      }
+    });
+
+  const handleUploadLessonVideo = async (idx: number, file: File) => {
+    if (!user) {
+      showToast(isAr ? "يجب تسجيل الدخول كمسؤول أولاً" : "Admin sign-in required", "error");
+      return;
+    }
+
+    const cleanSlug = slugify(editing.slug || editing.title.en || editing.title.ar || "general-course");
+    const lesson = editing.lessons[idx];
+    const lessonSlug = slugify(lesson?.slug || lesson?.title?.en || `lesson-${idx + 1}`) || `ep-${idx + 1}`;
+    const ext = (file.name.split(".").pop() || "mp4").toLowerCase();
+
+    if (!["mp4", "webm", "mov"].includes(ext)) {
+      const msg = isAr ? "يرجى اختيار ملف فيديو بصيغة MP4 أو WebM أو MOV" : "Please choose an MP4, WebM, or MOV video file.";
+      setUploadErrors((p) => ({ ...p, [idx]: msg }));
+      showToast(msg, "error");
+      return;
+    }
+
+    setUploadErrors((p) => ({ ...p, [idx]: "" }));
+    setUploadProgress((p) => ({ ...p, [idx]: 1 }));
+
+    const detectedMinutes = await readVideoDurationMinutes(file);
+    if (detectedMinutes) {
+      updateLesson(idx, { durationMinutes: detectedMinutes });
+    }
+
+    try {
+      const idToken = await user.getIdToken();
+      await new Promise<void>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "/api/admin/upload-course-video", true);
+        xhr.setRequestHeader("Authorization", `Bearer ${idToken}`);
+        xhr.setRequestHeader("Content-Type", file.type || "video/mp4");
+        xhr.setRequestHeader("x-course-slug", cleanSlug);
+        xhr.setRequestHeader("x-lesson-slug", lessonSlug);
+        xhr.setRequestHeader("x-file-ext", ext);
+
+        xhr.upload.onprogress = (ev) => {
+          if (ev.lengthComputable) {
+            const pct = Math.min(99, Math.max(1, Math.round((ev.loaded / ev.total) * 100)));
+            setUploadProgress((p) => ({ ...p, [idx]: pct }));
+          }
+        };
+
+        xhr.onload = () => {
+          try {
+            const data = JSON.parse(xhr.responseText || "{}") as { ok?: boolean; url?: string; error?: string };
+            if (xhr.status >= 200 && xhr.status < 300 && data.ok && data.url) {
+              updateLesson(idx, {
+                videoUrl: data.url,
+                ...(detectedMinutes ? { durationMinutes: detectedMinutes } : {}),
+              });
+              setUploadProgress((p) => ({ ...p, [idx]: 100 }));
+              showToast(
+                isAr
+                  ? `تم رفع الفيديو بنجاح${detectedMinutes ? ` (${detectedMinutes} دقيقة)` : ""} — اضغط «حفظ ونشر فوري» ليظهر داخل التطبيق`
+                  : `Video uploaded${detectedMinutes ? ` (${detectedMinutes} min)` : ""} — click Save & Publish Live`,
+                "success"
+              );
+              resolve();
+            } else {
+              reject(new Error(data.error || `Upload failed (HTTP ${xhr.status})`));
+            }
+          } catch {
+            reject(new Error(`Upload failed (HTTP ${xhr.status})`));
+          }
+        };
+
+        xhr.onerror = () => reject(new Error(isAr ? "انقطع الاتصال أثناء رفع الفيديو" : "Network error during upload"));
+        xhr.send(file);
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Upload failed";
+      setUploadErrors((p) => ({ ...p, [idx]: msg }));
+      setUploadProgress((p) => ({ ...p, [idx]: null }));
+      showToast(msg, "error");
+    }
+  };
 
   const loadCourses = useCallback(async () => {
     setLoading(true);
@@ -372,6 +479,35 @@ export default function AdminCoursesPage() {
               <span>{isAr ? "إضافة كورس جديد" : "New Course"}</span>
             </Button>
           </div>
+        </div>
+
+        {/* Simple 3-Step Arabic Walkthrough */}
+        <div className="mt-5 grid gap-2.5 border-t border-[#C8D4E6]/20 pt-4 text-xs sm:grid-cols-3">
+          {[
+            {
+              title: isAr ? "اختر كورس أو أضف جديداً" : "Pick or create a course",
+              desc: isAr
+                ? "اضغط على أي كورس من القائمة أو «إضافة كورس جديد»."
+                : "Click an existing course or hit New Course.",
+            },
+            {
+              title: isAr ? "ارفع MP4 أو الصق رابط يوتيوب" : "Upload MP4 or paste URL",
+              desc: isAr
+                ? "ارفع الفيديو مباشرة من جهازك فتُحسب مدته تلقائياً، أو الصق رابط يوتيوب."
+                : "Upload MP4 directly (auto-measures duration) or paste YouTube.",
+            },
+            {
+              title: isAr ? "اضغط «حفظ ونشر فوري»" : "Hit Save & Publish Live",
+              desc: isAr
+                ? "يظهر الفيديو وتزيد عدد الساعات تلقائياً في الآيفون والموقع خلال ثانية."
+                : "Goes live in iOS, Android & web immediately — zero store update.",
+            },
+          ].map((step) => (
+            <div key={step.title} className="rounded-2xl border border-[#C8D4E6]/20 bg-[#0A2858]/80 p-3">
+              <p className="font-black text-white">{step.title}</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-[#DCE6F4]">{step.desc}</p>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -834,12 +970,60 @@ export default function AdminCoursesPage() {
                             className="rounded-xl border border-[#C8D4E6] bg-white px-3 py-2 text-xs outline-none focus:border-[#071F49]"
                           />
 
-                          <input
-                            value={lesson.videoUrl || ""}
-                            onChange={(e) => updateLesson(idx, { videoUrl: e.target.value })}
-                            placeholder="https://www.youtube.com/watch?v=... or Bunny Stream URL"
-                            className="sm:col-span-2 rounded-xl border border-[#C8D4E6] bg-white px-3 py-2 font-mono text-xs outline-none focus:border-[#071F49]"
-                          />
+                          <div className="sm:col-span-2 space-y-2 rounded-xl border border-dashed border-[#94A7C2] bg-white p-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="text-[11px] font-bold text-[#071F49]">
+                                {isAr
+                                  ? "رفع ملف فيديو MP4 مباشرة (يُرفع لسيرفرك media.ahmedelgarhy.com)"
+                                  : "Upload MP4 directly to media.ahmedelgarhy.com"}
+                              </span>
+                              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#071F49] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#0A2858]">
+                                <Upload className="h-3.5 w-3.5" />
+                                <span>
+                                  {uploadProgress[idx] !== null &&
+                                  uploadProgress[idx] !== undefined &&
+                                  uploadProgress[idx]! < 100
+                                    ? isAr
+                                      ? `جارٍ الرفع ${uploadProgress[idx]}%`
+                                      : `Uploading ${uploadProgress[idx]}%`
+                                    : isAr
+                                      ? "اختر ملف فيديو"
+                                      : "Choose Video File"}
+                                </span>
+                                <input
+                                  type="file"
+                                  accept="video/mp4,video/webm,video/quicktime"
+                                  className="hidden"
+                                  onChange={(e) => {
+                                    const file = e.target.files?.[0];
+                                    if (file) handleUploadLessonVideo(idx, file);
+                                    e.target.value = "";
+                                  }}
+                                />
+                              </label>
+                            </div>
+
+                            {uploadProgress[idx] !== null && uploadProgress[idx] !== undefined && (
+                              <div className="h-2 w-full overflow-hidden rounded-full bg-[#DCE4F0]">
+                                <div
+                                  className="h-full rounded-full bg-[#071F49] transition-all duration-200"
+                                  style={{ width: `${uploadProgress[idx]}%` }}
+                                />
+                              </div>
+                            )}
+
+                            {uploadErrors[idx] && (
+                              <p className="text-[11px] font-semibold text-[#071F49]">{uploadErrors[idx]}</p>
+                            )}
+
+                            <input
+                              value={lesson.videoUrl || ""}
+                              onChange={(e) => updateLesson(idx, { videoUrl: e.target.value })}
+                              placeholder="https://media.ahmedelgarhy.com/... or YouTube / Bunny URL"
+                              dir="ltr"
+                              className="w-full rounded-lg border border-[#C8D4E6] bg-[#F7F9FC] px-3 py-2 font-mono text-base sm:text-xs outline-none focus:border-[#071F49]"
+                            />
+                          </div>
 
                           <select
                             value={lesson.access}
