@@ -21,8 +21,6 @@ import {
   Code2,
   Compass,
   Copy,
-  Eye,
-  EyeOff,
   ExternalLink,
   Film,
   Globe,
@@ -30,7 +28,6 @@ import {
   Layers,
   Lock,
   LogOut,
-  Mail,
   Moon,
   Play,
   Radio,
@@ -59,6 +56,7 @@ import {
   hasRealVideo,
 } from "@/lib/courses/course-metrics";
 import { BrandWordmark } from "@/components/layout/BrandLogo";
+import { FuturisticAuthPortal } from "@/components/auth/FuturisticAuthPortal";
 import { withBasePath } from "@/lib/base-path";
 import {
   COURSE_CATEGORIES,
@@ -92,7 +90,7 @@ async function tapHaptic() {
 export function NativeAppShellClient() {
   const { locale, dir, toggleLocale } = useLocale();
   const { theme, toggleTheme } = useTheme();
-  const { user, isAdmin, signInEmail, signUpEmail, signInGoogle, signInApple, sendResetEmail, logout } = useAuth();
+  const { user, isAdmin, logout } = useAuth();
   const isAr = locale === "ar";
   const isDark = theme === "dark";
   const BackIcon = isAr ? ChevronRight : ChevronLeft;
@@ -121,18 +119,9 @@ export function NativeAppShellClient() {
   // Native In-App Auth Sheet state (never leaves /app to website!)
   const [authSheetOpen, setAuthSheetOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "register" | "reset">("login");
-  const [authName, setAuthName] = useState("");
-  const [authEmail, setAuthEmail] = useState("");
-  const [authPassword, setAuthPassword] = useState("");
-  const [authShowPass, setAuthShowPass] = useState(false);
-  const [authBusy, setAuthBusy] = useState(false);
-  const [authError, setAuthError] = useState("");
-  const [authInfo, setAuthInfo] = useState("");
 
   const openAuthSheet = (mode: "login" | "register" | "reset" = "login") => {
     tapHaptic();
-    setAuthError("");
-    setAuthInfo("");
     setAuthMode(mode);
     setAuthSheetOpen(true);
   };
@@ -151,75 +140,6 @@ export function NativeAppShellClient() {
       }
     }
     window.open(targetUrl, "_blank", "noopener,noreferrer");
-  };
-
-  const formatAppAuthError = (err: unknown): string => {
-    const code =
-      typeof err === "object" && err && "code" in err
-        ? String((err as { code: string }).code)
-        : "";
-    if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-      return isAr ? "البريد الإلكتروني أو كلمة المرور غير صحيحة." : "Invalid email or password.";
-    }
-    if (code === "auth/email-already-in-use") {
-      return isAr ? "هذا البريد مسجل بالفعل. سجّل الدخول بدلاً من ذلك." : "Email already registered.";
-    }
-    if (code === "auth/operation-not-allowed") {
-      return isAr ? "مزوّد تسجيل الدخول غير مفعّل في Firebase." : "Provider not enabled in Firebase.";
-    }
-    if (code === "auth/popup-closed-by-user") {
-      return isAr ? "تم إغلاق نافذة الدخول." : "Sign-in window was closed.";
-    }
-    return err instanceof Error ? err.message : isAr ? "حدث خطأ أثناء تسجيل الدخول." : "Authentication failed.";
-  };
-
-  const handleInAppAuthSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setAuthError("");
-    setAuthInfo("");
-    setAuthBusy(true);
-    try {
-      if (authMode === "reset") {
-        await sendResetEmail(authEmail.trim());
-        setAuthInfo(isAr ? "تم إرسال رابط إعادة تعيين كلمة المرور لبريدك." : "Password reset email sent.");
-      } else if (authMode === "register") {
-        if (authPassword.length < 6) {
-          setAuthError(isAr ? "كلمة المرور 6 أحرف على الأقل." : "Password must be at least 6 chars.");
-          return;
-        }
-        await signUpEmail({
-          email: authEmail.trim(),
-          password: authPassword,
-          displayName: authName.trim() || authEmail.split("@")[0],
-          preferredLocale: locale,
-        });
-        setAuthSheetOpen(false);
-        setAuthPassword("");
-      } else {
-        await signInEmail(authEmail.trim(), authPassword);
-        setAuthSheetOpen(false);
-        setAuthPassword("");
-      }
-    } catch (err) {
-      setAuthError(formatAppAuthError(err));
-    } finally {
-      setAuthBusy(false);
-    }
-  };
-
-  const handleInAppProvider = async (provider: "google" | "apple") => {
-    setAuthError("");
-    setAuthInfo("");
-    setAuthBusy(true);
-    try {
-      if (provider === "google") await signInGoogle(locale);
-      else await signInApple(locale);
-      setAuthSheetOpen(false);
-    } catch (err) {
-      setAuthError(formatAppAuthError(err));
-    } finally {
-      setAuthBusy(false);
-    }
   };
 
   useEffect(() => {
@@ -1980,225 +1900,15 @@ export function NativeAppShellClient() {
           </div>
         </nav>
 
-        {/* Native In-App Auth Sheet (Keeps users inside the app — zero website header/footer!) */}
+        {/* Futuristic Executive AI Access Portal (Full-screen inside the app — zero website chrome!) */}
         {authSheetOpen && (
-          <div
-            className="fixed inset-0 z-[60] flex items-end justify-center bg-[#04122B]/75 p-3 backdrop-blur-xs"
-            onClick={() => setAuthSheetOpen(false)}
-          >
-            <div
-              className={cn(
-                "max-h-[90dvh] w-full max-w-[440px] overflow-y-auto rounded-3xl border p-5 space-y-4",
-                cardBg
-              )}
-              style={{ paddingBottom: "max(env(safe-area-inset-bottom), 20px)" }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="space-y-1">
-                  <BrandWordmark
-                    size="sm"
-                    className={cn("h-[18px] w-auto", isDark && "brightness-125")}
-                  />
-                  <h3 className="pt-1 text-lg font-black">
-                    {authMode === "register"
-                      ? isAr
-                        ? "إنشاء حساب جديد"
-                        : "Create Account"
-                      : authMode === "reset"
-                        ? isAr
-                          ? "استعادة كلمة المرور"
-                          : "Reset Password"
-                        : isAr
-                          ? "تسجيل الدخول"
-                          : "Sign In"}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setAuthSheetOpen(false)}
-                  aria-label="Close"
-                  className="cursor-pointer rounded-full p-1.5"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              {authError && (
-                <p className={cn("rounded-xl border px-3 py-2 text-xs font-semibold", isDark ? "border-[#60A5FA]/40 bg-[#04122B] text-white" : "border-[#071F49]/30 bg-[#F7F9FC] text-[#071F49]")}>
-                  {authError}
-                </p>
-              )}
-              {authInfo && (
-                <p className={cn("rounded-xl border px-3 py-2 text-xs font-semibold", isDark ? "border-[#60A5FA]/50 bg-[#04122B] text-[#DCE6F4]" : "border-[#071F49]/30 bg-[#F7F9FC] text-[#071F49]")}>
-                  {authInfo}
-                </p>
-              )}
-
-              {!isNative && authMode !== "reset" && (
-                <>
-                  <div className="grid grid-cols-1 gap-2">
-                    <button
-                      type="button"
-                      disabled={authBusy}
-                      onClick={() => handleInAppProvider("google")}
-                      className={cn(
-                        "flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border text-xs font-bold transition disabled:opacity-60",
-                        isDark ? "border-[#C8D4E6]/30 bg-[#04122B] text-white" : "border-[#C8D4E6] bg-[#F7F9FC] text-[#071F49]"
-                      )}
-                    >
-                      <svg className="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                          d="M21.35 11.1h-9.17v2.98h5.27c-.23 1.49-1.74 4.38-5.27 4.38-3.17 0-5.76-2.63-5.76-5.86s2.59-5.86 5.76-5.86c1.81 0 3.02.77 3.71 1.43l2.53-2.44C16.79 4.22 14.68 3.3 12.18 3.3 7.05 3.3 2.9 7.45 2.9 12.6s4.15 9.3 9.28 9.3c5.36 0 8.91-3.77 8.91-9.08 0-.61-.07-1.08-.14-1.72z"
-                        />
-                      </svg>
-                      <span>{isAr ? "المتابعة بحساب Google" : "Continue with Google"}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      disabled={authBusy}
-                      onClick={() => handleInAppProvider("apple")}
-                      className="ae-btn-primary flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#071F49] text-xs font-bold text-white transition disabled:opacity-60"
-                    >
-                      <svg className="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M16.36 12.76c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.34-.14-2.64.8-3.32.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.58 2.18-1.54 2.66-.39 6.6 1.09 8.75.73 1.05 1.59 2.23 2.72 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.69.71 2.85.69 1.18-.02 1.92-1.07 2.64-2.12.83-1.22 1.17-2.4 1.19-2.46-.03-.01-2.24-.86-2.26-3.52zm-2.19-6.51c.61-.74 1.02-1.77.91-2.8-.88.04-1.95.59-2.58 1.32-.56.65-1.06 1.7-.92 2.7.98.08 1.98-.49 2.59-1.22z" />
-                      </svg>
-                      <span>{isAr ? "المتابعة بحساب Apple" : "Continue with Apple"}</span>
-                    </button>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <span className={cn("h-px flex-1", isDark ? "bg-[#C8D4E6]/20" : "bg-[#DCE4F0]")} />
-                    <span className={cn("shrink-0 whitespace-nowrap text-[11px] font-medium", mutedText)}>
-                      {isAr ? "أو بالبريد الإلكتروني" : "or with email"}
-                    </span>
-                    <span className={cn("h-px flex-1", isDark ? "bg-[#C8D4E6]/20" : "bg-[#DCE4F0]")} />
-                  </div>
-                </>
-              )}
-
-              <form onSubmit={handleInAppAuthSubmit} className="space-y-3">
-                {authMode === "register" && (
-                  <div className="relative">
-                    <User className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6682AA]" />
-                    <input
-                      type="text"
-                      required
-                      value={authName}
-                      onChange={(e) => setAuthName(e.target.value)}
-                      placeholder={isAr ? "الاسم الكامل" : "Full Name"}
-                      className={cn(
-                        "min-h-11 w-full rounded-xl border py-2.5 pe-3 ps-10 text-base outline-none",
-                        isDark ? "border-[#C8D4E6]/25 bg-[#04122B] text-white" : "border-[#C8D4E6] bg-[#F7F9FC] text-[#17243A]"
-                      )}
-                    />
-                  </div>
-                )}
-
-                <div className="relative">
-                  <Mail className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6682AA]" />
-                  <input
-                    type="email"
-                    required
-                    dir="ltr"
-                    value={authEmail}
-                    onChange={(e) => setAuthEmail(e.target.value)}
-                    placeholder={isAr ? "البريد الإلكتروني" : "Email"}
-                    className={cn(
-                      "min-h-11 w-full rounded-xl border py-2.5 pe-3 ps-10 text-base outline-none",
-                      isDark ? "border-[#C8D4E6]/25 bg-[#04122B] text-white" : "border-[#C8D4E6] bg-[#F7F9FC] text-[#17243A]"
-                    )}
-                  />
-                </div>
-
-                {authMode !== "reset" && (
-                  <div className="relative">
-                    <Lock className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6682AA]" />
-                    <input
-                      type={authShowPass ? "text" : "password"}
-                      required
-                      dir="ltr"
-                      value={authPassword}
-                      onChange={(e) => setAuthPassword(e.target.value)}
-                      placeholder={isAr ? "كلمة المرور" : "Password"}
-                      className={cn(
-                        "min-h-11 w-full rounded-xl border py-2.5 pe-10 ps-10 text-base outline-none",
-                        isDark ? "border-[#C8D4E6]/25 bg-[#04122B] text-white" : "border-[#C8D4E6] bg-[#F7F9FC] text-[#17243A]"
-                      )}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setAuthShowPass((v) => !v)}
-                      aria-label="Toggle password"
-                      className="absolute end-2 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center text-[#6682AA]"
-                    >
-                      {authShowPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                    </button>
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={authBusy}
-                  className="ae-btn-primary min-h-12 w-full cursor-pointer rounded-xl bg-[#071F49] text-xs font-black text-white transition disabled:opacity-60"
-                >
-                  {authBusy
-                    ? isAr
-                      ? "جارٍ التنفيذ..."
-                      : "Please wait..."
-                    : authMode === "register"
-                      ? isAr
-                        ? "إنشاء الحساب"
-                        : "Create Account"
-                      : authMode === "reset"
-                        ? isAr
-                          ? "إرسال رابط الاستعادة"
-                          : "Send Reset Link"
-                        : isAr
-                          ? "دخول"
-                          : "Sign In"}
-                </button>
-              </form>
-
-              {isNative && (
-                <p className={cn("rounded-xl border px-3 py-2 text-[11px] leading-relaxed", isDark ? "border-[#C8D4E6]/20 bg-[#04122B]/60 text-[#C8D4E6]" : "border-[#DCE4F0] bg-[#F7F9FC] text-[#4A6284]")}>
-                  {isAr
-                    ? "سجّل بالبريد الإلكتروني وكلمة المرور مباشرة داخل التطبيق (أو اضغط «نسيت كلمة المرور؟» لتعيين كلمة مرور لحسابك)."
-                    : "Sign in directly with email & password (or tap Forgot Password to set a password for your account)."}
-                </p>
-              )}
-
-              <div className={cn("flex items-center justify-between text-[11px] font-bold", mutedText)}>
-                {authMode === "login" ? (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => { setAuthMode("reset"); setAuthError(""); setAuthInfo(""); }}
-                      className="cursor-pointer hover:underline"
-                    >
-                      {isAr ? "نسيت كلمة المرور؟" : "Forgot password?"}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => { setAuthMode("register"); setAuthError(""); setAuthInfo(""); }}
-                      className={cn("cursor-pointer underline", isDark ? "text-white" : "text-[#071F49]")}
-                    >
-                      {isAr ? "حساب جديد" : "Create account"}
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => { setAuthMode("login"); setAuthError(""); setAuthInfo(""); }}
-                    className={cn("cursor-pointer underline", isDark ? "text-white" : "text-[#071F49]")}
-                  >
-                    {isAr ? "العودة لتسجيل الدخول" : "Back to Sign In"}
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
+          <FuturisticAuthPortal
+            variant="fullscreen-sheet"
+            initialMode={authMode}
+            isNativeOverride={isNative}
+            onClose={() => setAuthSheetOpen(false)}
+            onSuccess={() => setAuthSheetOpen(false)}
+          />
         )}
 
         {/* Notifications Sheet */}

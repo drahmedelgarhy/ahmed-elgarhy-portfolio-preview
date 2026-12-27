@@ -948,3 +948,48 @@ html[data-theme="dark"] .aura-spatial-light select {
   border-color: rgba(199, 208, 220, 0.9) !important;
 }
 
+/* Futuristic Executive AI Access Portal — Biometric Scan Sweep */
+@keyframes aeAuthScanLine {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+@keyframes aeAuthNodePulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.ae-auth-scan-line {
+  animation: aeAuthScanLine 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.ae-auth-node-pulse {
+  animation: aeAuthNodePulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ae-auth-scan-line,
+  .ae-auth-node-pulse {
+    animation: none;
+  }
+}
+
