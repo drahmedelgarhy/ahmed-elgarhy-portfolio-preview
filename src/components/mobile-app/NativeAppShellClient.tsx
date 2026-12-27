@@ -129,6 +129,14 @@ export function NativeAppShellClient() {
   const [authError, setAuthError] = useState("");
   const [authInfo, setAuthInfo] = useState("");
 
+  const openAuthSheet = (mode: "login" | "register" | "reset" = "login") => {
+    tapHaptic();
+    setAuthError("");
+    setAuthInfo("");
+    setAuthMode(mode);
+    setAuthSheetOpen(true);
+  };
+
   const openWebOrExternal = async (pathOrUrl: string) => {
     tapHaptic();
     const targetUrl = pathOrUrl.startsWith("http")
@@ -536,7 +544,7 @@ export function NativeAppShellClient() {
             )}
             style={{ paddingTop: "max(env(safe-area-inset-top), 12px)" }}
           >
-            <div className="flex h-14 items-center justify-between gap-2 px-4">
+            <div className="flex h-14 items-center justify-between gap-1.5 px-3">
               <button
                 type="button"
                 onClick={() => {
@@ -549,13 +557,38 @@ export function NativeAppShellClient() {
                 <BrandWordmark
                   size="sm"
                   className={cn(
-                    "h-[22px] w-auto max-w-[190px] sm:h-[24px]",
+                    "h-[19px] w-auto max-w-[136px] sm:h-[22px] sm:max-w-[172px]",
                     isDark && "brightness-125 drop-shadow-[0_2px_10px_rgba(200,212,230,0.22)]"
                   )}
                 />
               </button>
 
               <div className="flex shrink-0 items-center gap-1.5">
+                {user ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      tapHaptic();
+                      setActiveTab("account");
+                    }}
+                    className={cn(
+                      "inline-flex h-8 cursor-pointer items-center gap-1 rounded-full border px-2.5 text-[10px] font-extrabold transition",
+                      cardBg
+                    )}
+                  >
+                    <User className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
+                    <span className="whitespace-nowrap">{isAr ? "حسابي" : "Account"}</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => openAuthSheet("login")}
+                    className="ae-btn-primary inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-[#071F49] px-3 text-[11px] font-extrabold text-white transition"
+                  >
+                    <User className="h-3.5 w-3.5 shrink-0" />
+                    <span className="whitespace-nowrap">{isAr ? "دخول" : "Sign In"}</span>
+                  </button>
+                )}
                 {!isVip && (
                   <button
                     type="button"
@@ -563,15 +596,14 @@ export function NativeAppShellClient() {
                       tapHaptic();
                       setVipSheetOpen(true);
                     }}
+                    aria-label={isAr ? "أزل الإعلانات VIP" : "Remove Ads VIP"}
+                    title={isAr ? "أزل الإعلانات VIP" : "Remove Ads VIP"}
                     className={cn(
-                      "inline-flex h-9 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[10px] font-extrabold transition",
-                      isDark
-                        ? "bg-white text-[#071F49]"
-                        : "bg-[#071F49] text-white"
+                      "flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition",
+                      isDark ? "border-[#60A5FA]/45 bg-[#0A2858] text-[#60A5FA]" : "border-[#071F49]/25 bg-white text-[#071F49]"
                     )}
                   >
                     <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-                    <span className="whitespace-nowrap">{isAr ? "أزل الإعلانات" : "Ad-Free"}</span>
                   </button>
                 )}
                 <button
@@ -582,11 +614,11 @@ export function NativeAppShellClient() {
                   }}
                   aria-label={isAr ? "تبديل المظهر" : "Toggle Theme"}
                   className={cn(
-                    "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border",
+                    "flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border",
                     cardBg
                   )}
                 >
-                  {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                  {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
                 </button>
                 <button
                   type="button"
@@ -596,12 +628,12 @@ export function NativeAppShellClient() {
                   }}
                   aria-label={isAr ? "الإشعارات" : "Notifications"}
                   className={cn(
-                    "relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border",
+                    "relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border",
                     cardBg
                   )}
                 >
-                  <Bell className="h-4 w-4" />
-                  <span className="absolute end-2 top-2 h-2 w-2 rounded-full bg-[#3B82F6]" />
+                  <Bell className="h-3.5 w-3.5" />
+                  <span className="absolute end-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
                 </button>
               </div>
             </div>
@@ -1088,12 +1120,7 @@ export function NativeAppShellClient() {
                           </p>
                         </div>
                       </div>
-                      <span
-                        className={cn(
-                          "shrink-0 rounded-xl px-3 py-1.5 text-[11px] font-extrabold",
-                          isDark ? "bg-white text-[#071F49]" : "bg-[#071F49] text-white"
-                        )}
-                      >
+                      <span className="ae-btn-primary shrink-0 rounded-xl bg-[#071F49] px-3 py-1.5 text-[11px] font-extrabold text-white">
                         {isAr ? "اشترك الآن" : "Subscribe"}
                       </span>
                     </button>
@@ -1146,7 +1173,7 @@ export function NativeAppShellClient() {
                             setActiveTab("courses");
                           }
                         }}
-                        className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-[#071F49] shadow-md transition active:scale-[0.98]"
+                        className="ae-btn-primary inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-[#071F49] shadow-md transition active:scale-[0.98]"
                       >
                         <Play className="h-3.5 w-3.5 fill-current" />
                         <span>
@@ -1673,7 +1700,13 @@ export function NativeAppShellClient() {
 
                   <button
                     type="button"
-                    onClick={() => openWebOrExternal("/portal")}
+                    onClick={() => {
+                      if (!user) {
+                        openAuthSheet("login");
+                      } else {
+                        openWebOrExternal("/portal");
+                      }
+                    }}
                     className={cn("flex w-full cursor-pointer items-center justify-between rounded-2xl border px-5 py-4 text-start", cardBg)}
                   >
                     <div>
@@ -1707,6 +1740,99 @@ export function NativeAppShellClient() {
                     </p>
                   </div>
 
+                  {/* Prominent Account / Sign-In Card at the VERY TOP */}
+                  <div className={cn("rounded-3xl border p-5", cardBg)}>
+                    {user ? (
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#071F49] text-white border border-[#C8D4E6]/25">
+                              <User className="h-5 w-5 text-[#60A5FA]" />
+                            </div>
+                            <div className="min-w-0">
+                              <p className="truncate text-sm font-black">
+                                {user.displayName || (isAr ? "مستخدم مسجل" : "Signed-in User")}
+                              </p>
+                              <p className={cn("truncate text-[11px]", mutedText)}>{user.email}</p>
+                            </div>
+                          </div>
+                          {isAdmin && (
+                            <span className="shrink-0 rounded-full border border-[#60A5FA]/40 px-2.5 py-1 text-[10px] font-bold">
+                              Admin
+                            </span>
+                          )}
+                        </div>
+
+                        {isAdmin && (
+                          <button
+                            type="button"
+                            onClick={() => openWebOrExternal("/admin/courses")}
+                            className="ae-btn-primary flex w-full cursor-pointer items-center justify-between rounded-xl bg-[#071F49] px-4 py-3 text-xs font-black text-white"
+                          >
+                            <span className="inline-flex items-center gap-2">
+                              <Upload className="h-4 w-4" />
+                              {isAr ? "لوحة إدارة الكورسات ورفع الفيديوهات" : "Admin Courses & Video Upload"}
+                            </span>
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            tapHaptic();
+                            logout().catch(() => undefined);
+                          }}
+                          className={cn(
+                            "flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold",
+                            isDark ? "border-[#C8D4E6]/30 text-white" : "border-[#C8D4E6] text-[#071F49]"
+                          )}
+                        >
+                          <LogOut className="h-3.5 w-3.5" />
+                          <span>{isAr ? "تسجيل الخروج" : "Sign Out"}</span>
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="space-y-3.5">
+                        <div className="flex items-start gap-3">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#C8D4E6]/25 bg-[#071F49] text-[#60A5FA]">
+                            <User className="h-5 w-5" />
+                          </div>
+                          <div className="min-w-0">
+                            <h2 className="text-sm font-black">
+                              {isAr ? "تسجيل الدخول أو إنشاء حساب" : "Sign In or Create Account"}
+                            </h2>
+                            <p className={cn("mt-0.5 text-[11px] leading-relaxed", mutedText)}>
+                              {isAr
+                                ? "احفظ تقدمك في الكورسات وادخل لحسابك مباشرة من التطبيق."
+                                : "Save course progress and access your account right inside the app."}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => openAuthSheet("login")}
+                            className="ae-btn-primary min-h-11 w-full cursor-pointer rounded-xl bg-[#071F49] px-3 py-2.5 text-xs font-black text-white transition"
+                          >
+                            {isAr ? "تسجيل الدخول" : "Sign In"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openAuthSheet("register")}
+                            className={cn(
+                              "min-h-11 w-full cursor-pointer rounded-xl border px-3 py-2.5 text-xs font-black transition",
+                              isDark ? "border-[#C8D4E6]/35 bg-[#04122B] text-white" : "border-[#C8D4E6] bg-[#F7F9FC] text-[#071F49]"
+                            )}
+                          >
+                            {isAr ? "حساب جديد" : "Create Account"}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
                   {/* VIP Card */}
                   <div className="rounded-3xl bg-[#071F49] p-5 text-white border border-[#C8D4E6]/30 shadow-xl">
                     <div className="flex items-start justify-between gap-3">
@@ -1715,10 +1841,18 @@ export function NativeAppShellClient() {
                           VIP AD-FREE PASS
                         </p>
                         <p className="mt-1 text-3xl font-black">
-                          $0.99<span className="text-sm font-semibold text-[#C8D4E6]"> / mo</span>
+                          <span dir="ltr" className="inline-block">
+                            $0.99<span className="text-sm font-semibold text-[#C8D4E6]"> / mo</span>
+                          </span>
                         </p>
                         <p className="mt-0.5 text-[11px] text-[#C8D4E6]">
-                          {isAr ? "أو $7.99 سنوياً · عبر App Store Billing" : "Or $7.99/yr · StoreKit Billing"}
+                          {isAr ? (
+                            <>
+                              أو <span dir="ltr" className="inline-block">$7.99</span> سنوياً · عبر App Store Billing
+                            </>
+                          ) : (
+                            "Or $7.99/yr · StoreKit Billing"
+                          )}
                         </p>
                       </div>
                       <ShieldCheck className="h-8 w-8 text-[#60A5FA]" />
@@ -1727,7 +1861,7 @@ export function NativeAppShellClient() {
                     <button
                       type="button"
                       onClick={toggleVipPreview}
-                      className="mt-4 w-full cursor-pointer rounded-xl bg-white px-4 py-2.5 text-xs font-black text-[#071F49]"
+                      className="ae-btn-primary mt-4 w-full cursor-pointer rounded-xl bg-white px-4 py-2.5 text-xs font-black text-[#071F49]"
                     >
                       {isVip
                         ? isAr
@@ -1764,67 +1898,6 @@ export function NativeAppShellClient() {
                       </span>
                       <span className={mutedText}>{isAr ? "العربية" : "English"}</span>
                     </button>
-
-                    {user ? (
-                      <div className="px-4 py-3.5 space-y-2.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="min-w-0">
-                            <p className="truncate text-xs font-extrabold">
-                              {user.displayName || (isAr ? "مستخدم مسجل" : "Signed-in User")}
-                            </p>
-                            <p className={cn("truncate text-[11px]", mutedText)}>{user.email}</p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              tapHaptic();
-                              logout().catch(() => undefined);
-                            }}
-                            className={cn(
-                              "inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xl border px-3 py-1.5 text-[11px] font-bold",
-                              isDark ? "border-[#C8D4E6]/30 text-white" : "border-[#C8D4E6] text-[#071F49]"
-                            )}
-                          >
-                            <LogOut className="h-3.5 w-3.5" />
-                            <span>{isAr ? "خروج" : "Sign Out"}</span>
-                          </button>
-                        </div>
-
-                        {isAdmin && (
-                          <button
-                            type="button"
-                            onClick={() => openWebOrExternal("/admin/courses")}
-                            className="flex w-full cursor-pointer items-center justify-between rounded-xl bg-[#071F49] px-3.5 py-2.5 text-xs font-bold text-white"
-                          >
-                            <span className="inline-flex items-center gap-2">
-                              <Upload className="h-3.5 w-3.5 text-[#60A5FA]" />
-                              {isAr ? "لوحة إدارة الكورسات ورفع الفيديوهات" : "Admin Courses & Video Upload"}
-                            </span>
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </button>
-                        )}
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          tapHaptic();
-                          setAuthMode("login");
-                          setAuthError("");
-                          setAuthInfo("");
-                          setAuthSheetOpen(true);
-                        }}
-                        className="flex w-full cursor-pointer items-center justify-between px-4 py-3.5 text-xs font-bold"
-                      >
-                        <span className="flex items-center gap-2.5">
-                          <User className="h-4 w-4 text-[#60A5FA]" />
-                          {isAr
-                            ? "تسجيل الدخول (Google / Apple / Email)"
-                            : "Sign In (Google / Apple / Email)"}
-                        </span>
-                        <NextArrow className="h-4 w-4" />
-                      </button>
-                    )}
                   </div>
 
                   {/* Bookmarks Summary */}
@@ -1910,7 +1983,7 @@ export function NativeAppShellClient() {
         {/* Native In-App Auth Sheet (Keeps users inside the app — zero website header/footer!) */}
         {authSheetOpen && (
           <div
-            className="fixed inset-0 z-50 flex items-end justify-center bg-[#04122B]/70 p-3 backdrop-blur-xs"
+            className="fixed inset-0 z-[60] flex items-end justify-center bg-[#04122B]/75 p-3 backdrop-blur-xs"
             onClick={() => setAuthSheetOpen(false)}
           >
             <div
@@ -1962,7 +2035,7 @@ export function NativeAppShellClient() {
                 </p>
               )}
 
-              {authMode !== "reset" && (
+              {!isNative && authMode !== "reset" && (
                 <>
                   <div className="grid grid-cols-1 gap-2">
                     <button
@@ -1974,9 +2047,8 @@ export function NativeAppShellClient() {
                         isDark ? "border-[#C8D4E6]/30 bg-[#04122B] text-white" : "border-[#C8D4E6] bg-[#F7F9FC] text-[#071F49]"
                       )}
                     >
-                      <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <svg className="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                         <path
-                          fill={isDark ? "#FFFFFF" : "#071F49"}
                           d="M21.35 11.1h-9.17v2.98h5.27c-.23 1.49-1.74 4.38-5.27 4.38-3.17 0-5.76-2.63-5.76-5.86s2.59-5.86 5.76-5.86c1.81 0 3.02.77 3.71 1.43l2.53-2.44C16.79 4.22 14.68 3.3 12.18 3.3 7.05 3.3 2.9 7.45 2.9 12.6s4.15 9.3 9.28 9.3c5.36 0 8.91-3.77 8.91-9.08 0-.61-.07-1.08-.14-1.72z"
                         />
                       </svg>
@@ -1987,10 +2059,7 @@ export function NativeAppShellClient() {
                       type="button"
                       disabled={authBusy}
                       onClick={() => handleInAppProvider("apple")}
-                      className={cn(
-                        "flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl text-xs font-bold transition disabled:opacity-60",
-                        isDark ? "bg-white text-[#071F49]" : "bg-[#071F49] text-white"
-                      )}
+                      className="ae-btn-primary flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#071F49] text-xs font-bold text-white transition disabled:opacity-60"
                     >
                       <svg className="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M16.36 12.76c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.34-.14-2.64.8-3.32.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.58 2.18-1.54 2.66-.39 6.6 1.09 8.75.73 1.05 1.59 2.23 2.72 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.69.71 2.85.69 1.18-.02 1.92-1.07 2.64-2.12.83-1.22 1.17-2.4 1.19-2.46-.03-.01-2.24-.86-2.26-3.52zm-2.19-6.51c.61-.74 1.02-1.77.91-2.8-.88.04-1.95.59-2.58 1.32-.56.65-1.06 1.7-.92 2.7.98.08 1.98-.49 2.59-1.22z" />
@@ -2072,10 +2141,7 @@ export function NativeAppShellClient() {
                 <button
                   type="submit"
                   disabled={authBusy}
-                  className={cn(
-                    "min-h-12 w-full cursor-pointer rounded-xl text-xs font-black transition disabled:opacity-60",
-                    isDark ? "bg-white text-[#071F49]" : "bg-[#071F49] text-white"
-                  )}
+                  className="ae-btn-primary min-h-12 w-full cursor-pointer rounded-xl bg-[#071F49] text-xs font-black text-white transition disabled:opacity-60"
                 >
                   {authBusy
                     ? isAr
@@ -2094,6 +2160,14 @@ export function NativeAppShellClient() {
                           : "Sign In"}
                 </button>
               </form>
+
+              {isNative && (
+                <p className={cn("rounded-xl border px-3 py-2 text-[11px] leading-relaxed", isDark ? "border-[#C8D4E6]/20 bg-[#04122B]/60 text-[#C8D4E6]" : "border-[#DCE4F0] bg-[#F7F9FC] text-[#4A6284]")}>
+                  {isAr
+                    ? "سجّل بالبريد الإلكتروني وكلمة المرور مباشرة داخل التطبيق (أو اضغط «نسيت كلمة المرور؟» لتعيين كلمة مرور لحسابك)."
+                    : "Sign in directly with email & password (or tap Forgot Password to set a password for your account)."}
+                </p>
+              )}
 
               <div className={cn("flex items-center justify-between text-[11px] font-bold", mutedText)}>
                 {authMode === "login" ? (

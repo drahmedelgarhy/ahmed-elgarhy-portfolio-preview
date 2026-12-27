@@ -1,9 +1,16 @@
 "use client";
 
+import { Capacitor } from "@capacitor/core";
 import { getApps, initializeApp, type FirebaseApp } from "firebase/app";
 import { getAnalytics, isSupported, type Analytics } from "firebase/analytics";
 import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
-import { connectAuthEmulator, getAuth, type Auth } from "firebase/auth";
+import {
+  browserLocalPersistence,
+  connectAuthEmulator,
+  getAuth,
+  initializeAuth,
+  type Auth,
+} from "firebase/auth";
 import { connectFirestoreEmulator, getFirestore, type Firestore } from "firebase/firestore";
 import { connectStorageEmulator, getStorage, type FirebaseStorage } from "firebase/storage";
 
@@ -62,7 +69,17 @@ export function getFirebaseServices(): {
   storage: FirebaseStorage;
 } {
   const app = getFirebaseApp();
-  if (!authInstance) authInstance = getAuth(app);
+  if (!authInstance) {
+    if (typeof window !== "undefined" && Capacitor.isNativePlatform()) {
+      try {
+        authInstance = initializeAuth(app, { persistence: browserLocalPersistence });
+      } catch {
+        authInstance = getAuth(app);
+      }
+    } else {
+      authInstance = getAuth(app);
+    }
+  }
   if (!dbInstance) dbInstance = getFirestore(app);
   if (!storageInstance) storageInstance = getStorage(app);
 
