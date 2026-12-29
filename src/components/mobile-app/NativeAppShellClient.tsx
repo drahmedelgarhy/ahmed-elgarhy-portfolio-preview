@@ -600,8 +600,8 @@ export function NativeAppShellClient() {
                         key={activeLesson.videoUrl}
                         src={activeLesson.videoUrl}
                         poster={
-                          selectedCourse.slug === "free-ai-video-motion" && activeLesson.id === "vm-ep-01"
-                            ? "https://media.ahmedelgarhy.com/courses/free-ai-video-motion/ep1-poster.jpg"
+                          activeLesson.videoUrl.startsWith("https://media.ahmedelgarhy.com/") && /\/ep\d+\.mp4$/i.test(activeLesson.videoUrl)
+                            ? activeLesson.videoUrl.replace(/\.mp4$/i, "-poster.jpg")
                             : undefined
                         }
                         controls

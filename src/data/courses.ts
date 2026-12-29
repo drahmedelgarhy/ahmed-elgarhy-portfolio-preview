@@ -399,40 +399,135 @@ Export exact Remotion Root registration and the render CLI command to produce ou
         id: "vm-ep-02",
         slug: "remotion-motion-graphics",
         access: "app_free",
-        durationMinutes: 18,
-        episodeLabel: { ar: "درس عملي", en: "Hands-On Lesson" },
+        durationMinutes: 7,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/free-ai-video-motion/ep2.mp4",
+        episodeLabel: { ar: "الحلقة الثانية (6:49)", en: "Episode 2 (6:49)" },
         title: {
-          ar: "بناء قوالب موشن جرافيك وكروت برومبت 4K بلا حدود عبر Remotion",
-          en: "Unlimited 4K Motion Templates & Prompt Cards with Remotion",
+          ar: "بناء قوالب موشن جرافيك عربية احترافية بالكود عبر Remotion مجاناً",
+          en: "Build Pro Arabic Motion Graphics Templates with Remotion for $0",
         },
         summary: {
-          ar: "صمّم مكتبة قوالب ثابتة لقناتك وإعلانات عملائك بالكود وأخرجها بصيغة MP4 فائقة الدقة مجاناً.",
-          en: "Build reusable intro, comparison, and prompt-callout templates rendered locally to 4K MP4.",
+          ar: "من تثبيت Node.js وإنشاء أول مشروع Remotion حتى بناء 3 قوالب موشن جرافيك عربية RTL (مقدمة، كارت برومبت، مقارنة وأرقام) وتصديرها بصيغة MP4 بدون علامة مائية، بمساعدة وكيل ذكاء اصطناعي داخل VS Code.",
+          en: "From installing Node.js and scaffolding your first Remotion project to building three Arabic RTL motion templates (intro, prompt card, comparison counters) and exporting watermark-free MP4s with an AI agent inside VS Code.",
         },
         outcome: {
-          ar: "ثلاثة قوالب موشن جرافيك قابلة لإعادة الاستخدام في كل حلقاتك وإعلاناتك.",
-          en: "Three reusable motion templates ready for YouTube episodes and client ads.",
+          ar: "ثلاثة قوالب موشن جرافيك قابلة لإعادة الاستخدام في كل حلقاتك وإعلانات عملائك، وملف MP4 حقيقي مُصدَّر بأمر واحد.",
+          en: "Three reusable motion templates for your episodes and client ads, plus a real MP4 exported with a single command.",
         },
         chapters: [
-          {
-            time: "00:00",
-            label: { ar: "هيكلة مشروع Remotion لأول مرة", en: "Structuring a Remotion project" },
-          },
-          {
-            time: "06:10",
-            label: { ar: "حركات النصوص العربية وRTL", en: "Crisp Arabic RTL kinetic typography" },
-          },
-          {
-            time: "12:40",
-            label: { ar: "التصيير المحلي بصيغة MP4 بدقة 4K", en: "Local 4K MP4 rendering" },
-          },
+          { time: "00:00", label: { ar: "مقدمة الحلقة الثانية", en: "Episode 2 intro" } },
+          { time: "00:20", label: { ar: "مراجعة الحلقة الأولى وما سنبنيه اليوم", en: "Recap and what we build today" } },
+          { time: "00:51", label: { ar: "السر: Remotion — فيديو بالكود", en: "The secret: Remotion — video as code" } },
+          { time: "00:54", label: { ar: "مش مبرمج؟ الـ AI Agent هو اللي يكتب الكود", en: "Not a coder? The AI agent writes the code" } },
+          { time: "01:18", label: { ar: "الخطوة 1: تثبيت Node.js من nodejs.org", en: "Step 1: Install Node.js from nodejs.org" } },
+          { time: "01:46", label: { ar: "الخطوة 2: إنشاء أول مشروع Remotion بأمر واحد", en: "Step 2: Scaffold your first Remotion project" } },
+          { time: "02:11", label: { ar: "واجهة Remotion Studio: Timeline ومعاينة فورية", en: "Remotion Studio: timeline & instant preview" } },
+          { time: "02:22", label: { ar: "إزاي نخلي الـ AI يبني قوالب عربية بمستوى عالمي", en: "Getting the AI to build world-class Arabic templates" } },
+          { time: "02:53", label: { ar: "القاعدة 1: الخطوط العربية الاحترافية وRTL", en: "Rule 1: Pro Arabic fonts & RTL" } },
+          { time: "03:12", label: { ar: "القاعدة 2: فيزياء الحركة الطبيعية بدالة spring", en: "Rule 2: Natural motion with spring()" } },
+          { time: "03:33", label: { ar: "القاعدة 3: الهوية البصرية الموحدة", en: "Rule 3: One consistent brand palette" } },
+          { time: "04:05", label: { ar: "القالب الأول: مقدمة الفيديو (6 ثواني)", en: "Template 1: Video intro (6s)" } },
+          { time: "04:23", label: { ar: "القالب الثاني: كارت الـ Prompt والخطوات", en: "Template 2: Prompt & step card" } },
+          { time: "04:46", label: { ar: "القالب الثالث: المقارنة والأرقام المتحركة", en: "Template 3: Comparison & animated counters" } },
+          { time: "05:13", label: { ar: "تصدير MP4 بأمر npx remotion render", en: "Export MP4 with npx remotion render" } },
+          { time: "05:42", label: { ar: "المونتاج في DaVinci Resolve المجاني", en: "Editing in free DaVinci Resolve" } },
+          { time: "06:00", label: { ar: "تحدي الحلقة الثانية العملي", en: "Episode 2 action challenge" } },
         ],
         setupChecklist: [
-          { ar: "تثبيت Node.js LTS", en: "Install Node.js LTS" },
-          { ar: "تشغيل معاينة Remotion Studio", en: "Launch Remotion Studio preview" },
+          { ar: "ثبّت Node.js (نسخة LTS) من nodejs.org", en: "Install Node.js (LTS) from nodejs.org" },
+          { ar: "أنشئ مشروعاً جديداً: npx create-video@latest --yes --blank my-video", en: "Scaffold a project: npx create-video@latest --yes --blank my-video" },
+          { ar: "شغّل المعاينة: npm run dev ثم افتح Remotion Studio في المتصفح", en: "Run npm run dev and open Remotion Studio in your browser" },
+          { ar: "انسخ برومبت القالب الأول والصقه للـ AI Agent في VS Code", en: "Paste the Template 1 prompt into your AI agent inside VS Code" },
+          { ar: "صدّر أول كارت: npx remotion render", en: "Export your first card with npx remotion render" },
         ],
         tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "remotion", "davinci"].includes(t.id)),
-        prompts: [],
+        prompts: [
+          {
+            id: "ep2-golden-rules-prompt",
+            title: {
+              ar: "البرومبت الأساسي: القواعد الذهبية الثلاث لقوالب Remotion العربية",
+              en: "Base Prompt: The 3 Golden Rules for Arabic Remotion Templates",
+            },
+            targetTool: "Kilo Code / Cline + VS Code",
+            usageNote: {
+              ar: "ضعه في بداية أي طلب قالب جديد ليلتزم الوكيل بالخطوط والحركة والألوان.",
+              en: "Prepend this to every template request so the agent keeps fonts, motion and palette consistent.",
+            },
+            promptText: `You are building Remotion compositions (1920x1080, 30fps) with Arabic RTL support.
+Rule 1 — Fonts: load Readex Pro, Alexandria or Cairo from Google Fonts, set direction: "rtl" for all Arabic text, and never use default system fonts.
+Rule 2 — Motion: never fade text in and out mechanically. Use spring() from remotion with natural damping for every element, plus soft opacity ramps and a subtle camera drift.
+Rule 3 — Palette: use only Royal Navy #071F49 backgrounds, brushed platinum #C8D4E6 accents and pure white #FFFFFF text. No gold, no yellow, no bright gradients.
+Always register each composition in Root.tsx and give me the exact npx remotion render command.`,
+          },
+          {
+            id: "ep2-template-intro-prompt",
+            title: {
+              ar: "القالب 1: مقدمة الفيديو الاحترافية (6 ثواني)",
+              en: "Template 1: Professional 6-Second Video Intro",
+            },
+            targetTool: "Remotion + VS Code + Kilo Code",
+            usageNote: {
+              ar: "ينتج مقدمة 6 ثواني: خطوط هندسية، عنوان بمسح رأسي، شريط محاور، ثم اختفاء ناعم.",
+              en: "Renders a 6s intro: geometric line draw, title wipe, tag strip, smooth fade-out.",
+            },
+            promptText: `Create a Remotion composition "AcademyIntro", 1920x1080, 30fps, 180 frames, following the three golden rules above.
+Timeline:
+- Frames 0-45: 8 thin platinum lines radiate from the center and a thin ice-blue circle grows around a centered logo.
+- Frames 30-80: the Arabic title "اصنع مستقبلك بالذكاء الاصطناعي المجاني" is revealed with a clean right-to-left mask wipe, white Readex Pro bold 84px.
+- Frames 95-150: four rounded tags ("فيديو موشن", "مواقع", "متاجر", "تطبيقات") slide in one by one with spring().
+- Frames 150-180: everything fades out smoothly.
+Background: Royal Navy radial gradient with a faint 72px architectural grid.`,
+          },
+          {
+            id: "ep2-template-prompt-card-prompt",
+            title: {
+              ar: "القالب 2: كارت الـ Prompt والخطوات المتحرك",
+              en: "Template 2: Animated Prompt & Step Card",
+            },
+            targetTool: "Remotion + VS Code + Kilo Code",
+            usageNote: {
+              ar: "بطاقة زجاجية بتأثير كتابة حيّ وزر نسخ — ترفع زمن مشاهدة الحلقة.",
+              en: "A glass card with live typing and a copy button — boosts viewer retention.",
+            },
+            promptText: `Create a Remotion composition "PromptCard", 1920x1080, 30fps, 150 frames, following the three golden rules above.
+A 1320px-wide glass card (navy gradient, 1px platinum border, large soft shadow) springs up from below at frame 6.
+Inside: an Arabic RTL title on the right, a monospace "STEP 1 · REMOTION" label on the left, and a dark code box that types the prompt text character by character between frames 30 and 120 with a blinking ice-blue caret.
+At frame 124 a button at the bottom switches from "نسخ البرومبت" to a white "تم النسخ ✓" state.
+Accept the step title and prompt text as props so I can reuse the card in every episode.`,
+          },
+          {
+            id: "ep2-template-compare-prompt",
+            title: {
+              ar: "القالب 3: شاشة المقارنة والأرقام المتحركة",
+              en: "Template 3: Split Comparison with Animated Counters",
+            },
+            targetTool: "Remotion + VS Code + Kilo Code",
+            usageNote: {
+              ar: "غيّر سطرين نص فقط (العناوين والأرقام) لتصنع فيديو مقارنة جديداً في ثواني.",
+              en: "Change two lines of text (titles and numbers) to produce a new comparison video in seconds.",
+            },
+            promptText: `Create a Remotion composition "CompareCounter", 1920x1080, 30fps, 180 frames, following the three golden rules above.
+Two glass cards open side by side from the center with spring(): the left card is the paid option (dimmed), the right card is the free option (highlighted with an ice-blue border).
+Each card shows an Arabic RTL title, a huge Space Grotesk number that counts up from 0 to its final value between frames 20 and 90, a one-line description, and a progress bar that fills.
+Take { leftTitle, leftValue, leftNote, rightTitle, rightValue, rightNote } as props so only two lines change per episode.`,
+          },
+          {
+            id: "ep2-render-commands",
+            title: {
+              ar: "أوامر Terminal الجاهزة للنسخ: إنشاء المشروع ثم التصدير",
+              en: "Copy-Ready Terminal Commands: Scaffold & Render",
+            },
+            targetTool: "Terminal (VS Code)",
+            usageNote: {
+              ar: "نفّذ الأوامر بالترتيب داخل مجلد فاضي. التصدير يحفظ ملف MP4 داخل مجلد out.",
+              en: "Run in order inside an empty folder. The render saves an MP4 into the out folder.",
+            },
+            promptText: `npx create-video@latest --yes --blank my-video
+cd my-video
+npm run dev
+npx remotion render src/index.ts AcademyIntro out/intro.mp4`,
+          },
+        ],
       },
       {
         id: "vm-ep-03",
