@@ -37,6 +37,7 @@ import {
   Store,
   Sun,
   Terminal,
+  Trash2,
   Upload,
   User,
   Wrench,
@@ -73,7 +74,6 @@ type AppTab = "home" | "courses" | "prompts" | "ecosystem" | "account";
 
 const APP_DONE_KEY = "ae_native_app_done_v1";
 const APP_BM_KEY = "ae_native_app_bm_v1";
-const APP_VIP_KEY = "ae_native_app_vip_preview_v1";
 const APP_LAST_COURSE_KEY = "ae_native_app_last_course_v1";
 const WHATSAPP_URL = "https://wa.me/mr.elgarhy";
 
@@ -90,7 +90,7 @@ async function tapHaptic() {
 export function NativeAppShellClient() {
   const { locale, dir, toggleLocale } = useLocale();
   const { theme, toggleTheme } = useTheme();
-  const { user, isAdmin, logout } = useAuth();
+  const { user, isAdmin, logout, deleteOwnAccount } = useAuth();
   const isAr = locale === "ar";
   const isDark = theme === "dark";
   const BackIcon = isAr ? ChevronRight : ChevronLeft;
@@ -101,7 +101,6 @@ export function NativeAppShellClient() {
   const [homeCategory, setHomeCategory] = useState<"all" | CourseCategoryId>("all");
   const [activeTab, setActiveTab] = useState<AppTab>("home");
   const [isNative, setIsNative] = useState(false);
-  const [isVip, setIsVip] = useState(false);
   const [selectedCourseSlug, setSelectedCourseSlug] = useState<string | null>(null);
   const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null);
   const [lastCourseSlug, setLastCourseSlug] = useState<string>(COURSES_CATALOG[0].slug);
@@ -112,8 +111,10 @@ export function NativeAppShellClient() {
   const [promptSearch, setPromptSearch] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [vipSheetOpen, setVipSheetOpen] = useState(false);
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">("monthly");
+  const [deleteSheetOpen, setDeleteSheetOpen] = useState(false);
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deleteBusy, setDeleteBusy] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [pendingQueryCourse, setPendingQueryCourse] = useState<string | null>(null);
 
   // Native In-App Auth Sheet state (never leaves /app to website!)
@@ -188,9 +189,6 @@ export function NativeAppShellClient() {
 
       const savedBm = window.localStorage.getItem(APP_BM_KEY);
       if (savedBm) setBookmarkedSlugs(JSON.parse(savedBm) as string[]);
-
-      const savedVip = window.localStorage.getItem(APP_VIP_KEY);
-      if (savedVip === "true") setIsVip(true);
 
       const savedLast = window.localStorage.getItem(APP_LAST_COURSE_KEY);
       if (savedLast) {
@@ -355,17 +353,39 @@ export function NativeAppShellClient() {
     });
   };
 
-  const toggleVipPreview = () => {
-    tapHaptic();
-    setIsVip((prev) => {
-      const next = !prev;
-      try {
-        window.localStorage.setItem(APP_VIP_KEY, String(next));
-      } catch {
-        // Ignore storage error
+  const handleDeleteAccount = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setDeleteError(null);
+    setDeleteBusy(true);
+    try {
+      await deleteOwnAccount(deletePassword.trim() || undefined);
+      setDeletePassword("");
+      setDeleteSheetOpen(false);
+    } catch (err: unknown) {
+      const code =
+        typeof err === "object" && err && "code" in err
+          ? String((err as { code: string }).code)
+          : "";
+      if (code === "auth/requires-recent-login") {
+        setDeleteError(
+          isAr
+            ? "لأمان حسابك، أدخل كلمة المرور الحالية لتأكيد الحذف النهائي."
+            : "For security, please enter your current password to confirm account deletion."
+        );
+      } else if (code === "auth/wrong-password" || code === "auth/invalid-credential") {
+        setDeleteError(
+          isAr ? "كلمة المرور غير صحيحة. حاول مرة أخرى." : "Incorrect password. Please try again."
+        );
+      } else {
+        setDeleteError(
+          isAr
+            ? "تعذر حذف الحساب حالياً. جرّب تسجيل الخروج والدخول مجدداً ثم إعادة المحاولة."
+            : "Could not delete account right now. Please sign out, sign back in, and try again."
+        );
       }
-      return next;
-    });
+    } finally {
+      setDeleteBusy(false);
+    }
   };
 
   const handleCopy = async (id: string, text: string) => {
@@ -401,44 +421,6 @@ export function NativeAppShellClient() {
     ? "bg-[#0A2858] border-[#C8D4E6]/20 text-white"
     : "bg-white border-[#D6E0EC] text-[#071F49]";
   const mutedText = isDark ? "text-[#C8D4E6]" : "text-[#4A6284]";
-
-  const renderPolicySafeAdBanner = () => {
-    if (isVip) return null;
-    return (
-      <div
-        aria-label={isAr ? "موضع إعلان AdMob" : "AdMob Banner Slot"}
-        className={cn(
-          "rounded-2xl border border-dashed p-3.5 text-xs",
-          isDark
-            ? "border-[#C8D4E6]/30 bg-[#04122B]/70 text-[#C8D4E6]"
-            : "border-[#94A7C2] bg-[#F7F9FC] text-[#4A6284]"
-        )}
-      >
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] opacity-80">
-              {isAr ? "AdMob · خارج مشغّل الفيديو" : "AdMob · Outside Player"}
-            </p>
-            <p className="mt-0.5 truncate font-semibold">
-              {isAr
-                ? "أزل الإعلانات وافتح الماستر كلاس بـ $0.99/شهرياً"
-                : "Go Ad-Free & unlock masterclasses for $0.99/mo"}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setVipSheetOpen(true)}
-            className={cn(
-              "shrink-0 cursor-pointer rounded-xl px-3 py-1.5 text-[11px] font-bold",
-              isDark ? "bg-white text-[#071F49]" : "bg-[#071F49] text-white"
-            )}
-          >
-            {isAr ? "ترقية VIP" : "VIP"}
-          </button>
-        </div>
-      </div>
-    );
-  };
 
   return (
     <div
@@ -509,23 +491,6 @@ export function NativeAppShellClient() {
                     <span className="whitespace-nowrap">{isAr ? "دخول" : "Sign In"}</span>
                   </button>
                 )}
-                {!isVip && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      tapHaptic();
-                      setVipSheetOpen(true);
-                    }}
-                    aria-label={isAr ? "أزل الإعلانات VIP" : "Remove Ads VIP"}
-                    title={isAr ? "أزل الإعلانات VIP" : "Remove Ads VIP"}
-                    className={cn(
-                      "flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition",
-                      isDark ? "border-[#60A5FA]/45 bg-[#0A2858] text-[#60A5FA]" : "border-[#071F49]/25 bg-white text-[#071F49]"
-                    )}
-                  >
-                    <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-                  </button>
-                )}
                 <button
                   type="button"
                   onClick={() => {
@@ -572,28 +537,7 @@ export function NativeAppShellClient() {
               />
               {/* Top Cinema Video Stage */}
               <div className="relative aspect-video w-full overflow-hidden bg-[#04122B] text-white">
-                {activeLesson.access === "vip_exclusive" && !isVip ? (
-                  <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#C8D4E6]/35 bg-[#0A2858]">
-                      <Lock className="h-5 w-5 text-[#C8D4E6]" />
-                    </div>
-                    <p className="mt-3 text-sm font-black">
-                      {isAr ? "ماستر كلاس حصري لعضوية VIP" : "VIP Exclusive Masterclass"}
-                    </p>
-                    <p className="mt-1 text-xs text-[#C8D4E6]">
-                      {isAr
-                        ? "افتح كل الماستر كلاس بدون إعلانات بـ $0.99 شهرياً"
-                        : "Unlock all masterclasses ad-free for $0.99/mo"}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setVipSheetOpen(true)}
-                      className="mt-3 cursor-pointer rounded-xl bg-white px-4 py-2 text-xs font-bold text-[#071F49]"
-                    >
-                      {isAr ? "عرض باقة VIP" : "View VIP Pass"}
-                    </button>
-                  </div>
-                ) : activeLesson.videoUrl ? (
+                {activeLesson.videoUrl ? (
                   <div className="relative h-full w-full bg-[#04122B]">
                     {isDirectVideoUrl(activeLesson.videoUrl) ? (
                       <video
@@ -699,18 +643,6 @@ export function NativeAppShellClient() {
                     </div>
                   </div>
                 )}
-
-                {/* Back overlay when locked or video iframe */}
-                {(activeLesson.access === "vip_exclusive" && !isVip) && (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedCourseSlug(null)}
-                    aria-label={isAr ? "رجوع" : "Back"}
-                    className="absolute start-3 top-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/15 backdrop-blur-md"
-                  >
-                    <BackIcon className="h-5 w-5 text-white" />
-                  </button>
-                )}
               </div>
 
               {/* Rounded Detail Sheet */}
@@ -758,7 +690,7 @@ export function NativeAppShellClient() {
                     { icon: Film, label: isAr ? "دروس 4K" : "4K Video" },
                     { icon: Copy, label: isAr ? "برومبتات" : "Prompts" },
                     { icon: CheckCircle2, label: isAr ? "تقدم حي" : "Sync" },
-                    { icon: ShieldCheck, label: isAr ? "VIP" : "Ad-Free" },
+                    { icon: ShieldCheck, label: isAr ? "مجاني" : "Free" },
                   ].map((f) => {
                     const Icon = f.icon;
                     return (
@@ -869,7 +801,6 @@ export function NativeAppShellClient() {
                   </h2>
                   {selectedCourse.lessons.map((lesson) => {
                     const isCurrent = lesson.id === activeLesson.id;
-                    const locked = lesson.access === "vip_exclusive" && !isVip;
                     const done = completedIds.includes(lesson.id);
                     return (
                       <button
@@ -907,20 +838,12 @@ export function NativeAppShellClient() {
                               : isAr
                                 ? "قريباً · "
                                 : "Coming Soon · "}
-                            {lesson.access === "vip_exclusive"
-                              ? isAr
-                                ? "VIP · $0.99"
-                                : "VIP · $0.99"
-                              : isAr
-                                ? "مجاني داخل التطبيق"
-                                : "Free in App"}
+                            {isAr ? "مجاني داخل التطبيق" : "Free in App"}
                           </p>
                         </div>
                         <span className="shrink-0">
                           {done ? (
                             <CheckCircle2 className="h-4 w-4" />
-                          ) : locked ? (
-                            <Lock className="h-4 w-4" />
                           ) : (
                             <Play className="h-4 w-4" />
                           )}
@@ -931,7 +854,7 @@ export function NativeAppShellClient() {
                 </div>
 
                 {/* Lesson Prompts */}
-                {activeLesson.prompts.length > 0 && !(activeLesson.access === "vip_exclusive" && !isVip) && (
+                {activeLesson.prompts.length > 0 && (
                   <div className="space-y-2.5">
                     <h2 className={cn("text-sm font-black", isDark ? "text-white" : "text-[#071F49]")}>
                       {isAr ? "برومبتات الدرس (نسخ فوري)" : "Episode Prompt Vault"}
@@ -967,35 +890,6 @@ export function NativeAppShellClient() {
                     })}
                   </div>
                 )}
-
-                {/* VIP Bottom Pill CTA inside Course Sheet */}
-                {!isVip && (
-                  <button
-                    type="button"
-                    onClick={() => setVipSheetOpen(true)}
-                    className={cn(
-                      "flex w-full cursor-pointer items-center justify-between rounded-2xl px-5 py-3.5 text-start shadow-lg",
-                      isDark ? "bg-white text-[#071F49]" : "bg-[#071F49] text-white"
-                    )}
-                  >
-                    <div>
-                      <p className="text-xs font-black">
-                        {isAr ? "ترقية VIP بدون إعلانات" : "Upgrade VIP Ad-Free"}
-                      </p>
-                      <p className={cn("text-[11px]", isDark ? "text-[#2E4B7C]" : "text-[#C8D4E6]")}>
-                        {isAr ? "ابتداءً من $0.99 شهرياً" : "From $0.99/mo"}
-                      </p>
-                    </div>
-                    <span
-                      className={cn(
-                        "flex h-9 w-9 items-center justify-center rounded-full",
-                        isDark ? "bg-[#071F49] text-white" : "bg-white text-[#071F49]"
-                      )}
-                    >
-                      <NextArrow className="h-4 w-4" />
-                    </span>
-                  </button>
-                )}
               </div>
             </div>
           ) : (
@@ -1003,48 +897,6 @@ export function NativeAppShellClient() {
               {/* TAB 1: HOME DASHBOARD */}
               {activeTab === "home" && (
                 <div className="space-y-4 px-4 pt-4">
-                  {/* Top Ad-Free / VIP Upgrade Bar (moved right to the top!) */}
-                  {!isVip && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        tapHaptic();
-                        setVipSheetOpen(true);
-                      }}
-                      className={cn(
-                        "flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 text-start transition",
-                        isDark
-                          ? "border-[#60A5FA]/40 bg-[#0A2858] text-white"
-                          : "border-[#071F49]/20 bg-white text-[#071F49] shadow-xs"
-                      )}
-                    >
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#071F49] text-[#60A5FA] border border-[#C8D4E6]/20">
-                          <ShieldCheck className="h-4 w-4" />
-                        </span>
-                        <div className="min-w-0">
-                          <p className="truncate text-xs font-black">
-                            {isAr
-                              ? "أزل الإعلانات واشترك VIP"
-                              : "Remove Ads · Go VIP"}
-                          </p>
-                          <p className={cn("truncate text-[10px] font-semibold", mutedText)}>
-                            {isAr ? (
-                              <>
-                                <span dir="ltr" className="inline-block">$0.99</span> شهرياً · أو{" "}
-                                <span dir="ltr" className="inline-block">$7.99</span> سنوياً
-                              </>
-                            ) : (
-                              "$0.99/mo · or $7.99/yr"
-                            )}
-                          </p>
-                        </div>
-                      </div>
-                      <span className="ae-btn-primary shrink-0 rounded-xl bg-[#071F49] px-3 py-1.5 text-[11px] font-extrabold text-white">
-                        {isAr ? "اشترك الآن" : "Subscribe"}
-                      </span>
-                    </button>
-                  )}
 
                   {/* Redesigned Executive Hero Card — Learn AI Free */}
                   <div className="relative overflow-hidden rounded-3xl border border-[#C8D4E6]/25 bg-[#071F49] p-5 text-white shadow-[0_18px_40px_-18px_rgba(7,31,73,0.55)]">
@@ -1446,8 +1298,6 @@ export function NativeAppShellClient() {
                         );
                       })}
                     </div>
-
-                    {renderPolicySafeAdBanner()}
                   </div>
                 </div>
               )}
@@ -1537,8 +1387,6 @@ export function NativeAppShellClient() {
                       ))}
                     </div>
                   </div>
-
-                  {renderPolicySafeAdBanner()}
                 </div>
               )}
 
@@ -1642,7 +1490,7 @@ export function NativeAppShellClient() {
                 </div>
               )}
 
-              {/* TAB 5: ACCOUNT & VIP $0.99 */}
+              {/* TAB 5: ACCOUNT & SETTINGS */}
               {activeTab === "account" && (
                 <div className="space-y-4 px-4 pt-2">
                   <div>
@@ -1652,11 +1500,11 @@ export function NativeAppShellClient() {
                     <p className={cn("text-xs", mutedText)}>
                       {isNative
                         ? isAr
-                          ? "وضع التطبيق الأصلي (Capacitor iOS/Android)"
-                          : "Native App Runtime (Capacitor iOS/Android)"
+                          ? "تطبيق أحمد الجارحي · الإصدار 1.0"
+                          : "Ahmed Elgarhy App · Version 1.0"
                         : isAr
-                          ? "معاينة الويب لتطبيق TestFlight"
-                          : "TestFlight Web Preview Mode"}
+                          ? "أكاديمية أحمد الجارحي · معاينة التطبيق"
+                          : "Ahmed Elgarhy Academy · App Preview"}
                     </p>
                   </div>
 
@@ -1711,6 +1559,25 @@ export function NativeAppShellClient() {
                           <LogOut className="h-3.5 w-3.5" />
                           <span>{isAr ? "تسجيل الخروج" : "Sign Out"}</span>
                         </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            tapHaptic();
+                            setDeleteError(null);
+                            setDeletePassword("");
+                            setDeleteSheetOpen(true);
+                          }}
+                          className={cn(
+                            "flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold transition",
+                            isDark
+                              ? "border-red-400/35 bg-red-500/10 text-red-200 hover:bg-red-500/20"
+                              : "border-red-200 bg-red-50/70 text-red-700 hover:bg-red-50"
+                          )}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          <span>{isAr ? "حذف حسابي نهائياً" : "Delete My Account"}</span>
+                        </button>
                       </div>
                     ) : (
                       <div className="space-y-3.5">
@@ -1753,46 +1620,6 @@ export function NativeAppShellClient() {
                     )}
                   </div>
 
-                  {/* VIP Card */}
-                  <div className="rounded-3xl bg-[#071F49] p-5 text-white border border-[#C8D4E6]/30 shadow-xl">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#C8D4E6]">
-                          VIP AD-FREE PASS
-                        </p>
-                        <p className="mt-1 text-3xl font-black">
-                          <span dir="ltr" className="inline-block">
-                            $0.99<span className="text-sm font-semibold text-[#C8D4E6]"> / mo</span>
-                          </span>
-                        </p>
-                        <p className="mt-0.5 text-[11px] text-[#C8D4E6]">
-                          {isAr ? (
-                            <>
-                              أو <span dir="ltr" className="inline-block">$7.99</span> سنوياً · عبر App Store Billing
-                            </>
-                          ) : (
-                            "Or $7.99/yr · StoreKit Billing"
-                          )}
-                        </p>
-                      </div>
-                      <ShieldCheck className="h-8 w-8 text-[#60A5FA]" />
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={toggleVipPreview}
-                      className="ae-btn-primary mt-4 w-full cursor-pointer rounded-xl bg-white px-4 py-2.5 text-xs font-black text-[#071F49]"
-                    >
-                      {isVip
-                        ? isAr
-                          ? "VIP مفعّل (اضغط للعودة لوضع الإعلانات)"
-                          : "VIP Active (Tap to test Free Ads Mode)"
-                        : isAr
-                          ? "تفعيل معاينة VIP (إخفاء الإعلانات + فتح الكل)"
-                          : "Enable VIP Preview (Ad-Free + Unlock All)"}
-                    </button>
-                  </div>
-
                   {/* Controls */}
                   <div className={cn("divide-y rounded-2xl border", cardBg, isDark ? "divide-[#C8D4E6]/15" : "divide-[#DCE4F0]")}>
                     <button
@@ -1817,6 +1644,18 @@ export function NativeAppShellClient() {
                         {isAr ? "لغة التطبيق" : "Language"}
                       </span>
                       <span className={mutedText}>{isAr ? "العربية" : "English"}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => openWebOrExternal("/privacy")}
+                      className="flex w-full cursor-pointer items-center justify-between px-4 py-3.5 text-xs font-bold"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <ShieldCheck className="h-4 w-4 text-[#60A5FA]" />
+                        {isAr ? "سياسة الخصوصية" : "Privacy Policy"}
+                      </span>
+                      <ExternalLink className={cn("h-3.5 w-3.5", mutedText)} />
                     </button>
                   </div>
 
@@ -1933,39 +1772,43 @@ export function NativeAppShellClient() {
                 </button>
               </div>
               <div className={cn("rounded-2xl border p-3.5 text-xs space-y-1", isDark ? "border-[#C8D4E6]/20 bg-[#04122B]" : "border-[#DCE4F0] bg-[#F7F9FC]")}>
-                <p className="font-bold">{isAr ? "إصدار TestFlight الأول جاهز للمعاينة" : "First TestFlight Build Ready"}</p>
+                <p className="font-bold">{isAr ? "أهلاً بك في تطبيق أحمد الجارحي" : "Welcome to Ahmed Elgarhy App"}</p>
                 <p className={mutedText}>
                   {isAr
-                    ? "جرّب كل التبويبات والوضع الداكن ومعاينة VIP وشاركنا أي تعديل قبل الرفع للمراجعة."
-                    : "Explore all 5 tabs, Dark Mode & VIP preview before App Store submission."}
+                    ? "الحلقة الأولى والثانية من كورس صناعة الفيديو والموشن جرافيك بالذكاء الاصطناعي متاحتان مجاناً الآن."
+                    : "Episodes 1 & 2 of the Free AI Video & Motion Graphics course are now available for free."}
                 </p>
               </div>
             </div>
           </div>
         )}
 
-        {/* VIP StoreKit / RevenueCat Subscription Modal */}
-        {vipSheetOpen && (
+        {/* Delete Account Confirmation Modal (Apple App Store & Google Play Mandatory) */}
+        {deleteSheetOpen && user && (
           <div
             className="fixed inset-0 z-50 flex items-end justify-center bg-[#04122B]/65 p-3 backdrop-blur-xs"
-            onClick={() => setVipSheetOpen(false)}
+            onClick={() => !deleteBusy && setDeleteSheetOpen(false)}
           >
-            <div
+            <form
+              onSubmit={handleDeleteAccount}
               className={cn("w-full max-w-[440px] rounded-3xl border p-5 space-y-4", cardBg)}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-start justify-between gap-2">
+              <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#60A5FA]">
-                    STOREKIT · IN-APP SUBSCRIPTION
-                  </p>
-                  <h3 className="mt-1 text-lg font-black">
-                    {isAr ? "عضوية VIP بدون إعلانات" : "VIP Ad-Free Membership"}
+                  <h3 className="text-sm font-black text-red-500">
+                    {isAr ? "حذف الحساب نهائياً" : "Permanently Delete Account"}
                   </h3>
+                  <p className={cn("mt-1 text-xs leading-relaxed", mutedText)}>
+                    {isAr
+                      ? "سيتم حذف بيانات حسابك وتسجيل خروجك نهائياً ولا يمكن التراجع عن هذا الإجراء."
+                      : "Your account profile and credentials will be permanently deleted. This action cannot be undone."}
+                  </p>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setVipSheetOpen(false)}
+                  disabled={deleteBusy}
+                  onClick={() => setDeleteSheetOpen(false)}
                   aria-label="Close"
                   className="cursor-pointer p-1"
                 >
@@ -1973,68 +1816,57 @@ export function NativeAppShellClient() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setBillingCycle("monthly")}
+              <div className="space-y-1.5">
+                <label className="block text-[11px] font-bold">
+                  {isAr ? "كلمة المرور (للتأكيد عند الحاجة)" : "Password (for security verification)"}
+                </label>
+                <input
+                  type="password"
+                  value={deletePassword}
+                  onChange={(e) => setDeletePassword(e.target.value)}
+                  placeholder={isAr ? "أدخل كلمة المرور الحالية" : "Enter current password"}
                   className={cn(
-                    "cursor-pointer rounded-2xl border p-3 text-center",
-                    billingCycle === "monthly"
-                      ? isDark
-                        ? "border-white bg-white text-[#071F49]"
-                        : "border-[#071F49] bg-[#071F49] text-white"
-                      : cardBg
+                    "w-full rounded-xl border px-3.5 py-2.5 text-xs outline-none",
+                    isDark
+                      ? "border-[#C8D4E6]/25 bg-[#04122B] text-white placeholder:text-[#C8D4E6]/50"
+                      : "border-[#DCE4F0] bg-[#F7F9FC] text-[#071F49]"
                   )}
-                >
-                  <p className="text-[11px] font-bold">{isAr ? "شهري" : "Monthly"}</p>
-                  <p className="mt-0.5 text-lg font-black">$0.99</p>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setBillingCycle("yearly")}
-                  className={cn(
-                    "cursor-pointer rounded-2xl border p-3 text-center",
-                    billingCycle === "yearly"
-                      ? isDark
-                        ? "border-white bg-white text-[#071F49]"
-                        : "border-[#071F49] bg-[#071F49] text-white"
-                      : cardBg
-                  )}
-                >
-                  <p className="text-[11px] font-bold">{isAr ? "سنوي (-33%)" : "Yearly (-33%)"}</p>
-                  <p className="mt-0.5 text-lg font-black">$7.99</p>
-                </button>
+                />
               </div>
 
-              <ul className="space-y-2 text-xs">
-                {[
-                  isAr ? "إزالة الإعلانات من التطبيق بالكامل" : "Remove all ads across the app",
-                  isAr
-                    ? `فتح جميع حلقات الماستر كلاس في ${courses.length} كورساً`
-                    : `Unlock all VIP masterclasses across ${courses.length} courses`,
-                  isAr ? "دفع آمن عبر Apple App Store (إلغاء في أي وقت)" : "Native Apple StoreKit billing — cancel anytime",
-                ].map((line) => (
-                  <li key={line} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-[#60A5FA]" />
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ul>
+              {deleteError && (
+                <p className="rounded-xl border border-red-400/40 bg-red-500/10 px-3 py-2 text-[11px] font-semibold text-red-400">
+                  {deleteError}
+                </p>
+              )}
 
-              <button
-                type="button"
-                onClick={() => {
-                  toggleVipPreview();
-                  setVipSheetOpen(false);
-                }}
-                className={cn(
-                  "w-full cursor-pointer rounded-2xl py-3.5 text-xs font-black",
-                  isDark ? "bg-white text-[#071F49]" : "bg-[#071F49] text-white"
-                )}
-              >
-                {isAr ? "تفعيل معاينة VIP الآن (TestFlight)" : "Activate VIP Preview (TestFlight)"}
-              </button>
-            </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  disabled={deleteBusy}
+                  onClick={() => setDeleteSheetOpen(false)}
+                  className={cn(
+                    "min-h-11 cursor-pointer rounded-xl border px-3 py-2.5 text-xs font-bold",
+                    isDark ? "border-[#C8D4E6]/30 text-white" : "border-[#DCE4F0] text-[#071F49]"
+                  )}
+                >
+                  {isAr ? "إلغاء" : "Cancel"}
+                </button>
+                <button
+                  type="submit"
+                  disabled={deleteBusy}
+                  className="min-h-11 cursor-pointer rounded-xl bg-red-600 px-3 py-2.5 text-xs font-black text-white disabled:opacity-60"
+                >
+                  {deleteBusy
+                    ? isAr
+                      ? "جاري الحذف..."
+                      : "Deleting..."
+                    : isAr
+                      ? "تأكيد الحذف"
+                      : "Confirm Delete"}
+                </button>
+              </div>
+            </form>
           </div>
         )}
       </div>

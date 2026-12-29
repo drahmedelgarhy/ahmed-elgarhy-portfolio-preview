@@ -3,10 +3,13 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import {
   createUserWithEmailAndPassword,
+  deleteUser,
+  EmailAuthProvider,
   getRedirectResult,
   GoogleAuthProvider,
   OAuthProvider,
   onAuthStateChanged,
+  reauthenticateWithCredential,
   sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
@@ -16,7 +19,7 @@ import {
   updateProfile,
   type User,
 } from "firebase/auth";
-import { addDoc, collection, doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
+import { addDoc, collection, deleteDoc, doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 import { OWNER_ADMIN_EMAIL } from "@/data/verified-content";
 import { trackAuthEvent } from "@/lib/analytics/tracking";
 import type { Locale, UserProfile, UserRole } from "@/types/ecosystem";
@@ -55,6 +58,7 @@ interface AuthContextValue {
   resendVerificationEmail: () => Promise<void>;
   logout: () => Promise<void>;
   updateOwnProfile: (data: UpdateUserInput) => Promise<void>;
+  deleteOwnAccount: (password?: string) => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
 
@@ -334,6 +338,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [user]
   );
 
+  const deleteOwnAccount = useCallback(
+    async (password?: string) => {
+      const { auth, db } = getFirebaseServices();
+      const currentUser = auth.currentUser;
+      if (!currentUser) throw new Error("Not authenticated");
+
+      if (password && currentUser.email) {
+        const credential = EmailAuthProvider.credential(currentUser.email, password);
+        await reauthenticateWithCredential(currentUser, credential);
+      }
+
+      try {
+        await deleteDoc(doc(db, "users", currentUser.uid));
+      } catch {
+        // Proceed with Firebase Auth account deletion even if profile doc does not exist
+      }
+
+      await deleteUser(currentUser);
+      setUser(null);
+      setProfile(null);
+      setIsAdmin(false);
+    },
+    []
+  );
+
   const refreshProfile = useCallback(async () => {
     await hydrateUser(user);
   }, [hydrateUser, user]);
@@ -354,6 +383,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       resendVerificationEmail,
       logout,
       updateOwnProfile,
+      deleteOwnAccount,
       refreshProfile,
     }),
     [
@@ -370,6 +400,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       resendVerificationEmail,
       logout,
       updateOwnProfile,
+      deleteOwnAccount,
       refreshProfile,
     ]
   );

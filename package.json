@@ -13,6 +13,7 @@
     "test:rules": "node scripts/test-security-rules.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "^8.7.2",
     "@capacitor/app": "^8.1.2",
     "@capacitor/browser": "^8.0.5",
     "@capacitor/camera": "^8.2.6",

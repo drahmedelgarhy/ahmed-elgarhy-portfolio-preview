@@ -1138,7 +1138,7 @@ service cloud.firestore {
          createdAtUnchangedIfPresent()) ||
         isAdmin()
       );
-      allow delete: if isAdmin();
+      allow delete: if isOwner(userId) || isAdmin();
     }
 
     match /opportunities/{id} {

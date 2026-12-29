@@ -398,7 +398,7 @@ Export exact Remotion Root registration and the render CLI command to produce ou
       {
         id: "vm-ep-02",
         slug: "remotion-motion-graphics",
-        access: "app_free",
+        access: "web_free",
         durationMinutes: 7,
         videoUrl: "https://media.ahmedelgarhy.com/courses/free-ai-video-motion/ep2.mp4",
         episodeLabel: { ar: "الحلقة الثانية (6:49)", en: "Episode 2 (6:49)" },
