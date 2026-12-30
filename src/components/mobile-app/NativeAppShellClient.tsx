@@ -454,15 +454,22 @@ export function NativeAppShellClient() {
                   setActiveTab("home");
                 }}
                 aria-label="Ahmed Elgarhy"
-                className="flex min-w-0 shrink cursor-pointer items-center"
+                className="flex shrink-0 cursor-pointer items-center"
               >
-                <BrandWordmark
-                  size="sm"
+                <span
                   className={cn(
-                    "h-[19px] w-auto max-w-[136px] sm:h-[22px] sm:max-w-[172px]",
-                    isDark && "brightness-125 drop-shadow-[0_2px_10px_rgba(200,212,230,0.22)]"
+                    "relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-[13px] border transition-transform active:scale-95",
+                    isDark
+                      ? "border-[#C8D4E6]/35 bg-[#071F49] shadow-[0_8px_22px_-8px_rgba(59,130,246,0.55),inset_0_1px_0_rgba(255,255,255,0.28)]"
+                      : "border-[#071F49]/20 bg-[#071F49] shadow-[0_10px_22px_-10px_rgba(7,31,73,0.45),inset_0_1px_0_rgba(200,212,230,0.4)]"
                   )}
-                />
+                >
+                  <img
+                    src={withBasePath("/brand/ae-infinity.png")}
+                    alt="Ahmed Elgarhy"
+                    className="h-7 w-7 object-contain"
+                  />
+                </span>
               </button>
 
               <div className="flex shrink-0 items-center gap-1.5">
