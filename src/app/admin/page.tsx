@@ -140,46 +140,54 @@ export default function AdminOverviewPage() {
 
       {/* KPIs Grid */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <GlassCard className="space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#6682AA]">
-            <span>{locale === "ar" ? "إجمالي الزيارات" : "Total Pageviews"}</span>
-            <Eye className="h-4 w-4 text-[#071F49]" />
-          </div>
-          <p className="text-3xl font-extrabold text-[#071F49]">{pageViews}</p>
-        </GlassCard>
+        <Link href="/admin/analytics" className="block transition hover:-translate-y-0.5">
+          <GlassCard className="h-full space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#6682AA]">
+              <span>{locale === "ar" ? "إجمالي الزيارات" : "Total Pageviews"}</span>
+              <Eye className="h-4 w-4 text-[#071F49]" />
+            </div>
+            <p className="text-3xl font-extrabold text-[#071F49]">{pageViews}</p>
+          </GlassCard>
+        </Link>
 
-        <GlassCard className="space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#6682AA]">
-            <span>{locale === "ar" ? "الرسائل والطلبات" : "Inquiries & Requests"}</span>
-            <Mail className="h-4 w-4 text-[#071F49]" />
-          </div>
-          <p className="text-3xl font-extrabold text-[#071F49]">
-            {inquiries.length + opportunities.length}
-          </p>
-          <p className="text-xs text-[#6682AA]">
-            {newRequestsCount} {locale === "ar" ? "جديد" : "new"}
-          </p>
-        </GlassCard>
+        <Link href="/admin/messages?tab=inquiries" className="block transition hover:-translate-y-0.5">
+          <GlassCard className="h-full space-y-1.5 border-[#071F49]/25">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#6682AA]">
+              <span>{locale === "ar" ? "الرسائل والطلبات" : "Inquiries & Requests"}</span>
+              <Mail className="h-4 w-4 text-[#071F49]" />
+            </div>
+            <p className="text-3xl font-extrabold text-[#071F49]">
+              {inquiries.length + opportunities.length}
+            </p>
+            <p className="text-xs font-bold text-red-600">
+              {newRequestsCount} {locale === "ar" ? "جديد · اضغط للعرض" : "new · click to view"}
+            </p>
+          </GlassCard>
+        </Link>
 
-        <GlassCard className="space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#6682AA]">
-            <span>{locale === "ar" ? "سجلات العملاء (CRM)" : "CRM Clients"}</span>
-            <Users className="h-4 w-4 text-[#071F49]" />
-          </div>
-          <p className="text-3xl font-extrabold text-[#071F49]">{clients.length}</p>
-        </GlassCard>
+        <Link href="/admin/crm" className="block transition hover:-translate-y-0.5">
+          <GlassCard className="h-full space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#6682AA]">
+              <span>{locale === "ar" ? "سجلات العملاء (CRM)" : "CRM Clients"}</span>
+              <Users className="h-4 w-4 text-[#071F49]" />
+            </div>
+            <p className="text-3xl font-extrabold text-[#071F49]">{clients.length}</p>
+          </GlassCard>
+        </Link>
 
-        <GlassCard className="space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#6682AA]">
-            <span>{locale === "ar" ? "فرص العمل والتعاون" : "Jobs & Collaborations"}</span>
-            <Handshake className="h-4 w-4 text-[#071F49]" />
-          </div>
-          <p className="text-3xl font-extrabold text-[#071F49]">{jobCount + collabCount}</p>
-          <p className="text-xs text-[#6682AA]">
-            {jobCount} {locale === "ar" ? "توظيف" : "jobs"} • {collabCount}{" "}
-            {locale === "ar" ? "تعاون" : "collabs"}
-          </p>
-        </GlassCard>
+        <Link href="/admin/collaborations" className="block transition hover:-translate-y-0.5">
+          <GlassCard className="h-full space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#6682AA]">
+              <span>{locale === "ar" ? "فرص العمل والتعاون" : "Jobs & Collaborations"}</span>
+              <Handshake className="h-4 w-4 text-[#071F49]" />
+            </div>
+            <p className="text-3xl font-extrabold text-[#071F49]">{jobCount + collabCount}</p>
+            <p className="text-xs text-[#6682AA]">
+              {jobCount} {locale === "ar" ? "توظيف" : "jobs"} • {collabCount}{" "}
+              {locale === "ar" ? "تعاون" : "collabs"}
+            </p>
+          </GlassCard>
+        </Link>
 
         <GlassCard className="space-y-1.5">
           <div className="flex items-center justify-between text-xs font-semibold text-[#6682AA]">
@@ -224,6 +232,47 @@ export default function AdminOverviewPage() {
           </div>
         </GlassCard>
       </div>
+
+      {/* Latest Incoming Website Inquiries directly visible on Overview */}
+      {inquiries.length > 0 && (
+        <GlassCard strong className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 text-base font-extrabold text-[#071F49]">
+              <Mail className="h-4 w-4 text-[#071F49]" />
+              <span>{locale === "ar" ? "أحدث الرسائل الواردة من الموقع" : "Latest Incoming Inquiries"}</span>
+            </h2>
+            <Link
+              href="/admin/messages?tab=inquiries"
+              className="text-xs font-bold text-[#071F49] underline"
+            >
+              {locale === "ar" ? "فتح كل الرسائل" : "Open all messages"}
+            </Link>
+          </div>
+          <div className="space-y-2">
+            {inquiries.slice(0, 5).map((inq) => (
+              <Link
+                key={inq.id}
+                href="/admin/messages?tab=inquiries"
+                className="block rounded-xl border border-[#DCE2EA] bg-white p-3 transition hover:border-[#071F49]"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Badge variant={inq.status === "new" ? "danger" : "navy"}>{inq.status}</Badge>
+                    <p className="text-sm font-bold text-[#071F49]">{inq.subject}</p>
+                  </div>
+                  <span className="text-[11px] text-[#6682AA]">
+                    {inq.createdAt ? formatFirestoreDate(inq.createdAt, locale) : ""}
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-[#6682AA]">
+                  {inq.name} • {inq.email} {inq.phone ? `• ${inq.phone}` : ""}
+                </p>
+                <p className="mt-1 line-clamp-2 text-xs text-[#17243A]/85">{inq.message}</p>
+              </Link>
+            ))}
+          </div>
+        </GlassCard>
+      )}
 
       {/* Recent Activity */}
       <GlassCard strong className="space-y-4">

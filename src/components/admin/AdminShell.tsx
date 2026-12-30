@@ -22,12 +22,15 @@ import {
   MessageSquare,
   SearchCode,
   Settings,
+  UserCheck,
   Users,
   X,
 } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleContext";
 import { useAuth } from "@/lib/firebase/auth-context";
-import { subscribeNotifications } from "@/lib/firebase/firestore-service";
+import { markNotificationRead, subscribeNotifications } from "@/lib/firebase/firestore-service";
+import type { NotificationItem } from "@/types/ecosystem";
+import { formatFirestoreDate } from "@/lib/utils";
 import { BrandLogo } from "../layout/BrandLogo";
 import { Button } from "../ui/Button";
 import { cn } from "@/lib/utils";
@@ -36,25 +39,44 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { locale, toggleLocale, dict } = useLocale();
   const { user, logout } = useAuth();
-  const [unreadCount, setUnreadCount] = useState(0);
+  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [notifOpen, setNotifOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const unreadCount = notifications.filter((n) => !n.read).length;
 
   useEffect(() => {
     const unsub = subscribeNotifications("admin", (list) => {
-      setUnreadCount(list.filter((n) => !n.read).length);
+      setNotifications(list);
     });
     return () => unsub();
   }, []);
 
+  const markAllRead = async () => {
+    const unread = notifications.filter((n) => !n.read);
+    await Promise.all(unread.map((n) => markNotificationRead(n.id).catch(() => undefined)));
+  };
+
+  const resolveNotifHref = (n: NotificationItem): string => {
+    if (n.link === "/admin/crm" && n.title?.en?.toLowerCase().includes("registration")) {
+      return "/admin/users";
+    }
+    if (n.link === "/admin/messages") {
+      return "/admin/messages?tab=inquiries";
+    }
+    return n.link || "/admin/messages?tab=inquiries";
+  };
+
   const navItems = [
     { href: "/admin", label: dict.admin.overview, icon: LayoutDashboard, exact: true },
-    { href: "/admin/cms", label: dict.admin.cms, icon: FileText },
+    { href: "/admin/messages?tab=inquiries", matchPath: "/admin/messages", label: dict.admin.messages, icon: MessageSquare, badge: unreadCount },
+    { href: "/admin/users", label: locale === "ar" ? "المستخدمون المسجلون" : "Registered Users", icon: UserCheck },
     { href: "/admin/courses", label: locale === "ar" ? "إدارة الكورسات" : "Courses", icon: BookOpen },
+    { href: "/admin/cms", label: dict.admin.cms, icon: FileText },
     { href: "/admin/portfolio", label: dict.admin.portfolio, icon: Briefcase },
     { href: "/admin/crm", label: dict.admin.crm, icon: Users },
     { href: "/admin/jobs", label: dict.admin.jobs, icon: Building2 },
     { href: "/admin/collaborations", label: dict.admin.collaborations, icon: Handshake },
-    { href: "/admin/messages", label: dict.admin.messages, icon: MessageSquare, badge: unreadCount },
     { href: "/admin/media", label: dict.admin.media, icon: FolderOpen },
     { href: "/admin/cv", label: dict.admin.cv, icon: FileBadge2 },
     { href: "/admin/seo", label: dict.admin.seo, icon: SearchCode },
@@ -67,7 +89,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <nav className="space-y-1">
       {navItems.map((item) => {
         const Icon = item.icon;
-        const active = item.exact ? pathname === item.href : pathname?.startsWith(item.href);
+        const targetPath = item.matchPath || item.href;
+        const active = item.exact ? pathname === targetPath : pathname?.startsWith(targetPath);
         return (
           <Link
             key={item.href}
@@ -120,18 +143,77 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2">
-            <Link
-              href="/admin/messages"
-              className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#DCE2EA] bg-[#F7F8FA] text-[#071F49]"
-              aria-label="Admin Notifications"
-            >
-              <Bell className="h-4 w-4" />
-              {unreadCount > 0 && (
-                <span className="absolute -top-1 -end-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
-                  {unreadCount}
-                </span>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setNotifOpen((p) => !p)}
+                className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-[#DCE2EA] bg-[#F7F8FA] text-[#071F49]"
+                aria-label="Admin Notifications"
+              >
+                <Bell className="h-4 w-4" />
+                {unreadCount > 0 && (
+                  <span className="absolute -top-1 -end-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
+                    {unreadCount}
+                  </span>
+                )}
+              </button>
+
+              {notifOpen && (
+                <div className="absolute end-0 top-12 z-50 w-80 sm:w-96 rounded-2xl border border-[#DCE2EA] bg-white p-3 shadow-2xl">
+                  <div className="mb-2 flex items-center justify-between border-b border-[#DCE2EA] pb-2">
+                    <p className="text-xs font-extrabold text-[#071F49]">
+                      {locale === "ar" ? `الإشعارات (${unreadCount} جديد)` : `Notifications (${unreadCount} unread)`}
+                    </p>
+                    {unreadCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => markAllRead()}
+                        className="cursor-pointer text-[11px] font-bold text-[#071F49] underline"
+                      >
+                        {locale === "ar" ? "تحديد الكل كمقروء" : "Mark all read"}
+                      </button>
+                    )}
+                  </div>
+                  <div className="max-h-80 space-y-1.5 overflow-y-auto">
+                    {notifications.length === 0 ? (
+                      <p className="py-6 text-center text-xs text-[#6682AA]">
+                        {locale === "ar" ? "لا توجد إشعارات بعد." : "No notifications yet."}
+                      </p>
+                    ) : (
+                      notifications.slice(0, 20).map((n) => (
+                        <Link
+                          key={n.id}
+                          href={resolveNotifHref(n)}
+                          onClick={() => {
+                            if (!n.read) markNotificationRead(n.id).catch(() => undefined);
+                            setNotifOpen(false);
+                          }}
+                          className={cn(
+                            "block rounded-xl border p-2.5 text-start transition",
+                            n.read
+                              ? "border-[#EEF2F7] bg-white hover:bg-[#F7F8FA]"
+                              : "border-[#60A5FA]/40 bg-[#F0F6FF] hover:bg-[#E6F0FF]"
+                          )}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="text-xs font-bold text-[#071F49]">
+                              {locale === "ar" ? n.title?.ar || n.title?.en : n.title?.en || n.title?.ar}
+                            </p>
+                            {!n.read && <span className="h-2 w-2 shrink-0 rounded-full bg-red-600" />}
+                          </div>
+                          <p className="mt-0.5 line-clamp-2 text-[11px] text-[#4A6284]">
+                            {locale === "ar" ? n.body?.ar || n.body?.en : n.body?.en || n.body?.ar}
+                          </p>
+                          <p className="mt-1 text-[10px] text-[#6682AA]">
+                            {formatFirestoreDate(n.createdAt, locale)}
+                          </p>
+                        </Link>
+                      ))
+                    )}
+                  </div>
+                </div>
               )}
-            </Link>
+            </div>
 
             <button
               type="button"

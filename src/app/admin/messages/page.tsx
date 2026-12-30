@@ -2,11 +2,12 @@
 
 import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Archive, Search, Send } from "lucide-react";
+import { Archive, Mail, MessageCircle, Search, Send, Trash2 } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleContext";
 import { useAuth } from "@/lib/firebase/auth-context";
 import {
   adminCreateDocument,
+  adminDeleteDocument,
   adminListCollection,
   adminSaveDocument,
   sendConversationMessage,
@@ -25,7 +26,9 @@ function AdminMessagesInner() {
   const { user } = useAuth();
   const { showToast } = useToast();
 
-  const [tab, setTab] = useState<"conversations" | "inquiries">("conversations");
+  const [tab, setTab] = useState<"conversations" | "inquiries">(() =>
+    searchParams?.get("tab") === "conversations" ? "conversations" : "inquiries"
+  );
   const [conversations, setConversations] = useState<ConversationItem[]>([]);
   const [inquiries, setInquiries] = useState<InquiryItem[]>([]);
   const [activeId, setActiveId] = useState("");
@@ -41,7 +44,15 @@ function AdminMessagesInner() {
     ]);
     setConversations(convs);
     setInquiries(inqs);
+    const qTab = searchParams?.get("tab");
     const qCid = searchParams?.get("cid");
+    if (qTab === "inquiries") {
+      setTab("inquiries");
+    } else if (qTab === "conversations" || qCid) {
+      setTab("conversations");
+    } else if (inqs.length > 0 && convs.length === 0) {
+      setTab("inquiries");
+    }
     if (qCid && convs.some((c) => c.id === qCid)) {
       setActiveId(qCid);
     } else if (!activeId && convs.length > 0) {
@@ -122,6 +133,19 @@ function AdminMessagesInner() {
     await reload();
   };
 
+  const deleteInquiry = async (inq: InquiryItem) => {
+    if (!user) return;
+    await adminDeleteDocument(
+      "inquiries",
+      inq.id,
+      { uid: user.uid, email: user.email || "" },
+      `Deleted inquiry from ${inq.name}`
+    );
+    showToast(locale === "ar" ? "تم حذف الرسالة." : "Inquiry deleted.", "success");
+    await reload();
+  };
+
+  const newInquiriesCount = inquiries.filter((i) => i.status === "new").length;
   const q = searchText.trim().toLowerCase();
   const filteredConvs = conversations.filter(
     (c) =>
@@ -157,13 +181,20 @@ function AdminMessagesInner() {
           <button
             type="button"
             onClick={() => setTab("inquiries")}
-            className={`rounded-xl border px-3.5 py-2 text-xs font-bold cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold cursor-pointer ${
               tab === "inquiries"
                 ? "border-[#071F49] bg-[#071F49] text-white"
                 : "border-[#DCE2EA] bg-white text-[#17243A]"
             }`}
           >
-            {locale === "ar" ? `نماذج التواصل (${inquiries.length})` : `Website Inquiries (${inquiries.length})`}
+            <span>
+              {locale === "ar" ? `نماذج التواصل (${inquiries.length})` : `Website Inquiries (${inquiries.length})`}
+            </span>
+            {newInquiriesCount > 0 && (
+              <span className="rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                {newInquiriesCount}
+              </span>
+            )}
           </button>
         </div>
       </div>
@@ -268,59 +299,97 @@ function AdminMessagesInner() {
         </div>
       ) : (
         <div className="space-y-3">
-          {filteredInqs.map((inq) => (
-            <GlassCard key={inq.id} strong className="space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="blue">{dict.inquiryTypes[inq.type]}</Badge>
-                    <Badge variant="navy">{inq.status}</Badge>
-                    <h3 className="font-bold text-[#071F49]">{inq.subject}</h3>
-                  </div>
-                  <p className="text-xs text-[#6682AA]">
-                    {inq.name} • {inq.email} {inq.phone ? `• ${inq.phone}` : ""}{" "}
-                    {inq.company ? `• ${inq.company}` : ""}
-                  </p>
-                </div>
-                <div className="flex gap-2">
-                  <select
-                    value={inq.status}
-                    onChange={(e) =>
-                      user &&
-                      adminSaveDocument(
-                        "inquiries",
-                        inq.id,
-                        { status: e.target.value },
-                        { uid: user.uid, email: user.email || "" },
-                        `Inquiry ${inq.id} -> ${e.target.value}`
-                      ).then(reload)
-                    }
-                    className="rounded-xl border border-[#DCE2EA] bg-white px-2.5 py-1.5 text-xs"
-                  >
-                    <option value="new">new</option>
-                    <option value="reviewed">reviewed</option>
-                    <option value="replied">replied</option>
-                    <option value="converted">converted</option>
-                    <option value="archived">archived</option>
-                  </select>
-                  <Button size="sm" variant="secondary" onClick={() => convertInquiryToClient(inq)}>
-                    {locale === "ar" ? "إضافة لـ CRM" : "Add to CRM"}
-                  </Button>
-                </div>
-              </div>
-              <p className="text-sm text-[#17243A]/85 whitespace-pre-line">{inq.message}</p>
-              {inq.attachmentUrl && (
-                <a
-                  href={inq.attachmentUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block text-xs font-bold text-[#071F49] underline"
-                >
-                  {inq.attachmentName || "Attachment"}
-                </a>
-              )}
+          {filteredInqs.length === 0 ? (
+            <GlassCard className="py-10 text-center text-sm text-[#6682AA]">
+              {locale === "ar" ? "لا توجد رسائل تواصل مطابقة." : "No website inquiries found."}
             </GlassCard>
-          ))}
+          ) : (
+            filteredInqs.map((inq) => {
+              const cleanPhone = (inq.phone || "").replace(/[^\d+]/g, "").replace(/^\+/, "");
+              return (
+                <GlassCard key={inq.id} strong className="space-y-3">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant="blue">{dict.inquiryTypes[inq.type] || inq.type}</Badge>
+                        <Badge variant={inq.status === "new" ? "danger" : "navy"}>{inq.status}</Badge>
+                        <h3 className="font-bold text-[#071F49]">{inq.subject}</h3>
+                      </div>
+                      <p className="mt-1 text-xs text-[#6682AA]">
+                        {inq.name} • {inq.email} {inq.phone ? `• ${inq.phone}` : ""}{" "}
+                        {inq.company ? `• ${inq.company}` : ""}{" "}
+                        {inq.createdAt ? `• ${formatFirestoreDate(inq.createdAt, locale)}` : ""}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={`mailto:${inq.email}?subject=${encodeURIComponent("Re: " + inq.subject)}`}
+                        className="inline-flex items-center gap-1 rounded-xl border border-[#DCE2EA] bg-white px-2.5 py-1.5 text-xs font-bold text-[#071F49] hover:bg-[#F7F8FA]"
+                      >
+                        <Mail className="h-3.5 w-3.5" />
+                        <span>{locale === "ar" ? "رد بالإيميل" : "Email"}</span>
+                      </a>
+                      {cleanPhone && (
+                        <a
+                          href={`https://wa.me/${cleanPhone}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-xl border border-[#DCE2EA] bg-white px-2.5 py-1.5 text-xs font-bold text-[#071F49] hover:bg-[#F7F8FA]"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          <span>{locale === "ar" ? "واتساب" : "WhatsApp"}</span>
+                        </a>
+                      )}
+                      <select
+                        value={inq.status}
+                        onChange={(e) =>
+                          user &&
+                          adminSaveDocument(
+                            "inquiries",
+                            inq.id,
+                            { status: e.target.value },
+                            { uid: user.uid, email: user.email || "" },
+                            `Inquiry ${inq.id} -> ${e.target.value}`
+                          ).then(reload)
+                        }
+                        className="rounded-xl border border-[#DCE2EA] bg-white px-2.5 py-1.5 text-xs"
+                      >
+                        <option value="new">new</option>
+                        <option value="reviewed">reviewed</option>
+                        <option value="replied">replied</option>
+                        <option value="converted">converted</option>
+                        <option value="archived">archived</option>
+                      </select>
+                      <Button size="sm" variant="secondary" onClick={() => convertInquiryToClient(inq)}>
+                        {locale === "ar" ? "إضافة لـ CRM" : "Add to CRM"}
+                      </Button>
+                      <button
+                        type="button"
+                        onClick={() => deleteInquiry(inq)}
+                        aria-label="Delete inquiry"
+                        className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-red-200 bg-red-50 text-red-700 hover:bg-red-100"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                  <p className="rounded-xl bg-[#F7F8FA] p-3 text-sm text-[#17243A] whitespace-pre-line">
+                    {inq.message}
+                  </p>
+                  {inq.attachmentUrl && (
+                    <a
+                      href={inq.attachmentUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block text-xs font-bold text-[#071F49] underline"
+                    >
+                      {inq.attachmentName || "Attachment"}
+                    </a>
+                  )}
+                </GlassCard>
+              );
+            })
+          )}
         </div>
       )}
     </div>
