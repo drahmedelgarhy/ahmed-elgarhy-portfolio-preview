@@ -68,6 +68,19 @@
 	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>GIDClientID</key>
+	<string>600865867376-dcfcmm89417btojdft1e1kp413vtccnm.apps.googleusercontent.com</string>
+	<key>GIDServerClientID</key>
+	<string>600865867376-2880nn0ameqdllh3ltlure6nq3bpi04f.apps.googleusercontent.com</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.600865867376-dcfcmm89417btojdft1e1kp413vtccnm</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Ahmed Elgarhy uses your camera when you choose to capture and upload project briefs, documents, or a profile photo inside the client portal.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

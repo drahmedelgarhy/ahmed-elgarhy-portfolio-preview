@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { Capacitor } from "@capacitor/core";
 import {
   createUserWithEmailAndPassword,
   deleteUser,
@@ -12,6 +13,7 @@ import {
   reauthenticateWithCredential,
   sendEmailVerification,
   sendPasswordResetEmail,
+  signInWithCredential,
   signInWithEmailAndPassword,
   signInWithPopup,
   signInWithRedirect,
@@ -246,6 +248,43 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signInGoogle = useCallback(async (preferredLocale: Locale = "ar") => {
     setAuthError(null);
     const { auth } = getFirebaseServices();
+
+    if (typeof window !== "undefined" && Capacitor.isNativePlatform()) {
+      const { SocialLogin } = await import("@capgo/capacitor-social-login");
+      const webClientId =
+        process.env.NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID ||
+        "600865867376-2880nn0ameqdllh3ltlure6nq3bpi04f.apps.googleusercontent.com";
+      const iOSClientId =
+        process.env.NEXT_PUBLIC_GOOGLE_IOS_CLIENT_ID ||
+        "600865867376-dcfcmm89417btojdft1e1kp413vtccnm.apps.googleusercontent.com";
+      await SocialLogin.initialize({
+        google: {
+          webClientId: webClientId || undefined,
+          iOSClientId: iOSClientId || undefined,
+        },
+      });
+      const res = await SocialLogin.login({
+        provider: "google",
+        options: { scopes: ["email", "profile"] },
+      });
+      const online = res.result as { idToken?: string | null; accessToken?: { token?: string } | null };
+      if (!online?.idToken) {
+        throw new Error(
+          preferredLocale === "ar"
+            ? "تعذر الحصول على رمز الدخول من Google. تأكد من إعدادات الحساب."
+            : "Could not retrieve Google ID token."
+        );
+      }
+      const credential = GoogleAuthProvider.credential(online.idToken, online.accessToken?.token || undefined);
+      const result = await signInWithCredential(auth, credential);
+      const adminStatus = await resolveIsAdmin(result.user);
+      const synced = await upsertUserDoc(result.user, { preferredLocale }, adminStatus);
+      setProfile(synced);
+      setIsAdmin(adminStatus);
+      trackAuthEvent("login", "google");
+      return result.user;
+    }
+
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
 
@@ -270,6 +309,54 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signInApple = useCallback(async (preferredLocale: Locale = "ar") => {
     setAuthError(null);
     const { auth } = getFirebaseServices();
+
+    if (typeof window !== "undefined" && Capacitor.isNativePlatform()) {
+      const { SocialLogin } = await import("@capgo/capacitor-social-login");
+      await SocialLogin.initialize({ apple: {} });
+      const rawBytes = new Uint8Array(16);
+      window.crypto.getRandomValues(rawBytes);
+      const rawNonce = Array.from(rawBytes, (b) => b.toString(16).padStart(2, "0")).join("");
+      const hashBuf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(rawNonce));
+      const hashedNonce = Array.from(new Uint8Array(hashBuf), (b) => b.toString(16).padStart(2, "0")).join("");
+
+      const res = await SocialLogin.login({
+        provider: "apple",
+        options: { scopes: ["email", "name"], nonce: hashedNonce },
+      });
+      const appleRes = res.result as {
+        idToken?: string | null;
+        profile?: { givenName?: string | null; familyName?: string | null; email?: string | null };
+      };
+      if (!appleRes?.idToken) {
+        throw new Error(
+          preferredLocale === "ar"
+            ? "تعذر إتمام تسجيل الدخول بحساب Apple."
+            : "Could not complete Sign in with Apple."
+        );
+      }
+      const provider = new OAuthProvider("apple.com");
+      const credential = provider.credential({ idToken: appleRes.idToken, rawNonce });
+      const result = await signInWithCredential(auth, credential);
+      const fullName = [appleRes.profile?.givenName, appleRes.profile?.familyName].filter(Boolean).join(" ").trim();
+      if (fullName && !result.user.displayName) {
+        try {
+          await updateProfile(result.user, { displayName: fullName });
+        } catch {
+          // Non-blocking
+        }
+      }
+      const adminStatus = await resolveIsAdmin(result.user);
+      const synced = await upsertUserDoc(
+        result.user,
+        { preferredLocale, displayName: fullName || undefined },
+        adminStatus
+      );
+      setProfile(synced);
+      setIsAdmin(adminStatus);
+      trackAuthEvent("login", "apple");
+      return result.user;
+    }
+
     const provider = new OAuthProvider("apple.com");
     provider.addScope("email");
     provider.addScope("name");

@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { Capacitor } from "@capacitor/core";
 import {
   ArrowLeft,
   ArrowRight,
@@ -626,8 +627,8 @@ export function FuturisticAuthPortal({
               </div>
             )}
 
-            {/* Web OAuth Row (hidden inside native iOS/Android WKWebView where popups fail) */}
-            {!isNative && mode !== "reset" && (
+            {/* Native & Web OAuth Row (Google + Apple Sign-In) */}
+            {mode !== "reset" && (
               <>
                 <div className="grid grid-cols-1 gap-2.5">
                   <button
@@ -645,17 +646,19 @@ export function FuturisticAuthPortal({
                     <span>{isAr ? "المتابعة بحساب Google" : "Continue with Google"}</span>
                   </button>
 
-                  <button
-                    type="button"
-                    disabled={submitting}
-                    onClick={() => handleProvider("apple")}
-                    className="ae-btn-primary flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-[#071F49] px-4 text-xs font-extrabold text-white transition active:scale-[0.99] disabled:opacity-60"
-                  >
-                    <svg className="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M16.36 12.76c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.34-.14-2.64.8-3.32.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.58 2.18-1.54 2.66-.39 6.6 1.09 8.75.73 1.05 1.59 2.23 2.72 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.69.71 2.85.69 1.18-.02 1.92-1.07 2.64-2.12.83-1.22 1.17-2.4 1.19-2.46-.03-.01-2.24-.86-2.26-3.52zm-2.19-6.51c.61-.74 1.02-1.77.91-2.8-.88.04-1.95.59-2.58 1.32-.56.65-1.06 1.7-.92 2.7.98.08 1.98-.49 2.59-1.22z" />
-                    </svg>
-                    <span>{isAr ? "المتابعة بحساب Apple" : "Continue with Apple"}</span>
-                  </button>
+                  {(!isNative || Capacitor.getPlatform() !== "android") && (
+                    <button
+                      type="button"
+                      disabled={submitting}
+                      onClick={() => handleProvider("apple")}
+                      className="ae-btn-primary flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-[#071F49] px-4 text-xs font-extrabold text-white transition active:scale-[0.99] disabled:opacity-60"
+                    >
+                      <svg className="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M16.36 12.76c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.34-.14-2.64.8-3.32.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.58 2.18-1.54 2.66-.39 6.6 1.09 8.75.73 1.05 1.59 2.23 2.72 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.69.71 2.85.69 1.18-.02 1.92-1.07 2.64-2.12.83-1.22 1.17-2.4 1.19-2.46-.03-.01-2.24-.86-2.26-3.52zm-2.19-6.51c.61-.74 1.02-1.77.91-2.8-.88.04-1.95.59-2.58 1.32-.56.65-1.06 1.7-.92 2.7.98.08 1.98-.49 2.59-1.22z" />
+                      </svg>
+                      <span>{isAr ? "المتابعة بحساب Apple" : "Continue with Apple"}</span>
+                    </button>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-3">
@@ -868,22 +871,6 @@ export function FuturisticAuthPortal({
                   {isAr ? "العودة إلى تسجيل الدخول" : "Back to Sign In"}
                 </button>
               </div>
-            )}
-
-            {/* Native iOS Tip */}
-            {isNative && (
-              <p
-                className={cn(
-                  "rounded-2xl border px-3.5 py-2.5 text-[11px] leading-relaxed",
-                  isDark
-                    ? "border-[#C8D4E6]/18 bg-[#04122B]/70 text-[#C8D4E6]"
-                    : "border-[#DCE4F0] bg-[#F7F9FC] text-[#4A6284]"
-                )}
-              >
-                {isAr
-                  ? "سجّل مباشرة بالبريد وكلمة المرور داخل التطبيق، أو اضغط «نسيت كلمة المرور؟» لتعيين كلمة مرور لحسابك."
-                  : "Sign in directly with email & password inside the app, or tap Forgot Password to set a password for your account."}
-              </p>
             )}
           </div>
         </div>
