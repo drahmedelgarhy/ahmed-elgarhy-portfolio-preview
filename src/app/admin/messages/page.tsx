@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Archive, Mail, MessageCircle, Search, Send, Trash2 } from "lucide-react";
+import { Archive, Download, Mail, MessageCircle, Search, Send, Trash2 } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleContext";
 import { useAuth } from "@/lib/firebase/auth-context";
 import {
@@ -13,6 +13,7 @@ import {
   sendConversationMessage,
   subscribeConversationMessages,
 } from "@/lib/firebase/firestore-service";
+import { downloadCsv } from "@/lib/admin/export-csv";
 import type { ConversationItem, InquiryItem, MessageItem } from "@/types/ecosystem";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -35,6 +36,7 @@ function AdminMessagesInner() {
   const [messages, setMessages] = useState<MessageItem[]>([]);
   const [reply, setReply] = useState("");
   const [searchText, setSearchText] = useState("");
+  const [typeFilter, setTypeFilter] = useState<string>("all");
   const [sending, setSending] = useState(false);
 
   const reload = async () => {
@@ -156,10 +158,11 @@ function AdminMessagesInner() {
   );
   const filteredInqs = inquiries.filter(
     (i) =>
-      !q ||
-      i.name.toLowerCase().includes(q) ||
-      i.email.toLowerCase().includes(q) ||
-      i.subject.toLowerCase().includes(q)
+      (typeFilter === "all" || i.type === typeFilter) &&
+      (!q ||
+        i.name.toLowerCase().includes(q) ||
+        i.email.toLowerCase().includes(q) ||
+        i.subject.toLowerCase().includes(q))
   );
 
   return (
@@ -199,16 +202,60 @@ function AdminMessagesInner() {
         </div>
       </div>
 
-      <div className="relative">
-        <Search className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-[#6682AA]" />
-        <input
-          type="search"
-          value={searchText}
-          onChange={(e) => setSearchText(e.target.value)}
-          placeholder={dict.common.search}
-          className="w-full rounded-xl border border-[#DCE2EA] bg-white py-2.5 ps-10 pe-4 text-sm outline-none focus:border-[#071F49]"
-        />
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative flex-1 min-w-[220px]">
+          <Search className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-[#6682AA]" />
+          <input
+            type="search"
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+            placeholder={dict.common.search}
+            className="w-full rounded-xl border border-[#DCE2EA] bg-white py-2.5 ps-10 pe-4 text-sm outline-none focus:border-[#071F49]"
+          />
+        </div>
+        {tab === "inquiries" && (
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() =>
+              downloadCsv(
+                `inquiries-${new Date().toISOString().slice(0, 10)}.csv`,
+                ["Type", "Status", "Name", "Email", "Phone", "Company", "Subject", "Message"],
+                filteredInqs.map((i) => [i.type, i.status, i.name, i.email, i.phone || "", i.company || "", i.subject, i.message])
+              )
+            }
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span>{locale === "ar" ? "تصدير CSV" : "Export CSV"}</span>
+          </Button>
+        )}
       </div>
+
+      {tab === "inquiries" && (
+        <div className="flex flex-wrap gap-1.5">
+          {[
+            { id: "all", ar: "الكل", en: "All" },
+            { id: "general", ar: "تواصل عام", en: "General" },
+            { id: "service", ar: "خدمات ومتاجر", en: "Services & Stores" },
+            { id: "training", ar: "تدريب وقائمة انتظار التطبيق", en: "Training & App Waitlist" },
+            { id: "job", ar: "توظيف", en: "Jobs" },
+            { id: "collaboration", ar: "تعاون وشراكة", en: "Collaboration" },
+          ].map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              onClick={() => setTypeFilter(f.id)}
+              className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-bold transition ${
+                typeFilter === f.id
+                  ? "border-[#071F49] bg-[#071F49] text-white"
+                  : "border-[#DCE2EA] bg-white text-[#4A6284] hover:border-[#071F49]"
+              }`}
+            >
+              {locale === "ar" ? f.ar : f.en}
+            </button>
+          ))}
+        </div>
+      )}
 
       {tab === "conversations" ? (
         <div className="grid gap-4 lg:grid-cols-12">

@@ -18,8 +18,10 @@ import {
   Home,
   LayoutDashboard,
   LogOut,
+  Megaphone,
   Menu,
   MessageSquare,
+  Newspaper,
   SearchCode,
   Settings,
   UserCheck,
@@ -44,6 +46,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const unreadCount = notifications.filter((n) => !n.read).length;
+  const unreadMessagesCount = notifications.filter(
+    (n) => !n.read && !n.title?.en?.toLowerCase().includes("registration")
+  ).length;
 
   useEffect(() => {
     const unsub = subscribeNotifications("admin", (list) => {
@@ -69,9 +74,11 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   const navItems = [
     { href: "/admin", label: dict.admin.overview, icon: LayoutDashboard, exact: true },
-    { href: "/admin/messages?tab=inquiries", matchPath: "/admin/messages", label: dict.admin.messages, icon: MessageSquare, badge: unreadCount },
+    { href: "/admin/messages?tab=inquiries", matchPath: "/admin/messages", label: dict.admin.messages, icon: MessageSquare, badge: unreadMessagesCount },
     { href: "/admin/users", label: locale === "ar" ? "المستخدمون المسجلون" : "Registered Users", icon: UserCheck },
     { href: "/admin/courses", label: locale === "ar" ? "إدارة الكورسات" : "Courses", icon: BookOpen },
+    { href: "/admin/articles", label: locale === "ar" ? "إدارة المقالات" : "Articles", icon: Newspaper },
+    { href: "/admin/announcements", label: locale === "ar" ? "إشعارات التطبيق" : "App Broadcast", icon: Megaphone },
     { href: "/admin/cms", label: dict.admin.cms, icon: FileText },
     { href: "/admin/portfolio", label: dict.admin.portfolio, icon: Briefcase },
     { href: "/admin/crm", label: dict.admin.crm, icon: Users },

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Activity,
+  BookOpen,
   Briefcase,
   CheckCircle2,
   Eye,
@@ -11,6 +12,7 @@ import {
   Handshake,
   Mail,
   RefreshCw,
+  UserCheck,
   Users,
 } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleContext";
@@ -19,6 +21,8 @@ import {
   adminListCollection,
   syncVerifiedContentToFirestore,
 } from "@/lib/firebase/firestore-service";
+import { COURSES_CATALOG } from "@/data/courses";
+import { getCatalogRealMetrics } from "@/lib/courses/course-metrics";
 import type {
   ActivityLogItem,
   AnalyticsEvent,
@@ -26,6 +30,7 @@ import type {
   InquiryItem,
   OpportunityItem,
   ProjectItem,
+  UserProfile,
 } from "@/types/ecosystem";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -43,17 +48,21 @@ export default function AdminOverviewPage() {
   const [clients, setClients] = useState<ClientRecord[]>([]);
   const [opportunities, setOpportunities] = useState<OpportunityItem[]>([]);
   const [projects, setProjects] = useState<ProjectItem[]>([]);
+  const [registeredUsers, setRegisteredUsers] = useState<Array<UserProfile & { id: string }>>([]);
   const [logs, setLogs] = useState<ActivityLogItem[]>([]);
   const [syncing, setSyncing] = useState(false);
 
+  const academyMetrics = getCatalogRealMetrics(COURSES_CATALOG);
+
   const loadOverview = async () => {
     try {
-      const [a, inq, cls, opp, prj, act] = await Promise.all([
+      const [a, inq, cls, opp, prj, usr, act] = await Promise.all([
         adminListCollection<AnalyticsEvent>("analytics", 300),
         adminListCollection<InquiryItem>("inquiries", 200),
         adminListCollection<ClientRecord>("clients", 200),
         adminListCollection<OpportunityItem>("opportunities", 200),
         adminListCollection<ProjectItem>("projects", 100),
+        adminListCollection<UserProfile & { id: string }>("users", 300),
         adminListCollection<ActivityLogItem>("activity_logs", 30),
       ]);
       setAnalytics(a);
@@ -61,6 +70,7 @@ export default function AdminOverviewPage() {
       setClients(cls);
       setOpportunities(opp);
       setProjects(prj);
+      setRegisteredUsers(usr);
       setLogs(act);
     } catch {
       // Errors surface gracefully if Firestore is not yet enabled.
@@ -185,6 +195,34 @@ export default function AdminOverviewPage() {
             <p className="text-xs text-[#6682AA]">
               {jobCount} {locale === "ar" ? "توظيف" : "jobs"} • {collabCount}{" "}
               {locale === "ar" ? "تعاون" : "collabs"}
+            </p>
+          </GlassCard>
+        </Link>
+
+        <Link href="/admin/users" className="block transition hover:-translate-y-0.5">
+          <GlassCard className="h-full space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#6682AA]">
+              <span>{locale === "ar" ? "المستخدمون المسجلون" : "Registered Users"}</span>
+              <UserCheck className="h-4 w-4 text-[#071F49]" />
+            </div>
+            <p className="text-3xl font-extrabold text-[#071F49]">{registeredUsers.length}</p>
+            <p className="text-xs text-[#6682AA]">
+              {locale === "ar" ? "حسابات الموقع والتطبيق" : "Website & App accounts"}
+            </p>
+          </GlassCard>
+        </Link>
+
+        <Link href="/admin/courses" className="block transition hover:-translate-y-0.5">
+          <GlassCard className="h-full space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#6682AA]">
+              <span>{locale === "ar" ? "أكاديمية الكورسات" : "Academy Courses"}</span>
+              <BookOpen className="h-4 w-4 text-[#071F49]" />
+            </div>
+            <p className="text-3xl font-extrabold text-[#071F49]">{academyMetrics.liveVideosCount}</p>
+            <p className="text-xs text-[#6682AA]">
+              {locale === "ar"
+                ? `فيديو منشور • ${academyMetrics.liveTotalMinutes} دقيقة • ${COURSES_CATALOG.length} مسار`
+                : `published videos • ${academyMetrics.liveTotalMinutes} min • ${COURSES_CATALOG.length} tracks`}
             </p>
           </GlassCard>
         </Link>

@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Mail, MessageCircle, Search, ShieldCheck, UserCheck } from "lucide-react";
+import { Download, Mail, MessageCircle, Search, ShieldCheck, UserCheck } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleContext";
 import { useAuth } from "@/lib/firebase/auth-context";
 import { adminCreateDocument, adminListCollection } from "@/lib/firebase/firestore-service";
+import { downloadCsv } from "@/lib/admin/export-csv";
 import type { UserProfile } from "@/types/ecosystem";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -77,10 +78,26 @@ export default function AdminUsersPage() {
               : `Total registered accounts across website & mobile app: ${users.length}`}
           </p>
         </div>
-        <Badge variant="navy">
-          <UserCheck className="me-1 h-3.5 w-3.5" />
-          {users.length}
-        </Badge>
+        <div className="flex items-center gap-2">
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() =>
+              downloadCsv(
+                `registered-users-${new Date().toISOString().slice(0, 10)}.csv`,
+                ["Name", "Email", "Phone", "Company", "Role", "Verified"],
+                filtered.map((u) => [u.displayName || "", u.email || "", u.phone || "", u.company || "", u.role || "client", u.emailVerified ? "Yes" : "No"])
+              )
+            }
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span>{locale === "ar" ? "تصدير CSV" : "Export CSV"}</span>
+          </Button>
+          <Badge variant="navy">
+            <UserCheck className="me-1 h-3.5 w-3.5" />
+            {users.length}
+          </Badge>
+        </div>
       </div>
 
       <div className="relative">

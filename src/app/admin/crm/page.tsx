@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { CalendarClock, CheckCircle2, Plus, Save, Trash2, Users } from "lucide-react";
+import { CalendarClock, CheckCircle2, Download, Plus, Save, Trash2, Users } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleContext";
 import { useAuth } from "@/lib/firebase/auth-context";
 import {
@@ -10,6 +10,7 @@ import {
   adminListCollection,
   adminSaveDocument,
 } from "@/lib/firebase/firestore-service";
+import { downloadCsv } from "@/lib/admin/export-csv";
 import type { AppointmentItem, ClientRecord, ClientStage, TaskItem } from "@/types/ecosystem";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -135,7 +136,21 @@ export default function AdminCrmPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-extrabold text-[#071F49]">{dict.admin.crm}</h1>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() =>
+              downloadCsv(
+                `crm-clients-${new Date().toISOString().slice(0, 10)}.csv`,
+                ["Name", "Email", "Phone", "Company", "Source", "Status", "Notes"],
+                clients.map((c) => [c.name, c.email, c.phone || "", c.company || "", c.source, c.status, c.internalNotes || ""])
+              )
+            }
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span>{locale === "ar" ? "تصدير CSV" : "Export CSV"}</span>
+          </Button>
           {(["clients", "tasks", "appointments"] as const).map((t) => (
             <button
               key={t}
