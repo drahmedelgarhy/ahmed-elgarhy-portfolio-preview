@@ -364,7 +364,7 @@ export function FuturisticAuthPortal({
               : "justify-center pt-6 pb-28 sm:py-12"
         )}
         style={{
-          paddingTop: isSheet || isNative ? "max(env(safe-area-inset-top), 18px)" : undefined,
+          paddingTop: isSheet || isNative ? "calc(env(safe-area-inset-top, 44px) + 14px)" : undefined,
           paddingBottom: isSheet || isNative ? "max(env(safe-area-inset-bottom), 28px)" : undefined,
         }}
       >
@@ -635,13 +635,13 @@ export function FuturisticAuthPortal({
                     type="button"
                     disabled={submitting}
                     onClick={() => handleProvider("google")}
-                    className={cn(
-                      "flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl border px-4 text-xs font-extrabold transition active:scale-[0.99] disabled:opacity-60",
-                      oauthGoogleSurface
-                    )}
+                    className="ae-btn-primary flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border border-[#DADCE0] !bg-white px-4 text-[13px] font-bold !text-[#1F1F1F] shadow-[0_1px_2px_rgba(60,64,67,0.12)] transition hover:!bg-[#F8F9FA] active:scale-[0.99] disabled:opacity-60"
                   >
-                    <svg className="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M21.35 11.1h-9.17v2.98h5.27c-.23 1.49-1.74 4.38-5.27 4.38-3.17 0-5.76-2.63-5.76-5.86s2.59-5.86 5.76-5.86c1.81 0 3.02.77 3.71 1.43l2.53-2.44C16.79 4.22 14.68 3.3 12.18 3.3 7.05 3.3 2.9 7.45 2.9 12.6s4.15 9.3 9.28 9.3c5.36 0 8.91-3.77 8.91-9.08 0-.61-.07-1.08-.14-1.72z" />
+                    <svg className="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
+                      <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z" />
+                      <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z" />
+                      <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z" />
                     </svg>
                     <span>{isAr ? "المتابعة بحساب Google" : "Continue with Google"}</span>
                   </button>
@@ -651,9 +651,14 @@ export function FuturisticAuthPortal({
                       type="button"
                       disabled={submitting}
                       onClick={() => handleProvider("apple")}
-                      className="ae-btn-primary flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-[#071F49] px-4 text-xs font-extrabold text-white transition active:scale-[0.99] disabled:opacity-60"
+                      className={cn(
+                        "ae-btn-primary flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border px-4 text-[13px] font-bold shadow-[0_2px_8px_rgba(0,0,0,0.22)] transition active:scale-[0.99] disabled:opacity-60",
+                        isDark
+                          ? "border-white/25 !bg-black !text-white hover:!bg-[#141414]"
+                          : "border-black !bg-black !text-white hover:!bg-[#1A1A1A]"
+                      )}
                     >
-                      <svg className="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <svg className="h-[18px] w-[18px] shrink-0 fill-white" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M16.36 12.76c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.34-.14-2.64.8-3.32.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.58 2.18-1.54 2.66-.39 6.6 1.09 8.75.73 1.05 1.59 2.23 2.72 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.69.71 2.85.69 1.18-.02 1.92-1.07 2.64-2.12.83-1.22 1.17-2.4 1.19-2.46-.03-.01-2.24-.86-2.26-3.52zm-2.19-6.51c.61-.74 1.02-1.77.91-2.8-.88.04-1.95.59-2.58 1.32-.56.65-1.06 1.7-.92 2.7.98.08 1.98-.49 2.59-1.22z" />
                       </svg>
                       <span>{isAr ? "المتابعة بحساب Apple" : "Continue with Apple"}</span>

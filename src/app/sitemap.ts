@@ -12,8 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = [
     "",
-    "/services",
     "/courses",
+    "/services",
     "/stores",
     "/stores/demo/perfumes",
     "/stores/demo/fashion",
@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/privacy",
     "/terms",
+    "/llms.txt",
   ].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: now,
@@ -36,9 +37,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority:
       path === ""
         ? 1.0
-        : path === "/services" || path === "/stores"
-          ? 0.95
-          : 0.85,
+        : path === "/courses"
+          ? 0.98
+          : path === "/services" || path === "/stores"
+            ? 0.95
+            : 0.85,
   }));
 
   const serviceRoutes = SEO_SERVICES.map((svc) => ({

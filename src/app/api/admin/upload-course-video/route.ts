@@ -88,9 +88,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Empty request body." }, { status: 400 });
   }
 
-  const targetDir = path.join(MEDIA_ROOT, courseSlug);
+  const resolvedRoot = path.resolve(MEDIA_ROOT);
+  const targetDir = path.resolve(resolvedRoot, courseSlug);
   const filename = `${lessonSlug}-${Date.now()}.${ext}`;
-  const targetPath = path.join(targetDir, filename);
+  const targetPath = path.resolve(targetDir, filename);
+
+  if (!targetPath.startsWith(resolvedRoot + path.sep)) {
+    return NextResponse.json({ ok: false, error: "Invalid upload path." }, { status: 400 });
+  }
 
   await fs.promises.mkdir(targetDir, { recursive: true });
 

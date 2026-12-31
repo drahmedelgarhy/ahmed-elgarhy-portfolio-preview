@@ -261,7 +261,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         google: {
           webClientId: webClientId || undefined,
           iOSClientId: iOSClientId || undefined,
+          iOSServerClientId: webClientId || undefined,
         },
+        apple: {},
       });
       const res = await SocialLogin.login({
         provider: "google",
@@ -312,7 +314,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     if (typeof window !== "undefined" && Capacitor.isNativePlatform()) {
       const { SocialLogin } = await import("@capgo/capacitor-social-login");
-      await SocialLogin.initialize({ apple: {} });
+      const webClientId =
+        process.env.NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID ||
+        "600865867376-2880nn0ameqdllh3ltlure6nq3bpi04f.apps.googleusercontent.com";
+      const iOSClientId =
+        process.env.NEXT_PUBLIC_GOOGLE_IOS_CLIENT_ID ||
+        "600865867376-dcfcmm89417btojdft1e1kp413vtccnm.apps.googleusercontent.com";
+      await SocialLogin.initialize({
+        google: {
+          webClientId: webClientId || undefined,
+          iOSClientId: iOSClientId || undefined,
+          iOSServerClientId: webClientId || undefined,
+        },
+        apple: {},
+      });
       const rawBytes = new Uint8Array(16);
       window.crypto.getRandomValues(rawBytes);
       const rawNonce = Array.from(rawBytes, (b) => b.toString(16).padStart(2, "0")).join("");

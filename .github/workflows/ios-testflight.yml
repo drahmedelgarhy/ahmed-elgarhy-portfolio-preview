@@ -75,6 +75,17 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             CURRENT_PROJECT_VERSION="$BUILD_NUM"
 
+      - name: Embed Sign in with Apple Entitlements before Cloud Re-Signing
+        run: |
+          APP_BUNDLE="$RUNNER_TEMP/AhmedElgarhy.xcarchive/Products/Applications/App.app"
+          codesign --force --sign - \
+            --entitlements ios/App/App/App.entitlements \
+            "$APP_BUNDLE"
+          echo "=== Verifying embedded entitlements in App.app ==="
+          codesign -d --entitlements :- "$APP_BUNDLE"
+          codesign -d --entitlements :- "$APP_BUNDLE" | grep -q "com.apple.developer.applesignin"
+          echo "Verified: com.apple.developer.applesignin is embedded!"
+
       - name: Export & Upload directly to TestFlight
         env:
           ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}

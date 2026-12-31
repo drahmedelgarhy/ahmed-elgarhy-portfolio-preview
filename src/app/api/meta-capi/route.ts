@@ -18,6 +18,16 @@ interface MetaCapiPayload {
   };
 }
 
+const ALLOWED_EVENTS = new Set([
+  "PageView",
+  "ViewContent",
+  "Lead",
+  "Contact",
+  "CompleteRegistration",
+  "Search",
+  "InitiateCheckout",
+]);
+
 function sha256Normalized(value: string): string {
   return crypto.createHash("sha256").update(value).digest("hex");
 }
@@ -26,14 +36,19 @@ export async function POST(req: Request) {
   try {
     const body = (await req.json()) as MetaCapiPayload;
     const eventName = (body.eventName || "").trim();
-    const eventId = (body.eventId || "").trim();
+    const eventId = (body.eventId || "").trim().slice(0, 128);
 
-    if (!eventName || !eventId) {
+    if (!eventName || !eventId || !ALLOWED_EVENTS.has(eventName)) {
       return NextResponse.json(
-        { ok: false, error: "eventName and eventId are required" },
+        { ok: false, error: "Valid eventName and eventId are required" },
         { status: 400 }
       );
     }
+
+    const rawSourceUrl = (body.eventSourceUrl || "").trim();
+    const safeSourceUrl = rawSourceUrl.startsWith("https://ahmedelgarhy.com")
+      ? rawSourceUrl.slice(0, 500)
+      : "https://ahmedelgarhy.com";
 
     const pixelId = (process.env.NEXT_PUBLIC_META_PIXEL_ID || "").trim();
     const accessToken = (process.env.META_CAPI_ACCESS_TOKEN || "").trim();
@@ -71,7 +86,7 @@ export async function POST(req: Request) {
           event_time: Math.floor(Date.now() / 1000),
           event_id: eventId,
           action_source: "website",
-          event_source_url: body.eventSourceUrl || "https://ahmedelgarhy.com",
+          event_source_url: safeSourceUrl,
           user_data: userDataPayload,
           custom_data: body.customData || {},
         },
