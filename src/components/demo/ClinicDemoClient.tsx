@@ -189,8 +189,8 @@ const DAYS = [
 const TIME_SLOTS = ["12:00 ظهراً", "02:30 ظهراً", "05:00 مساءً", "07:00 مساءً", "08:30 مساءً"];
 
 /**
- * Liquid Morphing Curved-Notch Frosted-Glass Dock (inspired by smooth concave SVG tab transitions).
- * Smoothly glides the concave liquid cutout & rising circular glass/teal orb to the active tab.
+ * Apple-Grade Liquid Morphing Curved-Notch Frosted-Glass Dock.
+ * Zero artificial gradients — pure monochrome crystal glass & solid Apple carbon orb.
  */
 function LiquidGlassBottomNav({
   activeIdx,
@@ -202,19 +202,21 @@ function LiquidGlassBottomNav({
   onSelect: (idx: number, sectionId: string) => void;
 }) {
   const count = NAV_TABS.length;
-  // In RTL, index 0 is rightmost and index (count-1) is leftmost.
-  // Compute LTR percentage position for the SVG notch and floating orb:
   const slotCenterPct = ((count - 1 - activeIdx + 0.5) / count) * 100;
 
   return (
     <nav
       aria-label="التنقل السريع في العيادة"
-      className="pointer-events-none fixed inset-x-0 bottom-3.5 z-50 mx-auto w-full max-w-[430px] px-3.5"
+      className="pointer-events-none fixed inset-x-0 bottom-4 z-50 mx-auto w-full max-w-[430px] px-3.5"
     >
-      <div className="pointer-events-auto relative h-[72px] w-full">
-        {/* Floating Rising Circular Active Orb */}
+      <div className="pointer-events-auto relative h-[70px] w-full">
+        {/* Floating Solid Apple Carbon / White Orb */}
         <div
-          className="pointer-events-none absolute -top-5 z-20 flex h-[54px] w-[54px] -translate-x-1/2 items-center justify-center rounded-full border-2 border-white/80 bg-gradient-to-br from-[#0D9488] to-[#0284C7] text-white shadow-[0_12px_28px_rgba(13,148,136,0.45)]"
+          className={`pointer-events-none absolute -top-5 z-20 flex h-[52px] w-[52px] -translate-x-1/2 items-center justify-center rounded-full border shadow-[0_10px_28px_rgba(0,0,0,0.22)] ${
+            dark
+              ? "border-white/20 bg-white text-[#1D1D1F]"
+              : "border-white bg-[#1D1D1F] text-white"
+          }`}
           style={{
             left: `${slotCenterPct}%`,
             transition: "left 460ms cubic-bezier(0.34, 1.48, 0.64, 1)",
@@ -226,19 +228,15 @@ function LiquidGlassBottomNav({
           })()}
         </div>
 
-        {/* Frosted Translucent Glass Bar with Animated Liquid Concave Cutout */}
-        <div className="relative h-full w-full overflow-hidden rounded-[28px] shadow-[0_16px_42px_rgba(15,23,42,0.18)]">
-          {/* SVG Liquid Cutout Layer */}
+        {/* Crystal Frosted Glass Bar with Smooth Liquid Concave Cutout */}
+        <div className="relative h-full w-full overflow-hidden rounded-[28px] shadow-[0_12px_36px_rgba(0,0,0,0.12)]">
           <svg
             viewBox="0 0 1000 100"
             preserveAspectRatio="none"
             className="absolute inset-0 h-full w-full"
-            style={{
-              filter: "drop-shadow(0 -1px 0 rgba(255,255,255,0.6))",
-            }}
           >
             <defs>
-              <mask id="liquid-notch-mask">
+              <mask id="apple-liquid-notch-mask">
                 <rect x="0" y="0" width="1000" height="100" fill="white" />
                 <g
                   style={{
@@ -246,9 +244,8 @@ function LiquidGlassBottomNav({
                     transition: "transform 460ms cubic-bezier(0.34, 1.48, 0.64, 1)",
                   }}
                 >
-                  {/* Smooth organic concave curve */}
                   <path
-                    d="M -115 0 C -72 0, -64 56, 0 56 C 64 56, 72 0, 115 0 Z"
+                    d="M -112 0 C -70 0, -62 56, 0 56 C 62 56, 70 0, 112 0 Z"
                     fill="black"
                   />
                 </g>
@@ -259,23 +256,18 @@ function LiquidGlassBottomNav({
               y="0"
               width="1000"
               height="100"
-              mask="url(#liquid-notch-mask)"
-              fill={dark ? "rgba(7, 30, 36, 0.80)" : "rgba(255, 255, 255, 0.78)"}
+              mask="url(#apple-liquid-notch-mask)"
+              fill={dark ? "rgba(29, 29, 31, 0.84)" : "rgba(255, 255, 255, 0.84)"}
             />
           </svg>
 
-          {/* True Frosted Glass Blur Backdrop clipped identically */}
           <div
-            className="pointer-events-none absolute inset-0 rounded-[28px] border border-white/60 backdrop-blur-2xl"
-            style={{
-              WebkitBackdropFilter: "blur(22px)",
-              background: dark
-                ? "linear-gradient(180deg, rgba(13,148,136,0.10), rgba(4,21,24,0.22))"
-                : "linear-gradient(180deg, rgba(255,255,255,0.38), rgba(240,253,250,0.22))",
-            }}
+            className={`pointer-events-none absolute inset-0 rounded-[28px] border backdrop-blur-2xl ${
+              dark ? "border-white/12" : "border-black/[0.08]"
+            }`}
+            style={{ WebkitBackdropFilter: "blur(24px)" }}
           />
 
-          {/* 5 Interactive Tab Buttons */}
           <div className="relative z-10 grid h-full grid-cols-5 items-center">
             {NAV_TABS.map((tab, idx) => {
               const Icon = tab.icon;
@@ -292,17 +284,19 @@ function LiquidGlassBottomNav({
                       isActive
                         ? "translate-y-2 scale-50 opacity-0"
                         : dark
-                          ? "text-teal-100/75 hover:text-white"
-                          : "text-slate-600 hover:text-[#0D9488]"
+                          ? "text-neutral-400 hover:text-white"
+                          : "text-[#6E6E73] hover:text-[#1D1D1F]"
                     }`}
                   />
                   <span
-                    className={`text-[10px] font-extrabold transition-all duration-300 ${
+                    className={`text-[10px] font-bold transition-all duration-300 ${
                       isActive
-                        ? "translate-y-2 text-[#0D9488] dark:text-teal-300"
+                        ? dark
+                          ? "translate-y-2 text-white"
+                          : "translate-y-2 text-[#1D1D1F]"
                         : dark
-                          ? "text-teal-100/65"
-                          : "text-slate-500"
+                          ? "text-neutral-500"
+                          : "text-[#86868B]"
                     }`}
                   >
                     {tab.label}
@@ -336,7 +330,6 @@ export function ClinicDemoClient() {
   const sliderRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef(false);
 
-  // Sync liquid bottom navbar with scroll position
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY + 260;
@@ -386,50 +379,45 @@ export function ClinicDemoClient() {
     }):\nالاسم: ${patientName || "مريض جديد"}\nالخدمة: ${selectedService}\nدرجة البياض المفضلة: ${targetShade}\nالتاريخ: ${selectedDate} الساعة ${selectedTime}`
   )}`;
 
-  const glassCard = dark
-    ? "border-white/12 bg-[#072026]/75 text-white backdrop-blur-2xl shadow-[0_16px_44px_rgba(0,0,0,0.35)]"
-    : "border-white/85 bg-white/76 text-[#0F172A] backdrop-blur-2xl shadow-[0_14px_40px_rgba(13,148,136,0.08)]";
-  const muted = dark ? "text-teal-100/75" : "text-slate-600";
+  // Pure Apple Surface Tokens — Zero AI Gradients, Zero Colored Washes
+  const pageBg = dark ? "bg-[#000000] text-[#F5F5F7]" : "bg-[#FFFFFF] text-[#1D1D1F]";
+  const sectionSurface = dark
+    ? "bg-[#111113] border-white/10 text-[#F5F5F7]"
+    : "bg-[#F5F5F7] border-black/[0.06] text-[#1D1D1F]";
+  const tileSurface = dark
+    ? "bg-[#1C1C1E] border-white/10 text-[#F5F5F7]"
+    : "bg-[#FFFFFF] border-black/[0.07] text-[#1D1D1F]";
+  const muted = dark ? "text-[#A1A1A6]" : "text-[#6E6E73]";
+  const primaryBtn = dark
+    ? "bg-[#FFFFFF] text-[#1D1D1F] hover:bg-[#E8E8ED]"
+    : "bg-[#1D1D1F] text-[#FFFFFF] hover:bg-[#000000]";
 
   return (
-    <div
-      dir="rtl"
-      className={`relative min-h-screen overflow-x-hidden pb-32 transition-colors duration-300 ${
-        dark ? "bg-[#031317] text-white" : "bg-[#EEF8F9] text-[#0F172A]"
-      }`}
-    >
-      {/* Atmospheric Misty Pearl-Aqua Background Orbs */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
-        <div
-          className="absolute -right-24 -top-24 h-[460px] w-[460px] rounded-full blur-[120px]"
-          style={{
-            background: dark ? "rgba(13,148,136,0.22)" : "rgba(56,189,248,0.22)",
-          }}
-        />
-        <div
-          className="absolute -left-24 top-[28%] h-[420px] w-[420px] rounded-full blur-[120px]"
-          style={{
-            background: dark ? "rgba(2,132,199,0.18)" : "rgba(20,184,166,0.18)",
-          }}
-        />
-      </div>
-
-      {/* ═══ TOP FLOATING FROSTED-GLASS PILL NAVBAR ═══ */}
+    <div dir="rtl" className={`min-h-screen overflow-x-hidden pb-32 transition-colors duration-300 ${pageBg}`}>
+      {/* ═══ APPLE-STYLE FROSTED CRYSTAL HEADER ═══ */}
       <header className="sticky top-3 z-40 mx-auto max-w-6xl px-3 sm:px-6">
         <div
-          className={`flex items-center justify-between rounded-full border px-3.5 py-2.5 sm:px-5 ${glassCard}`}
+          className={`flex items-center justify-between rounded-full border px-4 py-2.5 backdrop-blur-2xl ${
+            dark
+              ? "border-white/12 bg-[#1D1D1F]/80 shadow-[0_8px_28px_rgba(0,0,0,0.45)]"
+              : "border-black/[0.08] bg-white/80 shadow-[0_8px_28px_rgba(0,0,0,0.06)]"
+          }`}
         >
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#0D9488] to-[#0284C7] text-white shadow-md shadow-teal-500/30">
-              <Stethoscope className="h-5 w-5" />
+            <div
+              className={`flex h-9 w-9 items-center justify-center rounded-full ${
+                dark ? "bg-white text-[#1D1D1F]" : "bg-[#1D1D1F] text-white"
+              }`}
+            >
+              <Stethoscope className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-xs font-black sm:text-sm">عيادة نُخبة 3D للأسنان</p>
-              <p className={`text-[10px] font-semibold ${muted}`}>Nukhba Smart Dental · 2026</p>
+              <p className="text-xs font-black tracking-tight sm:text-sm">عيادة نُخبة للأسنان</p>
+              <p className={`text-[10px] font-medium ${muted}`}>Nukhba Dental · 3D Precision</p>
             </div>
           </div>
 
-          <nav className="hidden items-center gap-6 text-xs font-bold md:flex">
+          <nav className="hidden items-center gap-7 text-xs font-semibold md:flex">
             {NAV_TABS.slice(0, 4).map((t, idx) => (
               <button
                 key={t.id}
@@ -437,8 +425,10 @@ export function ClinicDemoClient() {
                 onClick={() => handleNavSelect(idx, t.id)}
                 className={`cursor-pointer transition ${
                   activeNav === idx
-                    ? "text-[#0D9488] dark:text-teal-300"
-                    : "hover:text-[#0D9488]"
+                    ? dark
+                      ? "font-bold text-white"
+                      : "font-bold text-[#1D1D1F]"
+                    : `${muted} hover:text-current`
                 }`}
               >
                 {t.label}
@@ -449,11 +439,7 @@ export function ClinicDemoClient() {
           <div className="flex items-center gap-2">
             <Link
               href="/courses/free-ai-coding-websites"
-              className={`hidden items-center gap-1 rounded-full border px-3 py-1.5 text-[11px] font-bold transition sm:inline-flex ${
-                dark
-                  ? "border-white/15 bg-white/5 text-teal-200 hover:bg-white/10"
-                  : "border-teal-900/10 bg-teal-50/80 text-[#0F766E] hover:bg-teal-100/70"
-              }`}
+              className={`hidden items-center gap-1 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition sm:inline-flex ${tileSurface}`}
             >
               <span>العودة للكورس</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -461,70 +447,64 @@ export function ClinicDemoClient() {
             <button
               type="button"
               onClick={() => setDark((d) => !d)}
-              aria-label="تبديل الوضع الليلي والنهاري"
-              className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition ${
-                dark
-                  ? "border-white/15 bg-white/10 text-teal-300"
-                  : "border-teal-900/10 bg-white/90 text-[#0F766E]"
-              }`}
+              aria-label="تبديل الوضع"
+              className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition ${tileSurface}`}
             >
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
             <button
               type="button"
               onClick={() => handleNavSelect(4, "booking")}
-              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-gradient-to-l from-[#0D9488] to-[#0284C7] px-4 text-xs font-extrabold text-white shadow-md shadow-teal-600/25 transition hover:opacity-95"
+              className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-4 text-xs font-bold transition ${primaryBtn}`}
             >
-              <span>احجز الآن</span>
+              <span>احجز موعدك</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
       </header>
 
-      {/* ═══ MONUMENTAL AIRY GLASS BENTO HERO ═══ */}
-      <section id="hero" className="relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 lg:pt-12">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          {/* Left/RTL Content Column */}
-          <div className="space-y-5 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#0D9488]/30 bg-white/70 px-3.5 py-1.5 text-xs font-bold text-[#0F766E] shadow-xs backdrop-blur-md dark:bg-[#072026]/80 dark:text-teal-300">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-              <span>طب الأسنان الرقمي 2026 · مسح 3D فوري بدون ألم</span>
+      {/* ═══ APPLE-GRADE EDITORIAL HERO (PURE WHITE/BLACK CANVAS + REAL PHOTOGRAPHY) ═══ */}
+      <section id="hero" className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 lg:pt-16">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-6">
+            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wide text-[#007A78] dark:text-[#2DD4BF]">
+              <span className="h-2 w-2 rounded-full bg-[#007A78] dark:bg-[#2DD4BF]" />
+              <span>طب الأسنان الرقمي 2026 · مسح فموي 3D بدقة 0.02 ملم</span>
             </div>
 
-            <h1 className="text-3xl font-black leading-[1.18] tracking-tight sm:text-5xl lg:text-[52px]">
-              ابتسامة{" "}
-              <span className="bg-gradient-to-l from-[#0D9488] via-[#0284C7] to-[#0F766E] bg-clip-text text-transparent">
-                ثلاثية الأبعاد
-              </span>{" "}
-              بذكاء المستقبل الطبي
+            <h1 className="text-4xl font-black leading-[1.14] tracking-[-0.02em] sm:text-5xl lg:text-[56px]">
+              ابتسامة مصممة بدقة{" "}
+              <span className="text-[#007A78] dark:text-[#2DD4BF]">ثلاثية الأبعاد.</span>
+              <br />
+              شاهدها قبل أن تبدأ.
             </h1>
 
-            <p className={`max-w-xl text-sm leading-relaxed sm:text-base ${muted}`}>
-              عيادة رقمية متكاملة تجمع بين المسح الفموي ثلاثي الأبعاد، الليزر البارد، ومحاكاة
-              درجة بياض أسنانك قبل بدء العلاج بدقة 0.02 ملم.
+            <p className={`max-w-xl text-base leading-relaxed sm:text-lg ${muted}`}>
+              عيادة رقمية متكاملة تجمع بين المسح الفموي ثلاثي الأبعاد، الليزر البارد بدون ألم،
+              ومحاكاة درجة بياض أسنانك الطبيعية في جلسة واحدة.
             </p>
 
-            {/* Glass Smart Search Pill */}
-            <div className={`flex items-center gap-2 rounded-2xl border p-2 ${glassCard}`}>
-              <Search className="mr-2 h-4 w-4 shrink-0 text-[#0D9488]" />
+            {/* Minimal Apple Search Field */}
+            <div className={`flex items-center gap-2 rounded-2xl border p-1.5 ${sectionSurface}`}>
+              <Search className={`mr-2.5 h-4 w-4 shrink-0 ${muted}`} />
               <input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="ابحث عن خدمة: تبييض، ابتسامة هوليود، زراعة، تقويم..."
-                className="w-full bg-transparent px-1 py-1.5 text-xs font-semibold outline-none sm:text-sm"
+                placeholder="ابحث عن خدمة: تبييض، هوليود 3D، زراعة، تقويم شفاف..."
+                className="w-full bg-transparent px-1 py-2 text-xs font-medium outline-none sm:text-sm"
               />
               <button
                 type="button"
                 onClick={() => handleNavSelect(3, "services")}
-                className="shrink-0 cursor-pointer rounded-xl bg-[#0D9488] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-[#0F766E]"
+                className={`shrink-0 cursor-pointer rounded-xl px-4 py-2 text-xs font-bold transition ${primaryBtn}`}
               >
                 بحث
               </button>
             </div>
 
-            {/* Quick Action Glass Chips */}
-            <div className="grid grid-cols-4 gap-2.5 pt-1">
+            {/* Clean Apple Action Pills */}
+            <div className="grid grid-cols-4 gap-2.5">
               {[
                 { icon: Scan, label: "مسح 3D", target: 2, id: "ai-simulator" },
                 { icon: SlidersHorizontal, label: "قبل وبعد", target: 1, id: "before-after" },
@@ -538,53 +518,47 @@ export function ClinicDemoClient() {
                     if (label === "استشارة فيديو") setVisitMode("video");
                     handleNavSelect(target, id);
                   }}
-                  className={`flex cursor-pointer flex-col items-center gap-1.5 rounded-2xl border p-3 text-center transition hover:-translate-y-0.5 ${glassCard}`}
+                  className={`flex cursor-pointer flex-col items-center gap-2 rounded-2xl border p-3.5 text-center transition hover:-translate-y-0.5 ${sectionSurface}`}
                 >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0D9488]/12 text-[#0D9488] dark:text-teal-300">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <span className="text-[11px] font-extrabold">{label}</span>
+                  <Icon className="h-4 w-4 text-[#007A78] dark:text-[#2DD4BF]" />
+                  <span className="text-[11px] font-bold">{label}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Right/LTR Futuristic 3D Dental Glass Bento Showcase */}
-          <div className="grid grid-cols-12 gap-3.5 lg:col-span-6">
-            {/* Main 8K Futuristic Clinic Interior Card */}
-            <div className="relative col-span-12 overflow-hidden rounded-[28px] border border-white/80 shadow-2xl sm:col-span-7">
+          {/* Right: Pure Apple Hardware-Showcase Bento Grid */}
+          <div className="grid grid-cols-12 gap-4 lg:col-span-6">
+            <div className="relative col-span-12 overflow-hidden rounded-[28px] border border-black/[0.06] shadow-[0_20px_50px_rgba(0,0,0,0.08)] sm:col-span-7 dark:border-white/10">
               <img
                 src="/demo/clinic/clinic-hero-3d.jpg"
                 alt="عيادة نخبة الرقمية 2026"
-                className="h-full min-h-[260px] w-full object-cover"
+                className="h-full min-h-[290px] w-full object-cover"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#031317]/80 via-transparent to-transparent" />
-              <div className="absolute inset-x-3.5 bottom-3.5 rounded-2xl border border-white/25 bg-[#031317]/65 p-3 text-white backdrop-blur-xl">
-                <p className="font-mono text-[10px] text-teal-300">LIVE CLINIC · التجمع الخامس</p>
-                <p className="mt-0.5 text-xs font-extrabold">أقرب موعد متاح اليوم: 05:00 مساءً</p>
+              <div className="absolute inset-x-3.5 bottom-3.5 rounded-2xl border border-white/20 bg-black/65 px-4 py-3 text-white backdrop-blur-xl">
+                <p className="font-mono text-[10px] tracking-wider text-neutral-300">
+                  LIVE CLINIC · التجمع الخامس
+                </p>
+                <p className="mt-0.5 text-xs font-bold">مفتوح الآن · أقرب موعد: 05:00 مساءً</p>
               </div>
             </div>
 
-            {/* 3D Floating Pearl Glass Tooth + Health Score Column */}
-            <div className="col-span-12 flex flex-col gap-3.5 sm:col-span-5">
-              <div className={`relative overflow-hidden rounded-[28px] border p-3 ${glassCard}`}>
+            <div className="col-span-12 flex flex-col gap-4 sm:col-span-5">
+              <div className={`overflow-hidden rounded-[28px] border p-2.5 ${sectionSurface}`}>
                 <img
                   src="/demo/clinic/tooth-3d-glass.jpg"
                   alt="السن الزجاجي اللؤلؤي ثلاثي الأبعاد"
-                  className="aspect-square w-full rounded-2xl object-cover"
+                  className="aspect-square w-full rounded-[20px] object-cover"
                 />
-                <span className="absolute left-5 top-5 rounded-full bg-[#0D9488]/90 px-2.5 py-1 font-mono text-[10px] font-bold text-white backdrop-blur-md">
-                  3D CARE
-                </span>
               </div>
 
-              <div className={`flex items-center justify-between rounded-[24px] border p-4 ${glassCard}`}>
+              <div className={`flex items-center justify-between rounded-[24px] border p-4 ${sectionSurface}`}>
                 <div>
-                  <p className="text-[11px] font-bold text-[#0D9488] dark:text-teal-300">مؤشر دقة 3D</p>
-                  <p className="text-xl font-black">98.4%</p>
+                  <p className={`text-[11px] font-semibold ${muted}`}>دقة المسح الرقمي</p>
+                  <p className="mt-0.5 text-2xl font-black tracking-tight">98.4%</p>
                   <p className={`text-[10px] ${muted}`}>+12,400 ابتسامة ناجحة</p>
                 </div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0D9488] to-[#0284C7] text-white shadow-md">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#007A78] text-white">
                   <Scan className="h-5 w-5" />
                 </div>
               </div>
@@ -594,20 +568,20 @@ export function ClinicDemoClient() {
       </section>
 
       {/* ═══ REAL PHOTOREALISTIC BEFORE & AFTER TEETH SLIDER ═══ */}
-      <section id="before-after" className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className={`rounded-[32px] border p-5 sm:p-8 ${glassCard}`}>
+      <section id="before-after" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className={`rounded-[32px] border p-6 sm:p-10 ${sectionSurface}`}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-extrabold text-[#0D9488] dark:text-teal-300">
-                نتائج حقيقية موثّقة · اسحب للمقارنة
+              <p className="text-xs font-bold text-[#007A78] dark:text-[#2DD4BF]">
+                نتائج حقيقية موثّقة
               </p>
-              <h2 className="mt-1 text-2xl font-black sm:text-3xl">
-                شاهد الفرق الحقيقي بين الأسنان الصفراء وبياض هوليود الطبيعي
+              <h2 className="mt-1.5 text-2xl font-black tracking-tight sm:text-4xl">
+                من الاصفرار إلى بياض طبيعي متوازن.
               </h2>
             </div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#0D9488]/30 bg-[#0D9488]/10 px-4 py-1.5 text-xs font-bold text-[#0F766E] dark:text-teal-300">
-              <MoveHorizontal className="h-4 w-4" />
-              <span>اسحب المؤشر ({sliderPos}%)</span>
+            <div className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold ${tileSurface}`}>
+              <MoveHorizontal className="h-4 w-4 text-[#007A78] dark:text-[#2DD4BF]" />
+              <span>اسحب للمقارنة ({sliderPos}%)</span>
             </div>
           </div>
 
@@ -624,15 +598,15 @@ export function ClinicDemoClient() {
             onPointerUp={() => {
               draggingRef.current = false;
             }}
-            className="relative mt-6 aspect-[16/9] w-full cursor-ew-resize select-none overflow-hidden rounded-[26px] border border-white/70 shadow-2xl touch-none"
+            className="relative mt-7 aspect-[16/9] w-full cursor-ew-resize select-none overflow-hidden rounded-[26px] border border-black/10 shadow-xl touch-none dark:border-white/15"
           >
             <img
               src="/demo/clinic/smile-after.jpg"
-              alt="بعد تبييض وعدسات الأسنان 3D — أسنان بيضاء ناصعة"
+              alt="بعد تبييض وعدسات الأسنان 3D"
               draggable={false}
               className="pointer-events-none absolute inset-0 h-full w-full object-cover"
             />
-            <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-[#0D9488]/90 px-3.5 py-1.5 text-xs font-black text-white shadow-md backdrop-blur-md">
+            <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-bold text-[#1D1D1F] shadow-sm backdrop-blur-md">
               بعد · ابتسامة هوليود 3D (BL2)
             </span>
 
@@ -642,20 +616,20 @@ export function ClinicDemoClient() {
             >
               <img
                 src="/demo/clinic/smile-before.jpg"
-                alt="قبل الجلسة — أسنان مصفرة وتصبغات"
+                alt="قبل الجلسة — اصفرار وتصبغات"
                 draggable={false}
                 className="h-full w-full object-cover"
               />
             </div>
-            <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-slate-900/80 px-3.5 py-1.5 text-xs font-black text-white shadow-md backdrop-blur-md">
+            <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-[#1D1D1F]/85 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm backdrop-blur-md">
               قبل · اصفرار وتصبغات (A3)
             </span>
 
             <div
-              className="pointer-events-none absolute inset-y-0 z-10 w-1 -translate-x-1/2 bg-white shadow-[0_0_16px_rgba(0,0,0,0.55)]"
+              className="pointer-events-none absolute inset-y-0 z-10 w-[2px] -translate-x-1/2 bg-white shadow-[0_0_12px_rgba(0,0,0,0.45)]"
               style={{ left: `${sliderPos}%` }}
             >
-              <div className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-[#0D9488] to-[#0284C7] text-white shadow-xl">
+              <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white text-[#1D1D1F] shadow-xl">
                 <MoveHorizontal className="h-5 w-5" />
               </div>
             </div>
@@ -668,43 +642,44 @@ export function ClinicDemoClient() {
             value={sliderPos}
             onChange={(e) => setSliderPos(Number(e.target.value))}
             aria-label="تحريك مؤشر المقارنة قبل وبعد"
-            className="mt-4 w-full cursor-pointer accent-[#0D9488]"
+            className="mt-5 w-full cursor-pointer accent-[#1D1D1F] dark:accent-white"
           />
         </div>
       </section>
 
-      {/* ═══ INTERACTIVE 3D DENTAL ARCH & VITA SHADE SIMULATOR ═══ */}
-      <section id="ai-simulator" className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className={`rounded-[32px] border p-6 sm:p-8 ${glassCard}`}>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0D9488]/12 px-3 py-1 font-mono text-[11px] font-bold text-[#0F766E] dark:text-teal-300">
-                3D DENTAL ARCH SCAN · AI SMILE SIMULATOR
-              </span>
-              <h2 className="mt-2 text-2xl font-black sm:text-3xl">
-                محاكي الفك الرقمي 3D واختيار درجة البياض (Vita Shade)
-              </h2>
-            </div>
+      {/* ═══ APPLE-STYLE 3D DENTAL ARCH & VITA SHADE SIMULATOR (ZERO GRADIENTS) ═══ */}
+      <section id="ai-simulator" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className={`rounded-[32px] border p-6 sm:p-10 ${sectionSurface}`}>
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold text-[#007A78] dark:text-[#2DD4BF]">
+              3D DENTAL ARCH · VITA SHADE GUIDE
+            </p>
+            <h2 className="mt-1.5 text-2xl font-black tracking-tight sm:text-4xl">
+              اختر هدفك ودرجة البياض. واحصل على خطتك الفورية.
+            </h2>
           </div>
 
-          <div className="mt-7 grid items-center gap-6 lg:grid-cols-12">
-            {/* 3D Dental Arch Glass Stage */}
+          <div className="mt-8 grid items-start gap-6 lg:grid-cols-12">
+            {/* 3D Dental Arch Stage + Vita Shade Swatches */}
             <div className="space-y-4 lg:col-span-5">
-              <div className="relative overflow-hidden rounded-[26px] border border-teal-500/20 shadow-lg">
+              <div className={`relative overflow-hidden rounded-[26px] border ${tileSurface}`}>
                 <img
                   src="/demo/clinic/dental-arch-3d.jpg"
-                  alt="نموذج المسح الرقمي ثلاثي الأبعاد للفك والأسنان"
+                  alt="نموذج المسح الرقمي ثلاثي الأبعاد للفك"
                   className="aspect-[4/3] w-full object-cover"
                 />
-                <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-2xl border border-white/30 bg-[#041518]/75 px-4 py-2.5 text-white backdrop-blur-xl">
+                <div className="flex items-center justify-between border-t border-black/[0.06] px-4 py-3 dark:border-white/10">
                   <div>
-                    <p className="font-mono text-[10px] text-teal-300">DENTAL HEALTH SCORE</p>
-                    <p className="text-sm font-black">توافق الابتسامة: {activePlan.score}%</p>
+                    <p className={`text-[10px] font-semibold ${muted}`}>نسبة توافق الابتسامة</p>
+                    <p className="text-sm font-black">{activePlan.score}% توافق رقمي 3D</p>
                   </div>
-                  <span
-                    className="h-8 w-8 rounded-full border-2 border-white shadow-inner"
-                    style={{ backgroundColor: activeShadeObj.hex }}
-                  />
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs font-bold">{targetShade}</span>
+                    <span
+                      className="h-6 w-6 rounded-full border border-black/15 shadow-inner"
+                      style={{ backgroundColor: activeShadeObj.hex }}
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -716,28 +691,27 @@ export function ClinicDemoClient() {
                       key={shade.code}
                       type="button"
                       onClick={() => setTargetShade(shade.code)}
-                      className={`flex cursor-pointer flex-col items-center gap-1 rounded-2xl border p-2 transition ${
+                      className={`flex cursor-pointer flex-col items-center gap-1.5 rounded-2xl border p-2 transition ${
                         active
-                          ? "border-[#0D9488] bg-[#0D9488]/10 ring-2 ring-[#0D9488]/40"
-                          : dark
-                            ? "border-white/10 bg-white/5"
-                            : "border-slate-200 bg-white/90"
+                          ? dark
+                            ? "border-white bg-[#1C1C1E] ring-1 ring-white"
+                            : "border-[#1D1D1F] bg-white ring-1 ring-[#1D1D1F]"
+                          : tileSurface
                       }`}
                     >
                       <span
-                        className="h-8 w-full rounded-xl border border-slate-300/70 shadow-inner"
+                        className="h-8 w-full rounded-xl border border-black/10"
                         style={{ backgroundColor: shade.hex }}
                       />
-                      <span className="font-mono text-[11px] font-black">{shade.code}</span>
+                      <span className="font-mono text-[11px] font-bold">{shade.code}</span>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* Concern Selector + Futuristic Diagnostic Cockpit Card */}
+            {/* Pure Apple Spec Sheet Widget (NO Gradients, NO Colored Glows!) */}
             <div className="space-y-4 lg:col-span-7">
-              {/* 2x2 Tactile Glass Selector Grid with Icons & Micro-Tags */}
               <div className="grid grid-cols-2 gap-2.5">
                 {(
                   [
@@ -753,26 +727,36 @@ export function ClinicDemoClient() {
                       key={id}
                       type="button"
                       onClick={() => setConcern(id)}
-                      className={`group flex cursor-pointer items-center gap-3 rounded-[22px] border p-3.5 text-start transition-all duration-300 ${
+                      className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3.5 text-start transition ${
                         active
-                          ? "border-[#0D9488] bg-gradient-to-l from-[#0D9488] to-[#0284C7] text-white shadow-[0_12px_28px_rgba(13,148,136,0.32)] -translate-y-0.5"
-                          : `${glassCard} hover:border-[#0D9488]/40`
+                          ? dark
+                            ? "border-white bg-white text-[#1D1D1F]"
+                            : "border-[#1D1D1F] bg-[#1D1D1F] text-white"
+                          : tileSurface
                       }`}
                     >
                       <span
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl transition ${
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                           active
-                            ? "bg-white/20 text-white backdrop-blur-md"
-                            : "bg-[#0D9488]/12 text-[#0D9488] dark:text-teal-300"
+                            ? dark
+                              ? "bg-black/10 text-[#1D1D1F]"
+                              : "bg-white/15 text-white"
+                            : dark
+                              ? "bg-white/10 text-white"
+                              : "bg-[#F5F5F7] text-[#1D1D1F]"
                         }`}
                       >
                         <Icon className="h-4 w-4" />
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-black sm:text-[13px]">{shortTitle}</p>
+                        <p className="truncate text-xs font-extrabold sm:text-[13px]">{shortTitle}</p>
                         <p
-                          className={`mt-0.5 truncate text-[10px] font-semibold ${
-                            active ? "text-teal-50/90" : muted
+                          className={`mt-0.5 truncate text-[10px] font-medium ${
+                            active
+                              ? dark
+                                ? "text-[#6E6E73]"
+                                : "text-neutral-300"
+                              : muted
                           }`}
                         >
                           {microSub}
@@ -783,128 +767,87 @@ export function ClinicDemoClient() {
                 })}
               </div>
 
-              {/* Futuristic 2026 Glass Diagnostic Blueprint Widget */}
-              <div className="relative overflow-hidden rounded-[28px] border border-teal-300/30 bg-gradient-to-br from-[#062229] via-[#04181E] to-[#031015] p-5 text-white shadow-[0_24px_60px_rgba(4,24,30,0.45)] sm:p-6">
-                {/* Ambient Glow + Subtle Medical Blueprint Grid */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-teal-400/20 blur-3xl"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-20"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(rgba(94,234,212,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(94,234,212,0.14) 1px, transparent 1px)",
-                    backgroundSize: "28px 28px",
-                  }}
-                />
-
-                {/* Top Diagnostic Header with Circular SVG Match Ring */}
-                <div className="relative z-10 flex items-center justify-between gap-4 border-b border-white/10 pb-4">
-                  <div className="min-w-0">
+              {/* Clean Apple Monochrome Spec Card */}
+              <div className={`rounded-[26px] border p-6 shadow-xs ${tileSurface}`}>
+                <div className="flex items-start justify-between gap-4 border-b border-black/[0.07] pb-5 dark:border-white/10">
+                  <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-300/30 bg-teal-400/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-teal-200">
-                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-300" />
-                        AI 3D BLUEPRINT
+                      <span className="font-mono text-[11px] font-bold tracking-wider text-[#007A78] dark:text-[#2DD4BF]">
+                        TREATMENT SPEC · VITA {targetShade}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-white backdrop-blur-md">
-                        <span
-                          className="h-3 w-3 rounded-full border border-white/70"
-                          style={{ backgroundColor: activeShadeObj.hex }}
-                        />
-                        <span>VITA {targetShade} · {activeShadeObj.label}</span>
+                      <span className={`text-[11px] font-medium ${muted}`}>
+                        · {activeShadeObj.label}
                       </span>
                     </div>
-                    <h3 className="mt-2.5 text-lg font-black leading-snug text-white sm:text-xl">
+                    <h3 className="mt-2 text-xl font-black tracking-tight sm:text-2xl">
                       {activePlan.service}
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-teal-100/75">
+                    <p className={`mt-1.5 text-xs leading-relaxed sm:text-sm ${muted}`}>
                       {activePlan.summary}
                     </p>
                   </div>
 
-                  {/* Circular SVG Match Score Ring */}
-                  <div className="relative flex h-16 w-16 shrink-0 items-center justify-center">
-                    <svg className="h-16 w-16 -rotate-90" viewBox="0 0 64 64">
+                  {/* Minimal Circular Match Gauge */}
+                  <div className="relative flex h-14 w-14 shrink-0 items-center justify-center">
+                    <svg className="h-14 w-14 -rotate-90" viewBox="0 0 64 64">
                       <circle
                         cx="32"
                         cy="32"
                         r="26"
                         fill="none"
-                        stroke="rgba(255,255,255,0.12)"
-                        strokeWidth="5"
+                        stroke={dark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.08)"}
+                        strokeWidth="4.5"
                       />
                       <circle
                         cx="32"
                         cy="32"
                         r="26"
                         fill="none"
-                        stroke="url(#scoreGrad)"
-                        strokeWidth="5"
+                        stroke={dark ? "#2DD4BF" : "#007A78"}
+                        strokeWidth="4.5"
                         strokeLinecap="round"
                         strokeDasharray={`${(activePlan.score / 100) * 163.36} 163.36`}
                       />
-                      <defs>
-                        <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="#2DD4BF" />
-                          <stop offset="100%" stopColor="#38BDF8" />
-                        </linearGradient>
-                      </defs>
                     </svg>
-                    <div className="absolute inset-0 flex flex-col items-center justify-center">
-                      <span dir="ltr" className="text-xs font-black text-white">
-                        {activePlan.score}%
-                      </span>
-                      <span className="text-[8px] font-bold text-teal-200/80">توافق</span>
-                    </div>
+                    <span dir="ltr" className="absolute text-xs font-black">
+                      {activePlan.score}%
+                    </span>
                   </div>
                 </div>
 
-                {/* Live 3-Column Bento Telemetry Metrics */}
-                <div className="relative z-10 mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-md">
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold text-teal-300">
-                      <Scan className="h-3.5 w-3.5" />
-                      <span>التقنية الرقمية</span>
-                    </div>
-                    <p className="mt-1.5 text-xs font-extrabold leading-snug text-white">
-                      {activePlan.tech}
-                    </p>
+                {/* 3 Crisp Neutral Spec Columns */}
+                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div className={`rounded-2xl border p-3.5 ${sectionSurface}`}>
+                    <p className={`text-[11px] font-semibold ${muted}`}>التقنية الرقمية</p>
+                    <p className="mt-1 text-xs font-bold leading-snug">{activePlan.tech}</p>
                   </div>
-
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-md">
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold text-teal-300">
-                      <Clock className="h-3.5 w-3.5" />
-                      <span>مدة التنفيذ</span>
-                    </div>
-                    <p className="mt-1.5 text-xs font-extrabold leading-snug text-white">
-                      {activePlan.sessions}
-                    </p>
+                  <div className={`rounded-2xl border p-3.5 ${sectionSurface}`}>
+                    <p className={`text-[11px] font-semibold ${muted}`}>مدة التنفيذ</p>
+                    <p className="mt-1 text-xs font-bold leading-snug">{activePlan.sessions}</p>
                   </div>
-
-                  <div className="rounded-2xl border border-teal-400/25 bg-teal-400/10 p-3 backdrop-blur-md">
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold text-teal-200">
-                      <ShieldCheck className="h-3.5 w-3.5" />
-                      <span>التكلفة التقديرية</span>
-                    </div>
-                    <p className="mt-1.5 text-xs font-black leading-snug text-teal-200">
+                  <div className={`rounded-2xl border p-3.5 ${sectionSurface}`}>
+                    <p className={`text-[11px] font-semibold ${muted}`}>التكلفة التقديرية</p>
+                    <p className="mt-1 text-xs font-black text-[#007A78] dark:text-[#2DD4BF]">
                       {activePlan.budget}
                     </p>
                   </div>
                 </div>
 
-                {/* Interactive Enamel Brightness Lift Meter */}
-                <div className="relative z-10 mt-4 rounded-2xl border border-white/10 bg-black/25 px-3.5 py-2.5">
-                  <div className="flex items-center justify-between text-[10px] font-bold">
-                    <span className="text-teal-200/80">مؤشر تفتيح درجة المينا المستهدف</span>
-                    <span dir="ltr" className="font-mono text-teal-300">
+                {/* Clean Solid Enamel Brightness Bar */}
+                <div className="mt-5">
+                  <div className="flex items-center justify-between text-[11px] font-semibold">
+                    <span className={muted}>مستوى التفتيح المختار</span>
+                    <span dir="ltr" className="font-mono font-bold">
                       A3 → {targetShade}
                     </span>
                   </div>
-                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                  <div
+                    className={`mt-2 h-1.5 w-full overflow-hidden rounded-full ${
+                      dark ? "bg-white/10" : "bg-black/[0.08]"
+                    }`}
+                  >
                     <div
-                      className="h-full rounded-full bg-gradient-to-l from-white via-teal-300 to-sky-400 transition-all duration-500"
+                      className="h-full rounded-full bg-[#007A78] transition-all duration-500 dark:bg-[#2DD4BF]"
                       style={{
                         width: `${((SHADE_GUIDE.findIndex((s) => s.code === targetShade) + 1) / SHADE_GUIDE.length) * 100}%`,
                       }}
@@ -912,25 +855,25 @@ export function ClinicDemoClient() {
                   </div>
                 </div>
 
-                {/* Dual Action Bar: Book Plan + Instant WhatsApp */}
-                <div className="relative z-10 mt-5 flex items-center gap-2.5">
+                {/* Solid Apple CTA + WhatsApp */}
+                <div className="mt-6 flex items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => {
                       setSelectedService(activePlan.service);
                       handleNavSelect(4, "booking");
                     }}
-                    className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#14B8A6] to-[#0284C7] py-3.5 text-xs font-black text-white shadow-[0_10px_28px_rgba(20,184,166,0.35)] transition hover:brightness-110"
+                    className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full py-3.5 text-xs font-bold transition ${primaryBtn}`}
                   >
-                    <span>احجز بهذه الخطة الرقمية الآن</span>
+                    <span>احجز بهذه الخطة الآن</span>
                     <ArrowLeft className="h-4 w-4" />
                   </button>
                   <a
                     href={whatsappSummary}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="تأكيد الخطة عبر واتساب"
-                    className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-teal-200 backdrop-blur-md transition hover:bg-white/20 hover:text-white"
+                    aria-label="تأكيد عبر واتساب"
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition ${sectionSurface}`}
                   >
                     <Phone className="h-4 w-4" />
                   </a>
@@ -942,11 +885,13 @@ export function ClinicDemoClient() {
       </section>
 
       {/* ═══ SERVICES + DOCTORS ═══ */}
-      <section id="services" className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <section id="services" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-extrabold text-[#0D9488] dark:text-teal-300">الخدمات التخصصية</p>
-            <h2 className="mt-1 text-2xl font-black sm:text-3xl">رعاية شاملة بأحدث التقنيات الرقمية</h2>
+            <p className="text-xs font-bold text-[#007A78] dark:text-[#2DD4BF]">الخدمات التخصصية</p>
+            <h2 className="mt-1.5 text-2xl font-black tracking-tight sm:text-4xl">
+              رعاية شاملة بأحدث التقنيات الرقمية.
+            </h2>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -962,10 +907,8 @@ export function ClinicDemoClient() {
                 key={key}
                 type="button"
                 onClick={() => setCategory(key)}
-                className={`cursor-pointer rounded-full px-4 py-2 text-xs font-bold transition ${
-                  category === key
-                    ? "bg-[#0D9488] text-white shadow-sm"
-                    : glassCard
+                className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-bold transition ${
+                  category === key ? `${primaryBtn} border-transparent` : sectionSurface
                 }`}
               >
                 {label}
@@ -974,15 +917,15 @@ export function ClinicDemoClient() {
           </div>
         </div>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((svc) => (
-            <div key={svc.id} className={`flex flex-col justify-between rounded-[26px] border p-5 transition hover:-translate-y-0.5 ${glassCard}`}>
+            <div key={svc.id} className={`flex flex-col justify-between rounded-[26px] border p-6 transition hover:-translate-y-0.5 ${sectionSurface}`}>
               <div>
-                <span className="inline-block rounded-full bg-[#0D9488]/12 px-3 py-1 text-[11px] font-extrabold text-[#0F766E] dark:text-teal-300">
+                <span className={`inline-block rounded-full border px-3 py-1 text-[11px] font-bold ${tileSurface}`}>
                   {svc.price}
                 </span>
-                <h3 className="mt-3 text-base font-black">{svc.title}</h3>
-                <p className={`mt-1 text-[11px] font-semibold ${muted}`}>{svc.duration}</p>
+                <h3 className="mt-3.5 text-base font-black">{svc.title}</h3>
+                <p className={`mt-1 text-[11px] font-medium ${muted}`}>{svc.duration}</p>
                 <p className={`mt-2.5 text-xs leading-relaxed ${muted}`}>{svc.desc}</p>
               </div>
               <button
@@ -991,7 +934,7 @@ export function ClinicDemoClient() {
                   setSelectedService(svc.title);
                   handleNavSelect(4, "booking");
                 }}
-                className="mt-4 inline-flex cursor-pointer items-center gap-1.5 text-xs font-extrabold text-[#0D9488] hover:underline dark:text-teal-300"
+                className="mt-5 inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-[#007A78] hover:underline dark:text-[#2DD4BF]"
               >
                 <span>احجز هذه الخدمة</span>
                 <ArrowLeft className="h-3.5 w-3.5" />
@@ -1000,49 +943,43 @@ export function ClinicDemoClient() {
           ))}
         </div>
 
-        {/* Lead Doctor Editorial Glass Card */}
-        <div className={`mt-10 grid items-center gap-6 rounded-[32px] border p-6 sm:p-8 lg:grid-cols-12 ${glassCard}`}>
+        {/* Editorial Doctor Showcase */}
+        <div className={`mt-12 grid items-center gap-8 rounded-[32px] border p-6 sm:p-10 lg:grid-cols-12 ${sectionSurface}`}>
           <div className="lg:col-span-5">
             <img
               src="/demo/clinic/doctor-studio.jpg"
               alt="د. كريم المنصوري — استشاري طب الأسنان الرقمي"
-              className="aspect-[4/3] w-full rounded-[24px] object-cover shadow-lg"
+              className="aspect-[4/3] w-full rounded-[24px] object-cover shadow-md"
             />
           </div>
-          <div className="space-y-4 lg:col-span-7">
-            <p className="text-xs font-extrabold text-[#0D9488] dark:text-teal-300">فريقنا الاستشاري</p>
-            <h3 className="text-2xl font-black">نخبة من استشاريي التجميل والزراعة الرقمية</h3>
+          <div className="space-y-5 lg:col-span-7">
+            <p className="text-xs font-bold text-[#007A78] dark:text-[#2DD4BF]">فريقنا الاستشاري</p>
+            <h3 className="text-2xl font-black tracking-tight sm:text-3xl">
+              نخبة من استشاريي التجميل والزراعة الرقمية.
+            </h3>
             <div className="grid gap-3 sm:grid-cols-3">
               {DOCTORS.map((doc) => (
-                <div
-                  key={doc.name}
-                  className={`rounded-2xl border p-3.5 ${
-                    dark ? "border-white/10 bg-white/5" : "border-teal-900/10 bg-white/90"
-                  }`}
-                >
+                <div key={doc.name} className={`rounded-2xl border p-4 ${tileSurface}`}>
                   <div className="flex items-center justify-between">
-                    <UserCheck className="h-4 w-4 text-[#0D9488]" />
-                    <span className="inline-flex items-center gap-0.5 text-[11px] font-black text-[#0D9488]">
-                      <Star className="h-3 w-3 fill-current" />
+                    <UserCheck className="h-4 w-4 text-[#007A78] dark:text-[#2DD4BF]" />
+                    <span className="inline-flex items-center gap-0.5 text-[11px] font-bold">
+                      <Star className="h-3 w-3 fill-current text-[#007A78] dark:text-[#2DD4BF]" />
                       {doc.rating}
                     </span>
                   </div>
-                  <p className="mt-2 text-xs font-black">{doc.name}</p>
-                  <p className="mt-0.5 text-[11px] font-bold text-[#0D9488] dark:text-teal-300">{doc.role}</p>
+                  <p className="mt-2.5 text-xs font-black">{doc.name}</p>
+                  <p className="mt-0.5 text-[11px] font-semibold text-[#007A78] dark:text-[#2DD4BF]">
+                    {doc.role}
+                  </p>
                   <p className={`mt-1 text-[10px] ${muted}`}>{doc.exp}</p>
                 </div>
               ))}
             </div>
-            <div className="grid gap-3 pt-1 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-3">
               {REVIEWS.map((r) => (
-                <div
-                  key={r.name}
-                  className={`rounded-2xl border p-3.5 ${
-                    dark ? "border-white/10 bg-[#041518]/60" : "border-teal-900/10 bg-[#F4FAFA]"
-                  }`}
-                >
+                <div key={r.name} className={`rounded-2xl border p-3.5 ${tileSurface}`}>
                   <p className={`text-[11px] leading-relaxed ${muted}`}>«{r.text}»</p>
-                  <p className="mt-2 text-[11px] font-black">{r.name}</p>
+                  <p className="mt-2 text-[11px] font-bold">{r.name}</p>
                 </div>
               ))}
             </div>
@@ -1050,33 +987,35 @@ export function ClinicDemoClient() {
         </div>
       </section>
 
-      {/* ═══ SMART INTERACTIVE BOOKING CARD (DATE STRIP + IN-CLINIC/VIDEO) ═══ */}
-      <section id="booking" className="relative z-10 mx-auto max-w-4xl px-4 py-10 sm:px-6">
-        <div className={`rounded-[32px] border p-6 sm:p-9 ${glassCard}`}>
+      {/* ═══ CLEAN APPLE BOOKING SECTION ═══ */}
+      <section id="booking" className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+        <div className={`rounded-[32px] border p-6 sm:p-10 ${sectionSurface}`}>
           <div className="text-center">
-            <p className="text-xs font-extrabold text-[#0D9488] dark:text-teal-300">حجز ذكي فوري</p>
-            <h2 className="mt-1 text-2xl font-black sm:text-3xl">اختر اليوم والوقت وأكّد موعدك</h2>
-            <p className={`mt-1.5 text-xs ${muted}`}>
-              <Clock className="ml-1 inline h-3.5 w-3.5 text-[#0D9488]" />
+            <p className="text-xs font-bold text-[#007A78] dark:text-[#2DD4BF]">حجز فوري</p>
+            <h2 className="mt-1.5 text-2xl font-black tracking-tight sm:text-4xl">
+              اختر اليوم والوقت وأكّد موعدك.
+            </h2>
+            <p className={`mt-2 text-xs ${muted}`}>
+              <Clock className="ml-1 inline h-3.5 w-3.5" />
               السبت – الخميس (10 ص – 10 م) ·{" "}
-              <MapPin className="ml-1 inline h-3.5 w-3.5 text-[#0D9488]" />
+              <MapPin className="ml-1 inline h-3.5 w-3.5" />
               التجمع الخامس، محور التسعين
             </p>
           </div>
 
           {booked ? (
-            <div className="mt-7 rounded-3xl border border-[#0D9488]/30 bg-[#0D9488]/10 p-6 text-center">
-              <CheckCircle2 className="mx-auto h-11 w-11 text-[#0D9488]" />
+            <div className={`mt-8 rounded-3xl border p-7 text-center ${tileSurface}`}>
+              <CheckCircle2 className="mx-auto h-11 w-11 text-[#007A78] dark:text-[#2DD4BF]" />
               <h3 className="mt-3 text-lg font-black">تم تسجيل موعدك بنجاح يا {patientName}!</h3>
               <p className={`mt-1 text-xs ${muted}`}>
                 {visitMode === "clinic" ? "زيارة بالعيادة" : "استشارة فيديو أونلاين"} · {selectedService} (Vita {targetShade}) · {selectedDate} الساعة {selectedTime}
               </p>
-              <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <a
                   href={whatsappSummary}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-[#0D9488] to-[#0284C7] px-6 py-2.5 text-xs font-extrabold text-white shadow-md"
+                  className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold transition ${primaryBtn}`}
                 >
                   <Phone className="h-3.5 w-3.5" />
                   <span>تأكيد فوري عبر واتساب</span>
@@ -1084,15 +1023,14 @@ export function ClinicDemoClient() {
                 <button
                   type="button"
                   onClick={() => setBooked(false)}
-                  className="cursor-pointer rounded-full border border-teal-600/30 px-5 py-2.5 text-xs font-bold"
+                  className={`cursor-pointer rounded-full border px-5 py-2.5 text-xs font-bold ${sectionSurface}`}
                 >
                   حجز موعد آخر
                 </button>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleBook} className="mt-7 space-y-5">
-              {/* Visit Mode Toggle */}
+            <form onSubmit={handleBook} className="mt-8 space-y-5">
               <div className="grid grid-cols-2 gap-2.5">
                 {(
                   [
@@ -1104,10 +1042,8 @@ export function ClinicDemoClient() {
                     key={mode}
                     type="button"
                     onClick={() => setVisitMode(mode)}
-                    className={`flex cursor-pointer items-center justify-center gap-2 rounded-2xl border py-3 text-xs font-extrabold transition ${
-                      visitMode === mode
-                        ? "border-[#0D9488] bg-[#0D9488] text-white shadow-sm"
-                        : glassCard
+                    className={`flex cursor-pointer items-center justify-center gap-2 rounded-2xl border py-3 text-xs font-bold transition ${
+                      visitMode === mode ? `${primaryBtn} border-transparent` : tileSurface
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -1116,7 +1052,6 @@ export function ClinicDemoClient() {
                 ))}
               </div>
 
-              {/* Horizontal Calendar Day Strip */}
               <div>
                 <label className="mb-2 block text-xs font-bold">اختر اليوم المناسب</label>
                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
@@ -1126,19 +1061,16 @@ export function ClinicDemoClient() {
                       type="button"
                       onClick={() => setSelectedDate(d.id)}
                       className={`flex cursor-pointer flex-col items-center rounded-2xl border py-2.5 transition ${
-                        selectedDate === d.id
-                          ? "border-[#0D9488] bg-gradient-to-b from-[#0D9488] to-[#0284C7] text-white shadow-md"
-                          : glassCard
+                        selectedDate === d.id ? `${primaryBtn} border-transparent` : tileSurface
                       }`}
                     >
-                      <span className="text-[10px] font-bold opacity-80">{d.day}</span>
+                      <span className="text-[10px] font-semibold opacity-75">{d.day}</span>
                       <span className="mt-0.5 text-base font-black">{d.num}</span>
                     </button>
                   ))}
                 </div>
               </div>
 
-              {/* Time Slots */}
               <div>
                 <label className="mb-2 block text-xs font-bold">اختر الساعة</label>
                 <div className="flex flex-wrap gap-2">
@@ -1148,9 +1080,7 @@ export function ClinicDemoClient() {
                       type="button"
                       onClick={() => setSelectedTime(slot)}
                       className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-bold transition ${
-                        selectedTime === slot
-                          ? "border-[#0D9488] bg-[#0D9488] text-white"
-                          : glassCard
+                        selectedTime === slot ? `${primaryBtn} border-transparent` : tileSurface
                       }`}
                     >
                       {slot}
@@ -1165,19 +1095,19 @@ export function ClinicDemoClient() {
                   value={patientName}
                   onChange={(e) => setPatientName(e.target.value)}
                   placeholder="الاسم الكامل *"
-                  className={`w-full rounded-2xl border px-4 py-3 text-xs font-semibold outline-none focus:border-[#0D9488] sm:text-sm ${glassCard}`}
+                  className={`w-full rounded-2xl border px-4 py-3 text-xs font-medium outline-none focus:border-[#007A78] sm:text-sm ${tileSurface}`}
                 />
                 <input
                   required
                   value={patientPhone}
                   onChange={(e) => setPatientPhone(e.target.value)}
                   placeholder="رقم الهاتف / واتساب *"
-                  className={`w-full rounded-2xl border px-4 py-3 text-xs font-semibold outline-none focus:border-[#0D9488] sm:text-sm ${glassCard}`}
+                  className={`w-full rounded-2xl border px-4 py-3 text-xs font-medium outline-none focus:border-[#007A78] sm:text-sm ${tileSurface}`}
                 />
                 <select
                   value={selectedService}
                   onChange={(e) => setSelectedService(e.target.value)}
-                  className={`w-full rounded-2xl border px-4 py-3 text-xs font-semibold outline-none focus:border-[#0D9488] sm:text-sm ${glassCard}`}
+                  className={`w-full rounded-2xl border px-4 py-3 text-xs font-medium outline-none focus:border-[#007A78] sm:text-sm ${tileSurface}`}
                 >
                   {SERVICES.map((s) => (
                     <option key={s.id} value={s.title}>
@@ -1189,7 +1119,7 @@ export function ClinicDemoClient() {
 
               <button
                 type="submit"
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#0D9488] to-[#0284C7] py-4 text-sm font-black text-white shadow-xl shadow-teal-600/25 transition hover:opacity-95"
+                className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-full py-4 text-sm font-bold transition ${primaryBtn}`}
               >
                 <Activity className="h-4 w-4" />
                 <span>تأكيد حجز الموعد الآن</span>
@@ -1199,12 +1129,12 @@ export function ClinicDemoClient() {
         </div>
       </section>
 
-      <footer className="relative z-10 py-6 text-center text-xs text-slate-500">
-        <ShieldCheck className="ml-1 inline h-3.5 w-3.5 text-[#0D9488]" />
+      <footer className={`py-8 text-center text-xs ${muted}`}>
+        <ShieldCheck className="ml-1 inline h-3.5 w-3.5 text-[#007A78] dark:text-[#2DD4BF]" />
         نموذج تطبيقي حيّ لكورس برمجة المواقع بالذكاء الاصطناعي — Ahmed Elgarhy Academy
       </footer>
 
-      {/* ═══ FLOATING LIQUID CURVED-NOTCH FROSTED-GLASS NAVBAR ═══ */}
+      {/* ═══ APPLE-GRADE LIQUID CURVED-NOTCH FROSTED-GLASS NAVBAR ═══ */}
       <LiquidGlassBottomNav activeIdx={activeNav} dark={dark} onSelect={handleNavSelect} />
     </div>
   );
