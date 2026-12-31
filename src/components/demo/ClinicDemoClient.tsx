@@ -376,6 +376,22 @@ export function ClinicDemoClient() {
   const draggingRef = useRef(false);
   const scrollLockUntilRef = useRef(0);
 
+  // Isolate standalone /demo/clinic from main site's global html.dark navy CSS overrides
+  useEffect(() => {
+    const root = document.documentElement;
+    const hadDark = root.classList.contains("dark");
+    const stripDark = () => {
+      if (root.classList.contains("dark")) root.classList.remove("dark");
+    };
+    stripDark();
+    const observer = new MutationObserver(stripDark);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => {
+      observer.disconnect();
+      if (hadDark) root.classList.add("dark");
+    };
+  }, []);
+
   useEffect(() => {
     const onScroll = () => {
       if (Date.now() < scrollLockUntilRef.current) return;
