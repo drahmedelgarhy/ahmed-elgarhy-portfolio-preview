@@ -670,8 +670,9 @@ export function ClinicDemoClient() {
               draggable={false}
               className="pointer-events-none absolute inset-0 h-full w-full object-cover"
             />
-            <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-bold text-[#1D1D1F] shadow-sm backdrop-blur-md">
-              بعد · ابتسامة هوليود 3D (BL2)
+            <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-[#1D1D1F] shadow-sm backdrop-blur-md sm:left-4 sm:top-4 sm:px-3.5 sm:py-1.5 sm:text-xs">
+              <span className="sm:hidden">بعد (BL2)</span>
+              <span className="hidden sm:inline">بعد · ابتسامة هوليود 3D (BL2)</span>
             </span>
 
             <div
@@ -685,8 +686,9 @@ export function ClinicDemoClient() {
                 className="h-full w-full object-cover"
               />
             </div>
-            <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-[#1D1D1F]/85 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm backdrop-blur-md">
-              قبل · اصفرار وتصبغات (A3)
+            <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-[#1D1D1F]/90 px-3 py-1 text-[11px] font-bold text-white shadow-sm backdrop-blur-md sm:right-4 sm:top-4 sm:px-3.5 sm:py-1.5 sm:text-xs">
+              <span className="sm:hidden">قبل (A3)</span>
+              <span className="hidden sm:inline">قبل · اصفرار وتصبغات (A3)</span>
             </span>
 
             <div
@@ -919,7 +921,7 @@ export function ClinicDemoClient() {
                   </div>
                 </div>
 
-                {/* Solid Apple CTA + WhatsApp */}
+                {/* Solid Deep Medical Pine-Teal CTA + Circular Arrow (inspired by luxury medical app) */}
                 <div className="mt-6 flex items-center gap-2.5">
                   <button
                     type="button"
@@ -927,17 +929,19 @@ export function ClinicDemoClient() {
                       setSelectedService(activePlan.service);
                       handleNavSelect(4, "booking");
                     }}
-                    className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full py-3.5 text-xs font-bold transition ${primaryBtn}`}
+                    className="flex flex-1 cursor-pointer items-center justify-between rounded-full !bg-[#0F4C4C] py-2 pl-2 pr-5 text-xs font-bold !text-white transition hover:!bg-[#0B3A3A]"
                   >
-                    <span>احجز بهذه الخطة الآن</span>
-                    <ArrowLeft className="h-4 w-4" />
+                    <span>احجز بهذه الخطة الآن · {activePlan.budget}</span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full !bg-white !text-[#0F4C4C]">
+                      <ArrowLeft className="h-4 w-4" />
+                    </span>
                   </button>
                   <a
                     href={whatsappSummary}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="تأكيد عبر واتساب"
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition ${sectionSurface}`}
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition ${sectionSurface}`}
                   >
                     <Phone className="h-4 w-4" />
                   </a>
