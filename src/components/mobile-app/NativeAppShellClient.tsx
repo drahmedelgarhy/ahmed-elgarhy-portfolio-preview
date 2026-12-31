@@ -706,7 +706,7 @@ export function NativeAppShellClient() {
                               "inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-[11px] font-extrabold transition",
                               completedIds.includes(activeLesson.id)
                                 ? isDark
-                                  ? "border-white bg-white text-[#0B1526]"
+                                  ? "ae-btn-primary border-white !bg-white !text-[#0B1526]"
                                   : "border-[#0B1526] bg-[#0B1526] text-white"
                                 : cardBg
                             )}
@@ -1291,7 +1291,7 @@ export function NativeAppShellClient() {
                           "shrink-0 cursor-pointer rounded-full border px-3 py-1.5 text-[11px] font-bold transition",
                           homeCategory === "all"
                             ? isDark
-                              ? "border-white bg-white text-[#0B1526]"
+                              ? "ae-btn-primary border-white !bg-white !text-[#0B1526]"
                               : "border-[#0B1526] bg-[#0B1526] text-white"
                             : cardBg
                         )}
@@ -1309,7 +1309,7 @@ export function NativeAppShellClient() {
                               "shrink-0 cursor-pointer rounded-full border px-3 py-1.5 text-[11px] font-bold transition",
                               homeCategory === cat.id
                                 ? isDark
-                                  ? "border-white bg-white text-[#0B1526]"
+                                  ? "ae-btn-primary border-white !bg-white !text-[#0B1526]"
                                   : "border-[#0B1526] bg-[#0B1526] text-white"
                                 : cardBg
                             )}
@@ -1443,7 +1443,7 @@ export function NativeAppShellClient() {
                           "shrink-0 cursor-pointer rounded-full border px-3.5 py-1.5 text-[11px] font-bold transition",
                           courseCategory === "all"
                             ? isDark
-                              ? "border-white bg-white text-[#0B1526]"
+                              ? "ae-btn-primary border-white !bg-white !text-[#0B1526]"
                               : "border-[#0B1526] bg-[#0B1526] text-white"
                             : cardBg
                         )}
@@ -1459,7 +1459,7 @@ export function NativeAppShellClient() {
                             "shrink-0 cursor-pointer rounded-full border px-3.5 py-1.5 text-[11px] font-bold transition",
                             courseCategory === cat.id
                               ? isDark
-                                ? "border-white bg-white text-[#0B1526]"
+                                ? "ae-btn-primary border-white !bg-white !text-[#0B1526]"
                                 : "border-[#0B1526] bg-[#0B1526] text-white"
                               : cardBg
                           )}
@@ -1947,7 +1947,7 @@ export function NativeAppShellClient() {
                     "flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-2 text-[11px] font-bold transition-all",
                     active
                       ? isDark
-                        ? "bg-white px-3.5 text-[#0B1526]"
+                        ? "ae-btn-primary !bg-white px-3.5 !text-[#0B1526]"
                         : "bg-[#0B1526] px-3.5 text-white"
                       : isDark
                         ? "text-[#C8D4E6]"
