@@ -444,11 +444,11 @@ export function NativeAppShellClient() {
   ];
 
   // Clean surface tokens respecting both Light & Dark modes
-  const shellBg = isDark ? "bg-[#04122B] text-white" : "bg-[#EEF2F7] text-[#17243A]";
-  const frameBg = isDark ? "bg-[#071F49]" : "bg-[#F7F9FC]";
+  const shellBg = isDark ? "bg-[#060D1A] text-white" : "bg-[#EEF2F7] text-[#17243A]";
+  const frameBg = isDark ? "bg-[#0B1526]" : "bg-[#F7F9FC]";
   const cardBg = isDark
-    ? "bg-[#0A2858] border-[#C8D4E6]/20 text-white"
-    : "bg-white border-[#D6E0EC] text-[#071F49]";
+    ? "bg-[#0F1D34] border-[#C8D4E6]/20 text-white"
+    : "bg-white border-[#D6E0EC] text-[#0B1526]";
   const mutedText = isDark ? "text-[#C8D4E6]" : "text-[#4A6284]";
 
   return (
@@ -470,7 +470,7 @@ export function NativeAppShellClient() {
             className={cn(
               "sticky top-0 z-30 border-b backdrop-blur-xl transition-colors",
               isDark
-                ? "border-[#C8D4E6]/15 bg-[#071F49]/95"
+                ? "border-[#C8D4E6]/15 bg-[#0B1526]/95"
                 : "border-[#DCE4F0] bg-[#F7F9FC]/95"
             )}
             style={{ paddingTop: "max(env(safe-area-inset-top), 12px)" }}
@@ -489,8 +489,8 @@ export function NativeAppShellClient() {
                   className={cn(
                     "relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-[13px] border transition-transform active:scale-95",
                     isDark
-                      ? "border-[#C8D4E6]/35 bg-[#071F49] shadow-[0_8px_22px_-8px_rgba(59,130,246,0.55),inset_0_1px_0_rgba(255,255,255,0.28)]"
-                      : "border-[#071F49]/20 bg-[#071F49] shadow-[0_10px_22px_-10px_rgba(7,31,73,0.45),inset_0_1px_0_rgba(200,212,230,0.4)]"
+                      ? "border-[#C8D4E6]/35 bg-[#0B1526] shadow-[0_8px_22px_-8px_rgba(59,130,246,0.55),inset_0_1px_0_rgba(255,255,255,0.28)]"
+                      : "border-[#0B1526]/20 bg-[#0B1526] shadow-[0_10px_22px_-10px_rgba(7,31,73,0.45),inset_0_1px_0_rgba(200,212,230,0.4)]"
                   )}
                 >
                   <img
@@ -521,7 +521,7 @@ export function NativeAppShellClient() {
                   <button
                     type="button"
                     onClick={() => openAuthSheet("login")}
-                    className="ae-btn-primary inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-[#071F49] px-3 text-[11px] font-extrabold text-white transition"
+                    className="ae-btn-primary inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-[#0B1526] px-3 text-[11px] font-extrabold text-white transition"
                   >
                     <User className="h-3.5 w-3.5 shrink-0" />
                     <span className="whitespace-nowrap">{isAr ? "دخول" : "Sign In"}</span>
@@ -584,7 +584,7 @@ export function NativeAppShellClient() {
                 return (
                   <>
                     <div
-                      className="sticky top-0 z-30 bg-[#04122B] text-white shadow-[0_12px_32px_-12px_rgba(4,18,43,0.65)]"
+                      className="sticky top-0 z-30 bg-[#060D1A] text-white shadow-[0_12px_32px_-12px_rgba(4,18,43,0.65)]"
                       style={{ paddingTop: "max(env(safe-area-inset-top), 6px)" }}
                     >
                       {/* Clean Top Navigation Bar (never overlaps video controls!) */}
@@ -621,7 +621,7 @@ export function NativeAppShellClient() {
                       </div>
 
                       {/* 16:9 Cinema Video Player */}
-                      <div className="relative aspect-video w-full overflow-hidden bg-[#020B1C]">
+                      <div className="relative aspect-video w-full overflow-hidden bg-[#050B16]">
                         {activeLesson.videoUrl ? (
                           isDirectVideoUrl(activeLesson.videoUrl) ? (
                             <video
@@ -632,7 +632,7 @@ export function NativeAppShellClient() {
                               controls
                               playsInline
                               preload="metadata"
-                              className="h-full w-full bg-[#020B1C] object-contain"
+                              className="h-full w-full bg-[#050B16] object-contain"
                             />
                           ) : (
                             <iframe
@@ -644,7 +644,7 @@ export function NativeAppShellClient() {
                             />
                           )
                         ) : (
-                          <div className="flex h-full flex-col items-center justify-center gap-2.5 bg-gradient-to-br from-[#071F49] via-[#04122B] to-[#020B1C] px-6 text-center">
+                          <div className="flex h-full flex-col items-center justify-center gap-2.5 bg-gradient-to-br from-[#0B1526] via-[#060D1A] to-[#050B16] px-6 text-center">
                             <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#C8D4E6]/30 bg-white/10 text-white">
                               <Clock className="h-5 w-5 text-[#60A5FA]" />
                             </span>
@@ -676,7 +676,7 @@ export function NativeAppShellClient() {
                           <span
                             className={cn(
                               "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-extrabold",
-                              isDark ? "bg-[#0A2858] text-[#60A5FA]" : "bg-[#071F49] text-white"
+                              isDark ? "bg-[#0F1D34] text-[#60A5FA]" : "bg-[#0B1526] text-white"
                             )}
                           >
                             <Film className="h-3 w-3" />
@@ -693,7 +693,7 @@ export function NativeAppShellClient() {
                           </span>
                         </div>
 
-                        <h1 className={cn("text-base font-black leading-snug", isDark ? "text-white" : "text-[#071F49]")}>
+                        <h1 className={cn("text-base font-black leading-snug", isDark ? "text-white" : "text-[#0B1526]")}>
                           {isAr ? activeLesson.title.ar : activeLesson.title.en}
                         </h1>
 
@@ -706,8 +706,8 @@ export function NativeAppShellClient() {
                               "inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-[11px] font-extrabold transition",
                               completedIds.includes(activeLesson.id)
                                 ? isDark
-                                  ? "border-white bg-white text-[#071F49]"
-                                  : "border-[#071F49] bg-[#071F49] text-white"
+                                  ? "border-white bg-white text-[#0B1526]"
+                                  : "border-[#0B1526] bg-[#0B1526] text-white"
                                 : cardBg
                             )}
                           >
@@ -761,7 +761,7 @@ export function NativeAppShellClient() {
                       <div
                         className={cn(
                           "grid grid-cols-3 gap-1 rounded-2xl border p-1",
-                          isDark ? "border-[#C8D4E6]/20 bg-[#04122B]" : "border-[#DCE4F0] bg-[#E8EEF6]"
+                          isDark ? "border-[#C8D4E6]/20 bg-[#060D1A]" : "border-[#DCE4F0] bg-[#E8EEF6]"
                         )}
                       >
                         {(
@@ -795,8 +795,8 @@ export function NativeAppShellClient() {
                                 "cursor-pointer rounded-xl px-2 py-2 text-[11px] font-extrabold transition",
                                 active
                                   ? isDark
-                                    ? "bg-white text-[#071F49] shadow-xs"
-                                    : "bg-[#071F49] text-white shadow-xs"
+                                    ? "bg-white text-[#0B1526] shadow-xs"
+                                    : "bg-[#0B1526] text-white shadow-xs"
                                   : mutedText
                               )}
                             >
@@ -828,13 +828,13 @@ export function NativeAppShellClient() {
                                   "flex w-full cursor-pointer items-center gap-3 rounded-2xl border p-2.5 text-start transition active:scale-[0.99]",
                                   isCurrent
                                     ? isDark
-                                      ? "border-[#60A5FA] bg-[#0A2858] ring-1 ring-[#60A5FA]/50"
-                                      : "border-[#071F49] bg-[#EEF4FC] ring-1 ring-[#071F49]/20"
+                                      ? "border-[#60A5FA] bg-[#0F1D34] ring-1 ring-[#60A5FA]/50"
+                                      : "border-[#0B1526] bg-[#EEF4FC] ring-1 ring-[#0B1526]/20"
                                     : cardBg
                                 )}
                               >
                                 {/* 16:9 Mini Thumbnail / Episode Stage */}
-                                <div className="relative h-[62px] w-[108px] shrink-0 overflow-hidden rounded-xl bg-[#071F49]">
+                                <div className="relative h-[62px] w-[108px] shrink-0 overflow-hidden rounded-xl bg-[#0B1526]">
                                   {poster ? (
                                     <img
                                       src={poster}
@@ -842,7 +842,7 @@ export function NativeAppShellClient() {
                                       className="h-full w-full object-cover"
                                     />
                                   ) : (
-                                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0B2D6B] to-[#04122B] text-white">
+                                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#112240] to-[#060D1A] text-white">
                                       <span className="font-mono text-base font-black text-[#60A5FA]">{num}</span>
                                       <span className="text-[9px] font-bold text-[#C8D4E6]">
                                         {live ? (isAr ? "فيديو" : "VIDEO") : isAr ? "قريباً" : "SOON"}
@@ -850,15 +850,15 @@ export function NativeAppShellClient() {
                                     </div>
                                   )}
                                   {/* Play / Playing / Done Overlay */}
-                                  <div className="absolute inset-0 flex items-center justify-center bg-[#04122B]/30">
+                                  <div className="absolute inset-0 flex items-center justify-center bg-[#060D1A]/30">
                                     <span
                                       className={cn(
                                         "flex h-7 w-7 items-center justify-center rounded-full shadow-md",
                                         done
                                           ? "bg-emerald-500 text-white"
                                           : isCurrent
-                                            ? "bg-[#60A5FA] text-[#04122B]"
-                                            : "bg-white/90 text-[#071F49]"
+                                            ? "bg-[#60A5FA] text-[#060D1A]"
+                                            : "bg-white/90 text-[#0B1526]"
                                       )}
                                     >
                                       {done ? (
@@ -871,7 +871,7 @@ export function NativeAppShellClient() {
                                   {/* Duration Pill */}
                                   <span
                                     dir="ltr"
-                                    className="absolute bottom-1 end-1 rounded bg-[#04122B]/85 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white"
+                                    className="absolute bottom-1 end-1 rounded bg-[#060D1A]/85 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white"
                                   >
                                     {live ? `${lesson.durationMinutes}:00` : isAr ? "قريباً" : "Soon"}
                                   </span>
@@ -884,10 +884,10 @@ export function NativeAppShellClient() {
                                       className={cn(
                                         "rounded-md px-1.5 py-0.5 font-mono text-[9px] font-black",
                                         isCurrent
-                                          ? "bg-[#071F49] text-white"
+                                          ? "bg-[#0B1526] text-white"
                                           : isDark
-                                            ? "bg-[#04122B] text-[#60A5FA]"
-                                            : "bg-[#F0F4FA] text-[#071F49]"
+                                            ? "bg-[#060D1A] text-[#60A5FA]"
+                                            : "bg-[#F0F4FA] text-[#0B1526]"
                                       )}
                                     >
                                       EP {num}
@@ -907,7 +907,7 @@ export function NativeAppShellClient() {
                                   <p
                                     className={cn(
                                       "line-clamp-2 text-xs font-extrabold leading-snug",
-                                      isDark ? "text-white" : "text-[#071F49]"
+                                      isDark ? "text-white" : "text-[#0B1526]"
                                     )}
                                   >
                                     {isAr ? lesson.title.ar : lesson.title.en}
@@ -935,7 +935,7 @@ export function NativeAppShellClient() {
                         <div className="space-y-4">
                           {activeLesson.prompts.length > 0 ? (
                             <div className="space-y-2.5">
-                              <h2 className={cn("text-xs font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                              <h2 className={cn("text-xs font-black", isDark ? "text-white" : "text-[#0B1526]")}>
                                 {isAr ? "برومبتات هذه الحلقة (نسخ فوري)" : "Episode Prompt Vault"}
                               </h2>
                               {activeLesson.prompts.map((p) => {
@@ -949,7 +949,7 @@ export function NativeAppShellClient() {
                                         onClick={() => handleCopy(p.id, p.promptText)}
                                         className={cn(
                                           "shrink-0 cursor-pointer rounded-lg px-2.5 py-1 text-[10px] font-bold",
-                                          isDark ? "bg-white text-[#071F49]" : "bg-[#071F49] text-white"
+                                          isDark ? "bg-white text-[#0B1526]" : "bg-[#0B1526] text-white"
                                         )}
                                       >
                                         {copied ? (isAr ? "تم النسخ ✓" : "Copied ✓") : isAr ? "نسخ" : "Copy"}
@@ -959,7 +959,7 @@ export function NativeAppShellClient() {
                                       dir="auto"
                                       className={cn(
                                         "max-h-36 overflow-auto rounded-xl p-2.5 font-mono text-[10px] leading-relaxed whitespace-pre-wrap",
-                                        isDark ? "bg-[#04122B] text-[#DCE6F4]" : "bg-[#F7F9FC] text-[#17243A]"
+                                        isDark ? "bg-[#060D1A] text-[#DCE6F4]" : "bg-[#F7F9FC] text-[#17243A]"
                                       )}
                                     >
                                       {p.promptText}
@@ -976,7 +976,7 @@ export function NativeAppShellClient() {
 
                           {activeLesson.tools.length > 0 && (
                             <div className="space-y-2">
-                              <h2 className={cn("text-xs font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                              <h2 className={cn("text-xs font-black", isDark ? "text-white" : "text-[#0B1526]")}>
                                 {isAr
                                   ? `روابط الأدوات المجانية (${activeLesson.tools.length})`
                                   : `Free Tool Links (${activeLesson.tools.length})`}
@@ -1009,7 +1009,7 @@ export function NativeAppShellClient() {
                       {courseInnerTab === "overview" && (
                         <div className="space-y-4">
                           <div className={cn("rounded-2xl border p-3.5 space-y-1.5", cardBg)}>
-                            <h2 className={cn("text-xs font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                            <h2 className={cn("text-xs font-black", isDark ? "text-white" : "text-[#0B1526]")}>
                               {isAr ? "ملخص الحلقة" : "Episode Overview"}
                             </h2>
                             <p className={cn("text-xs leading-relaxed", mutedText)}>
@@ -1019,7 +1019,7 @@ export function NativeAppShellClient() {
 
                           {activeLesson.chapters.length > 0 && (
                             <div className="space-y-1.5">
-                              <h2 className={cn("text-xs font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                              <h2 className={cn("text-xs font-black", isDark ? "text-white" : "text-[#0B1526]")}>
                                 {isAr
                                   ? "فصول الحلقة (اضغط للانتقال داخل الفيديو)"
                                   : "Interactive Chapters (Tap to jump)"}
@@ -1041,7 +1041,7 @@ export function NativeAppShellClient() {
                                     dir="ltr"
                                     className={cn(
                                       "shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold",
-                                      isDark ? "bg-[#04122B] text-[#60A5FA]" : "bg-[#EEF4FC] text-[#071F49]"
+                                      isDark ? "bg-[#060D1A] text-[#60A5FA]" : "bg-[#EEF4FC] text-[#0B1526]"
                                     )}
                                   >
                                     {ch.time}
@@ -1055,7 +1055,7 @@ export function NativeAppShellClient() {
 
                           {activeLesson.setupChecklist.length > 0 && (
                             <div className="space-y-1.5">
-                              <h2 className={cn("text-xs font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                              <h2 className={cn("text-xs font-black", isDark ? "text-white" : "text-[#0B1526]")}>
                                 {isAr ? "خطوات التطبيق وتحدي الحلقة" : "Action Checklist"}
                               </h2>
                               {activeLesson.setupChecklist.map((step, idx) => (
@@ -1217,7 +1217,7 @@ export function NativeAppShellClient() {
                             setActiveTab("courses");
                           }
                         }}
-                        className="ae-btn-primary inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-2xl px-4 py-2.5 text-xs font-black text-[#071F49] shadow-[0_10px_24px_rgba(0,0,0,0.4)] transition active:scale-[0.98]"
+                        className="ae-btn-primary inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-2xl px-4 py-2.5 text-xs font-black text-[#0B1526] shadow-[0_10px_24px_rgba(0,0,0,0.4)] transition active:scale-[0.98]"
                         style={{
                           background: "linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%)",
                         }}
@@ -1230,7 +1230,7 @@ export function NativeAppShellClient() {
 
                   {/* Quick Access 4 Circular Icons */}
                   <div>
-                    <h2 className={cn("mb-3 text-sm font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                    <h2 className={cn("mb-3 text-sm font-black", isDark ? "text-white" : "text-[#0B1526]")}>
                       {isAr ? "وصول سريع" : "Quick Access"}
                     </h2>
                     <div className="grid grid-cols-4 gap-2.5 text-center">
@@ -1269,7 +1269,7 @@ export function NativeAppShellClient() {
                   {/* Featured Courses — ALL Courses Displayed with Filter Pills */}
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <h2 className={cn("text-sm font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                      <h2 className={cn("text-sm font-black", isDark ? "text-white" : "text-[#0B1526]")}>
                         {isAr
                           ? `أبرز الكورسات (${courses.length})`
                           : `All Featured Courses (${courses.length})`}
@@ -1291,8 +1291,8 @@ export function NativeAppShellClient() {
                           "shrink-0 cursor-pointer rounded-full border px-3 py-1.5 text-[11px] font-bold transition",
                           homeCategory === "all"
                             ? isDark
-                              ? "border-white bg-white text-[#071F49]"
-                              : "border-[#071F49] bg-[#071F49] text-white"
+                              ? "border-white bg-white text-[#0B1526]"
+                              : "border-[#0B1526] bg-[#0B1526] text-white"
                             : cardBg
                         )}
                       >
@@ -1309,8 +1309,8 @@ export function NativeAppShellClient() {
                               "shrink-0 cursor-pointer rounded-full border px-3 py-1.5 text-[11px] font-bold transition",
                               homeCategory === cat.id
                                 ? isDark
-                                  ? "border-white bg-white text-[#071F49]"
-                                  : "border-[#071F49] bg-[#071F49] text-white"
+                                  ? "border-white bg-white text-[#0B1526]"
+                                  : "border-[#0B1526] bg-[#0B1526] text-white"
                                 : cardBg
                             )}
                           >
@@ -1374,7 +1374,7 @@ export function NativeAppShellClient() {
                   </div>
 
                   {/* Home Screen Widget Preview Card */}
-                  <div className="rounded-3xl border border-[#C8D4E6]/30 bg-[#0A2858] p-4 text-white">
+                  <div className="rounded-3xl border border-[#C8D4E6]/30 bg-[#0F1D34] p-4 text-white">
                     <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#C8D4E6]">
                       {NATIVE_WIDGET_CARDS[0].platform}
                     </p>
@@ -1397,7 +1397,7 @@ export function NativeAppShellClient() {
                               ""
                           )
                         }
-                        className="shrink-0 cursor-pointer rounded-xl bg-white px-3 py-2 text-[11px] font-bold text-[#071F49]"
+                        className="shrink-0 cursor-pointer rounded-xl bg-white px-3 py-2 text-[11px] font-bold text-[#0B1526]"
                       >
                         {copiedId === "daily-widget" ? (isAr ? "تم ✓" : "Copied ✓") : isAr ? "نسخ" : "Copy"}
                       </button>
@@ -1409,7 +1409,7 @@ export function NativeAppShellClient() {
               {/* TAB 2: COURSES & VIDEO HUB (Royal Navy Curved Header matching Reference 1 & 2) */}
               {activeTab === "courses" && (
                 <div>
-                  <div className="rounded-b-[32px] bg-[#071F49] px-4 pb-6 pt-4 text-white shadow-lg">
+                  <div className="rounded-b-[32px] bg-[#0B1526] px-4 pb-6 pt-4 text-white shadow-lg">
                     <p className="text-[11px] font-semibold text-[#C8D4E6]">
                       {isAr
                         ? `أكاديمية الفيديوهات · ${courses.length} كورساً`
@@ -1443,8 +1443,8 @@ export function NativeAppShellClient() {
                           "shrink-0 cursor-pointer rounded-full border px-3.5 py-1.5 text-[11px] font-bold transition",
                           courseCategory === "all"
                             ? isDark
-                              ? "border-white bg-white text-[#071F49]"
-                              : "border-[#071F49] bg-[#071F49] text-white"
+                              ? "border-white bg-white text-[#0B1526]"
+                              : "border-[#0B1526] bg-[#0B1526] text-white"
                             : cardBg
                         )}
                       >
@@ -1459,8 +1459,8 @@ export function NativeAppShellClient() {
                             "shrink-0 cursor-pointer rounded-full border px-3.5 py-1.5 text-[11px] font-bold transition",
                             courseCategory === cat.id
                               ? isDark
-                                ? "border-white bg-white text-[#071F49]"
-                                : "border-[#071F49] bg-[#071F49] text-white"
+                                ? "border-white bg-white text-[#0B1526]"
+                                : "border-[#0B1526] bg-[#0B1526] text-white"
                               : cardBg
                           )}
                         >
@@ -1532,7 +1532,7 @@ export function NativeAppShellClient() {
                     <p className={cn("text-[11px] font-bold uppercase tracking-[0.14em]", mutedText)}>
                       {isAr ? "خزنة التطبيق" : "NATIVE VAULT"}
                     </p>
-                    <h1 className={cn("mt-1 text-2xl font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                    <h1 className={cn("mt-1 text-2xl font-black", isDark ? "text-white" : "text-[#0B1526]")}>
                       {isAr ? "البرومبتات والأدوات المجانية" : "Prompt Vault & $0 Tools"}
                     </h1>
                   </div>
@@ -1566,7 +1566,7 @@ export function NativeAppShellClient() {
                               onClick={() => handleCopy(item.id, item.promptText)}
                               className={cn(
                                 "shrink-0 cursor-pointer rounded-xl px-3 py-1.5 text-[10px] font-bold",
-                                isDark ? "bg-white text-[#071F49]" : "bg-[#071F49] text-white"
+                                isDark ? "bg-white text-[#0B1526]" : "bg-[#0B1526] text-white"
                               )}
                             >
                               {copied ? (isAr ? "تم النسخ ✓" : "Copied ✓") : isAr ? "نسخ" : "Copy"}
@@ -1576,7 +1576,7 @@ export function NativeAppShellClient() {
                             dir="auto"
                             className={cn(
                               "max-h-28 overflow-auto rounded-xl p-2.5 font-mono text-[10px] leading-relaxed whitespace-pre-wrap",
-                              isDark ? "bg-[#04122B] text-[#DCE6F4]" : "bg-[#F7F9FC] text-[#17243A]"
+                              isDark ? "bg-[#060D1A] text-[#DCE6F4]" : "bg-[#F7F9FC] text-[#17243A]"
                             )}
                           >
                             {item.promptText}
@@ -1587,7 +1587,7 @@ export function NativeAppShellClient() {
                   </div>
 
                   <div className="space-y-2.5">
-                    <h2 className={cn("text-sm font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                    <h2 className={cn("text-sm font-black", isDark ? "text-white" : "text-[#0B1526]")}>
                       {isAr ? "رادار الأدوات المجانية ($0)" : "Free Tool Radar ($0)"}
                     </h2>
                     <div className="grid grid-cols-2 gap-2.5">
@@ -1620,7 +1620,7 @@ export function NativeAppShellClient() {
                     <p className={cn("text-[11px] font-bold uppercase tracking-[0.14em]", mutedText)}>
                       {isAr ? "منظومة التوسّع" : "EXPANSION MODULES"}
                     </p>
-                    <h1 className={cn("mt-1 text-2xl font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                    <h1 className={cn("mt-1 text-2xl font-black", isDark ? "text-white" : "text-[#0B1526]")}>
                       {isAr ? "المتاجر والخدمات الرقمية" : "Stores & Executive Services"}
                     </h1>
                   </div>
@@ -1661,7 +1661,7 @@ export function NativeAppShellClient() {
                           onClick={() => openWebOrExternal(mod.href)}
                           className={cn("flex h-full cursor-pointer flex-col justify-between rounded-2xl border p-4 text-start", cardBg)}
                         >
-                          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#071F49] text-white">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1526] text-white">
                             <Icon className="h-5 w-5" />
                           </div>
                           <div className="mt-4">
@@ -1676,7 +1676,7 @@ export function NativeAppShellClient() {
                   <button
                     type="button"
                     onClick={() => openWebOrExternal(WHATSAPP_URL)}
-                    className="flex w-full cursor-pointer items-center justify-between rounded-2xl border border-[#C8D4E6]/25 bg-[#071F49] px-5 py-4 text-start text-white"
+                    className="flex w-full cursor-pointer items-center justify-between rounded-2xl border border-[#C8D4E6]/25 bg-[#0B1526] px-5 py-4 text-start text-white"
                   >
                     <div>
                       <p className="text-sm font-black">
@@ -1717,7 +1717,7 @@ export function NativeAppShellClient() {
               {activeTab === "account" && (
                 <div className="space-y-4 px-4 pt-2">
                   <div>
-                    <h1 className={cn("text-2xl font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                    <h1 className={cn("text-2xl font-black", isDark ? "text-white" : "text-[#0B1526]")}>
                       {isAr ? "حسابي وإعدادات التطبيق" : "Profile & App Settings"}
                     </h1>
                     <p className={cn("text-xs", mutedText)}>
@@ -1737,7 +1737,7 @@ export function NativeAppShellClient() {
                       <div className="space-y-3">
                         <div className="flex items-center justify-between gap-3">
                           <div className="flex min-w-0 items-center gap-3">
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#071F49] text-white border border-[#C8D4E6]/25">
+                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#0B1526] text-white border border-[#C8D4E6]/25">
                               <User className="h-5 w-5 text-[#60A5FA]" />
                             </div>
                             <div className="min-w-0">
@@ -1758,7 +1758,7 @@ export function NativeAppShellClient() {
                           <button
                             type="button"
                             onClick={() => openWebOrExternal("/admin/courses")}
-                            className="ae-btn-primary flex w-full cursor-pointer items-center justify-between rounded-xl bg-[#071F49] px-4 py-3 text-xs font-black text-white"
+                            className="ae-btn-primary flex w-full cursor-pointer items-center justify-between rounded-xl bg-[#0B1526] px-4 py-3 text-xs font-black text-white"
                           >
                             <span className="inline-flex items-center gap-2">
                               <Upload className="h-4 w-4" />
@@ -1776,7 +1776,7 @@ export function NativeAppShellClient() {
                           }}
                           className={cn(
                             "flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold",
-                            isDark ? "border-[#C8D4E6]/30 text-white" : "border-[#C8D4E6] text-[#071F49]"
+                            isDark ? "border-[#C8D4E6]/30 text-white" : "border-[#C8D4E6] text-[#0B1526]"
                           )}
                         >
                           <LogOut className="h-3.5 w-3.5" />
@@ -1805,7 +1805,7 @@ export function NativeAppShellClient() {
                     ) : (
                       <div className="space-y-3.5">
                         <div className="flex items-start gap-3">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#C8D4E6]/25 bg-[#071F49] text-[#60A5FA]">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#C8D4E6]/25 bg-[#0B1526] text-[#60A5FA]">
                             <User className="h-5 w-5" />
                           </div>
                           <div className="min-w-0">
@@ -1824,7 +1824,7 @@ export function NativeAppShellClient() {
                           <button
                             type="button"
                             onClick={() => openAuthSheet("login")}
-                            className="ae-btn-primary min-h-11 w-full cursor-pointer rounded-xl bg-[#071F49] px-3 py-2.5 text-xs font-black text-white transition"
+                            className="ae-btn-primary min-h-11 w-full cursor-pointer rounded-xl bg-[#0B1526] px-3 py-2.5 text-xs font-black text-white transition"
                           >
                             {isAr ? "تسجيل الدخول" : "Sign In"}
                           </button>
@@ -1833,7 +1833,7 @@ export function NativeAppShellClient() {
                             onClick={() => openAuthSheet("register")}
                             className={cn(
                               "min-h-11 w-full cursor-pointer rounded-xl border px-3 py-2.5 text-xs font-black transition",
-                              isDark ? "border-[#C8D4E6]/35 bg-[#04122B] text-white" : "border-[#C8D4E6] bg-[#F7F9FC] text-[#071F49]"
+                              isDark ? "border-[#C8D4E6]/35 bg-[#060D1A] text-white" : "border-[#C8D4E6] bg-[#F7F9FC] text-[#0B1526]"
                             )}
                           >
                             {isAr ? "حساب جديد" : "Create Account"}
@@ -1851,7 +1851,7 @@ export function NativeAppShellClient() {
                       className="flex w-full cursor-pointer items-center justify-between px-4 py-3.5 text-xs font-bold"
                     >
                       <span className="flex items-center gap-2.5">
-                        {isDark ? <Sun className="h-4 w-4 text-[#60A5FA]" /> : <Moon className="h-4 w-4 text-[#071F49]" />}
+                        {isDark ? <Sun className="h-4 w-4 text-[#60A5FA]" /> : <Moon className="h-4 w-4 text-[#0B1526]" />}
                         {isAr ? "المظهر الداكن / الفاتح" : "Appearance (Dark / Light)"}
                       </span>
                       <span className={mutedText}>{isDark ? (isAr ? "داكن" : "Dark") : (isAr ? "فاتح" : "Light")}</span>
@@ -1925,7 +1925,7 @@ export function NativeAppShellClient() {
           className={cn(
             "fixed bottom-0 left-1/2 z-40 w-full -translate-x-1/2 border-t backdrop-blur-xl transition-colors md:max-w-[460px]",
             isDark
-              ? "border-[#C8D4E6]/15 bg-[#04122B]/96"
+              ? "border-[#C8D4E6]/15 bg-[#060D1A]/96"
               : "border-[#DCE4F0] bg-white/96"
           )}
           style={{ paddingBottom: "max(env(safe-area-inset-bottom), 10px)" }}
@@ -1947,8 +1947,8 @@ export function NativeAppShellClient() {
                     "flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-2 text-[11px] font-bold transition-all",
                     active
                       ? isDark
-                        ? "bg-white px-3.5 text-[#071F49]"
-                        : "bg-[#071F49] px-3.5 text-white"
+                        ? "bg-white px-3.5 text-[#0B1526]"
+                        : "bg-[#0B1526] px-3.5 text-white"
                       : isDark
                         ? "text-[#C8D4E6]"
                         : "text-[#4A6284]"
@@ -1976,7 +1976,7 @@ export function NativeAppShellClient() {
         {/* Notifications Sheet */}
         {notificationsOpen && (
           <div
-            className="fixed inset-0 z-50 flex items-end justify-center bg-[#04122B]/60 p-3 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-end justify-center bg-[#060D1A]/60 p-3 backdrop-blur-xs"
             onClick={() => setNotificationsOpen(false)}
           >
             <div
@@ -1994,7 +1994,7 @@ export function NativeAppShellClient() {
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <div className={cn("rounded-2xl border p-3.5 text-xs space-y-1", isDark ? "border-[#C8D4E6]/20 bg-[#04122B]" : "border-[#DCE4F0] bg-[#F7F9FC]")}>
+              <div className={cn("rounded-2xl border p-3.5 text-xs space-y-1", isDark ? "border-[#C8D4E6]/20 bg-[#060D1A]" : "border-[#DCE4F0] bg-[#F7F9FC]")}>
                 <p className="font-bold">{isAr ? "أهلاً بك في تطبيق أحمد الجارحي" : "Welcome to Ahmed Elgarhy App"}</p>
                 <p className={mutedText}>
                   {isAr
@@ -2009,7 +2009,7 @@ export function NativeAppShellClient() {
         {/* Delete Account Confirmation Modal (Apple App Store & Google Play Mandatory) */}
         {deleteSheetOpen && user && (
           <div
-            className="fixed inset-0 z-50 flex items-end justify-center bg-[#04122B]/65 p-3 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-end justify-center bg-[#060D1A]/65 p-3 backdrop-blur-xs"
             onClick={() => !deleteBusy && setDeleteSheetOpen(false)}
           >
             <form
@@ -2051,8 +2051,8 @@ export function NativeAppShellClient() {
                   className={cn(
                     "w-full rounded-xl border px-3.5 py-2.5 text-xs outline-none",
                     isDark
-                      ? "border-[#C8D4E6]/25 bg-[#04122B] text-white placeholder:text-[#C8D4E6]/50"
-                      : "border-[#DCE4F0] bg-[#F7F9FC] text-[#071F49]"
+                      ? "border-[#C8D4E6]/25 bg-[#060D1A] text-white placeholder:text-[#C8D4E6]/50"
+                      : "border-[#DCE4F0] bg-[#F7F9FC] text-[#0B1526]"
                   )}
                 />
               </div>
@@ -2070,7 +2070,7 @@ export function NativeAppShellClient() {
                   onClick={() => setDeleteSheetOpen(false)}
                   className={cn(
                     "min-h-11 cursor-pointer rounded-xl border px-3 py-2.5 text-xs font-bold",
-                    isDark ? "border-[#C8D4E6]/30 text-white" : "border-[#DCE4F0] text-[#071F49]"
+                    isDark ? "border-[#C8D4E6]/30 text-white" : "border-[#DCE4F0] text-[#0B1526]"
                   )}
                 >
                   {isAr ? "إلغاء" : "Cancel"}
