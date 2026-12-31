@@ -75,7 +75,8 @@ type AppTab = "home" | "courses" | "prompts" | "ecosystem" | "account";
 const APP_DONE_KEY = "ae_native_app_done_v1";
 const APP_BM_KEY = "ae_native_app_bm_v1";
 const APP_LAST_COURSE_KEY = "ae_native_app_last_course_v1";
-const WHATSAPP_URL = "https://wa.me/mr.elgarhy";
+const WHATSAPP_URL = "https://wa.me/mrelgarhy";
+const FACEBOOK_URL = "https://www.facebook.com/Dr.Ahmed.Elgarhy";
 
 async function tapHaptic() {
   try {
@@ -1673,21 +1674,39 @@ export function NativeAppShellClient() {
                     })}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => openWebOrExternal(WHATSAPP_URL)}
-                    className="flex w-full cursor-pointer items-center justify-between rounded-2xl border border-[#C8D4E6]/25 bg-[#0B1526] px-5 py-4 text-start text-white"
-                  >
-                    <div>
-                      <p className="text-sm font-black">
-                        {isAr ? "تواصل مباشر عبر واتساب" : "Direct WhatsApp Consultation"}
-                      </p>
-                      <p className="text-[11px] text-[#C8D4E6]">
-                        {isAr ? "للمتاجر، الحملات الإعلانية، والتطبيقات" : "Stores, paid ads & app builds"}
-                      </p>
-                    </div>
-                    <ArrowUpRight className="h-5 w-5 text-[#C8D4E6]" />
-                  </button>
+                  <div className="space-y-2.5">
+                    <button
+                      type="button"
+                      onClick={() => openWebOrExternal(FACEBOOK_URL)}
+                      className="flex w-full cursor-pointer items-center justify-between rounded-2xl border border-[#C8D4E6]/25 bg-[#0B1526] px-5 py-4 text-start text-white"
+                    >
+                      <div>
+                        <p className="text-sm font-black">
+                          {isAr ? "تواصل مباشر عبر فيسبوك" : "Direct Facebook Page"}
+                        </p>
+                        <p dir="ltr" className="text-[11px] font-semibold text-[#C8D4E6]">
+                          @Dr.Ahmed.Elgarhy
+                        </p>
+                      </div>
+                      <ArrowUpRight className="h-5 w-5 text-[#C8D4E6]" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => openWebOrExternal(WHATSAPP_URL)}
+                      className="flex w-full cursor-pointer items-center justify-between rounded-2xl border border-[#C8D4E6]/25 bg-[#0B1526] px-5 py-4 text-start text-white"
+                    >
+                      <div>
+                        <p className="text-sm font-black">
+                          {isAr ? "تواصل مباشر عبر واتساب" : "Direct WhatsApp Consultation"}
+                        </p>
+                        <p dir="ltr" className="text-[11px] font-semibold text-[#C8D4E6]">
+                          @mrelgarhy
+                        </p>
+                      </div>
+                      <ArrowUpRight className="h-5 w-5 text-[#C8D4E6]" />
+                    </button>
+                  </div>
 
                   <button
                     type="button"

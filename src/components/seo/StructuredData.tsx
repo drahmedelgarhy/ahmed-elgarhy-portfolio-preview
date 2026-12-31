@@ -66,12 +66,12 @@ export function PersonStructuredData() {
         },
         knowsLanguage: ["ar", "en"],
         sameAs: [
-          "https://www.facebook.com/dr.ahmed.elgarhy",
+          "https://www.facebook.com/Dr.Ahmed.Elgarhy",
           "https://www.instagram.com/dr.ahmed.elgarhy",
           "https://www.youtube.com/@ahmedelgarhy",
           "https://t.me/ahmedelgarhyone",
           "https://www.snapchat.com/add/mr.elgarhy",
-          "https://wa.me/mr.elgarhy",
+          "https://wa.me/mrelgarhy",
         ],
       },
       {

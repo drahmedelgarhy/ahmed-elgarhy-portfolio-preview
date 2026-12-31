@@ -49,7 +49,8 @@ import { cn } from "@/lib/utils";
 
 type PreviewMode = "web" | "app_free" | "vip";
 
-const WHATSAPP_URL = "https://wa.me/mr.elgarhy";
+const WHATSAPP_URL = "https://wa.me/mrelgarhy";
+const FACEBOOK_URL = "https://www.facebook.com/Dr.Ahmed.Elgarhy";
 
 function isLessonUnlocked(access: CourseAccessTier, mode: PreviewMode): boolean {
   if (access === "web_free") return true;
@@ -1082,22 +1083,33 @@ export function CourseDetailClient({
                 </span>
               </p>
             </div>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackWhatsAppClick({
-                  source: `course_${course.slug}`,
-                  serviceSlug: `course-${course.slug}`,
-                  label: "course_detail_whatsapp",
-                })
-              }
-              className="inline-flex items-center gap-2 rounded-xl border border-[#C8D4E6] bg-[#F7F9FC] px-4 py-2.5 text-xs font-bold text-[#071F49] transition hover:border-[#071F49]"
-            >
-              <span>{isAr ? "تواصل مباشر عبر واتساب" : "Direct WhatsApp"}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#C8D4E6] bg-[#F7F9FC] px-4 py-2.5 text-xs font-bold text-[#071F49] transition hover:border-[#071F49]"
+              >
+                <span>{isAr ? "فيسبوك: @Dr.Ahmed.Elgarhy" : "Facebook: @Dr.Ahmed.Elgarhy"}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsAppClick({
+                    source: `course_${course.slug}`,
+                    serviceSlug: `course-${course.slug}`,
+                    label: "course_detail_whatsapp",
+                  })
+                }
+                className="inline-flex items-center gap-2 rounded-xl border border-[#C8D4E6] bg-[#F7F9FC] px-4 py-2.5 text-xs font-bold text-[#071F49] transition hover:border-[#071F49]"
+              >
+                <span>{isAr ? "واتساب: @mrelgarhy" : "WhatsApp: @mrelgarhy"}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
 
           <div className="lg:col-span-7">

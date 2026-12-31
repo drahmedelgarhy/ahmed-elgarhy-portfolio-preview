@@ -1028,13 +1028,13 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   accentColor: "#6682AA",
   contactEmail: "",
   contactPhone: "",
-  whatsappUrl: "https://wa.me/mr.elgarhy",
+  whatsappUrl: "https://wa.me/mrelgarhy",
   location: {
     ar: "متاح للتعاون الإقليمي والدولي",
     en: "Available for Regional & Global Collaboration",
   },
   socialLinks: {
-    facebook: "https://www.facebook.com/dr.ahmed.elgarhy",
+    facebook: "https://www.facebook.com/Dr.Ahmed.Elgarhy",
     instagram: "https://www.instagram.com/dr.ahmed.elgarhy",
     youtube: "https://www.youtube.com/@ahmedelgarhy",
     telegram: "https://t.me/ahmedelgarhyone",

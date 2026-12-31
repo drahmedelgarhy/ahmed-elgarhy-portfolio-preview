@@ -158,7 +158,7 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
             </Button>
           </Link>
           <a
-            href={`https://wa.me/mr.elgarhy?text=${encodeURIComponent(
+            href={`https://wa.me/mrelgarhy?text=${encodeURIComponent(
               initialFlagship?.whatsappPrefill ||
                 (locale === "ar"
                   ? `مرحبًا أستاذ أحمد، أرغب في تنفيذ مشروع مشابه لـ ${tText(project.title)}`

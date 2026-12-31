@@ -96,9 +96,9 @@ function extractHandle(url: string): string {
 export function getSocialChannelsFromSettings(settings: SiteSettings): SocialChannelItem[] {
   const ordered: Array<[SocialPlatformKey, string | undefined]> = [
     ["facebook", settings.socialLinks?.facebook],
+    ["whatsapp", settings.whatsappUrl],
     ["instagram", settings.socialLinks?.instagram],
     ["youtube", settings.socialLinks?.youtube],
-    ["whatsapp", settings.whatsappUrl],
     ["telegram", settings.socialLinks?.telegram],
     ["snapchat", settings.socialLinks?.snapchat],
     ["linkedin", settings.socialLinks?.linkedin],
@@ -109,8 +109,13 @@ export function getSocialChannelsFromSettings(settings: SiteSettings): SocialCha
 
   const items: SocialChannelItem[] = [];
   for (const [key, rawUrl] of ordered) {
-    const url = rawUrl?.trim();
+    let url = rawUrl?.trim();
     if (!url) continue;
+    if (key === "whatsapp") {
+      url = url.replace(/wa\.me\/mr\.elgarhy/i, "wa.me/mrelgarhy");
+    } else if (key === "facebook") {
+      url = url.replace(/facebook\.com\/dr\.ahmed\.elgarhy/i, "facebook.com/Dr.Ahmed.Elgarhy");
+    }
     const meta = PLATFORM_META[key];
     items.push({
       key,

@@ -105,7 +105,7 @@ export function ServiceSeoLandingClient({
     if (attribution) {
       textParts.push(attribution);
     }
-    return `https://wa.me/mr.elgarhy?text=${encodeURIComponent(textParts.join("\n"))}`;
+    return `https://wa.me/mrelgarhy?text=${encodeURIComponent(textParts.join("\n"))}`;
   };
 
   const scrollToFormWithPackage = (packageName?: string) => {

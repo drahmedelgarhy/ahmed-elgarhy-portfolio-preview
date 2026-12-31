@@ -49,7 +49,7 @@ export function FlagshipPortfolioShowcase({
           ? flagship.sector[locale]
           : dict.projectCategories[project.category] || project.category;
 
-        const whatsappHref = `https://wa.me/mr.elgarhy?text=${encodeURIComponent(
+        const whatsappHref = `https://wa.me/mrelgarhy?text=${encodeURIComponent(
           flagship?.whatsappPrefill ||
             (isAr
               ? `مرحبًا أستاذ أحمد، أرغب في طلب مشروع مشابه لـ ${title}`
