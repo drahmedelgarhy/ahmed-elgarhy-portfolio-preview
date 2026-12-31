@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   Calendar,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Home,
   MapPin,
@@ -1104,17 +1105,22 @@ export function ClinicDemoClient() {
                   placeholder="رقم الهاتف / واتساب *"
                   className={`w-full rounded-2xl border px-4 py-3 text-xs font-medium outline-none focus:border-[#007A78] sm:text-sm ${tileSurface}`}
                 />
-                <select
-                  value={selectedService}
-                  onChange={(e) => setSelectedService(e.target.value)}
-                  className={`w-full rounded-2xl border px-4 py-3 text-xs font-medium outline-none focus:border-[#007A78] sm:text-sm ${tileSurface}`}
-                >
-                  {SERVICES.map((s) => (
-                    <option key={s.id} value={s.title}>
-                      {s.title}
-                    </option>
-                  ))}
-                </select>
+                <div className="relative">
+                  <select
+                    value={selectedService}
+                    onChange={(e) => setSelectedService(e.target.value)}
+                    className={`w-full cursor-pointer appearance-none rounded-2xl border py-3 pl-10 pr-4 text-xs font-medium outline-none focus:border-[#007A78] sm:text-sm ${tileSurface}`}
+                  >
+                    {SERVICES.map((s) => (
+                      <option key={s.id} value={s.title}>
+                        {s.title}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    className={`pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 ${muted}`}
+                  />
+                </div>
               </div>
 
               <button
