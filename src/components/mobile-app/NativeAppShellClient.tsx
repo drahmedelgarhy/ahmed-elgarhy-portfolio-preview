@@ -103,6 +103,8 @@ export function NativeAppShellClient() {
   const [isNative, setIsNative] = useState(false);
   const [selectedCourseSlug, setSelectedCourseSlug] = useState<string | null>(null);
   const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null);
+  const [courseInnerTab, setCourseInnerTab] = useState<"episodes" | "prompts" | "overview">("episodes");
+  const videoRef = React.useRef<HTMLVideoElement | null>(null);
   const [lastCourseSlug, setLastCourseSlug] = useState<string>(COURSES_CATALOG[0].slug);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
   const [bookmarkedSlugs, setBookmarkedSlugs] = useState<string[]>([]);
@@ -315,12 +317,39 @@ export function NativeAppShellClient() {
     if (!course) return;
     setSelectedCourseSlug(slug);
     setSelectedLessonId(course.lessons[0]?.id || null);
+    setCourseInnerTab("episodes");
     setLastCourseSlug(slug);
     try {
       window.localStorage.setItem(APP_LAST_COURSE_KEY, slug);
     } catch {
       // Ignore storage error
     }
+  };
+
+  const seekVideoTo = (timeStr: string) => {
+    const parts = timeStr.split(":").map((n) => parseInt(n, 10));
+    if (parts.some((n) => Number.isNaN(n))) return;
+    const secs =
+      parts.length === 3
+        ? parts[0] * 3600 + parts[1] * 60 + parts[2]
+        : parts.length === 2
+          ? parts[0] * 60 + parts[1]
+          : parts[0];
+    if (videoRef.current) {
+      videoRef.current.currentTime = secs;
+      videoRef.current.play().catch(() => undefined);
+    }
+  };
+
+  const getLessonPoster = (lesson: CourseLesson): string | undefined => {
+    if (
+      lesson.videoUrl &&
+      lesson.videoUrl.startsWith("https://media.ahmedelgarhy.com/") &&
+      /\/ep\d+\.mp4$/i.test(lesson.videoUrl)
+    ) {
+      return lesson.videoUrl.replace(/\.mp4$/i, "-poster.jpg");
+    }
+    return undefined;
   };
 
   const toggleLessonDone = (lessonId: string) => {
@@ -537,367 +566,515 @@ export function NativeAppShellClient() {
           {/* FULL-SCREEN COURSE VIDEO PLAYER VIEW */}
           {selectedCourse && activeLesson ? (
             <div className="min-h-full">
-              {/* Safe-Area Top Cap for Fullscreen Player */}
-              <div
-                className="w-full bg-[#04122B]"
-                style={{ paddingTop: "max(env(safe-area-inset-top), 0px)" }}
-              />
-              {/* Top Cinema Video Stage */}
-              <div className="relative aspect-video w-full overflow-hidden bg-[#04122B] text-white">
-                {activeLesson.videoUrl ? (
-                  <div className="relative h-full w-full bg-[#04122B]">
-                    {isDirectVideoUrl(activeLesson.videoUrl) ? (
-                      <video
-                        key={activeLesson.videoUrl}
-                        src={activeLesson.videoUrl}
-                        poster={
-                          activeLesson.videoUrl.startsWith("https://media.ahmedelgarhy.com/") && /\/ep\d+\.mp4$/i.test(activeLesson.videoUrl)
-                            ? activeLesson.videoUrl.replace(/\.mp4$/i, "-poster.jpg")
-                            : undefined
-                        }
-                        controls
-                        playsInline
-                        preload="metadata"
-                        className="h-full w-full bg-[#04122B] object-contain"
-                      />
-                    ) : (
-                      <iframe
-                        src={normalizeCourseVideoUrl(activeLesson.videoUrl)}
-                        title={isAr ? activeLesson.title.ar : activeLesson.title.en}
-                        className="h-full w-full"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      />
-                    )}
-                    <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedCourseSlug(null)}
-                        aria-label={isAr ? "رجوع" : "Back"}
-                        className="pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#04122B]/75 backdrop-blur-md"
-                      >
-                        <BackIcon className="h-5 w-5 text-white" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => toggleCourseBookmark(selectedCourse.slug)}
-                        aria-label={isAr ? "حفظ" : "Bookmark"}
-                        className="pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#04122B]/75 backdrop-blur-md"
-                      >
-                        <Bookmark
-                          className={cn(
-                            "h-4 w-4",
-                            bookmarkedSlugs.includes(selectedCourse.slug)
-                              ? "fill-white text-white"
-                              : "text-white"
-                          )}
-                        />
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="flex h-full flex-col justify-between p-4">
-                    <div className="flex items-center justify-between">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedCourseSlug(null)}
-                        aria-label={isAr ? "رجوع" : "Back"}
-                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/15 backdrop-blur-md"
-                      >
-                        <BackIcon className="h-5 w-5 text-white" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => toggleCourseBookmark(selectedCourse.slug)}
-                        aria-label={isAr ? "حفظ" : "Bookmark"}
-                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/15 backdrop-blur-md"
-                      >
-                        <Bookmark
-                          className={cn(
-                            "h-4 w-4",
-                            bookmarkedSlugs.includes(selectedCourse.slug)
-                              ? "fill-white text-white"
-                              : "text-white"
-                          )}
-                        />
-                      </button>
-                    </div>
+              {/* Sticky Top Cinema Video Stage (stays pinned while scrolling episodes/prompts) */}
+              {(() => {
+                const lessonsList = selectedCourse.lessons;
+                const activeIdx = Math.max(
+                  0,
+                  lessonsList.findIndex((l) => l.id === activeLesson.id)
+                );
+                const prevLesson = activeIdx > 0 ? lessonsList[activeIdx - 1] : null;
+                const nextLesson = activeIdx < lessonsList.length - 1 ? lessonsList[activeIdx + 1] : null;
+                const doneInCourse = lessonsList.filter((l) => completedIds.includes(l.id)).length;
+                const coursePct = lessonsList.length
+                  ? Math.round((doneInCourse / lessonsList.length) * 100)
+                  : 0;
+                const activePoster = getLessonPoster(activeLesson);
 
-                    <div className="flex flex-col items-center justify-center text-center">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#071F49] shadow-xl">
-                        <Play className="ms-0.5 h-6 w-6 fill-current" />
-                      </div>
-                      <p className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#C8D4E6]">
-                        <Radio className="h-3.5 w-3.5" />
-                        {isAr ? "جاهز للبث فور رفع الحلقة" : "Ready for video stream"}
-                      </p>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <div className="h-1 w-full overflow-hidden rounded-full bg-white/25">
-                        <div className="h-full w-1/3 rounded-full bg-[#60A5FA]" />
-                      </div>
-                      <div className="flex justify-between text-[10px] font-mono text-[#C8D4E6]">
-                        <span>{hasRealVideo(activeLesson) ? "00:00" : isAr ? "قريباً" : "Soon"}</span>
-                        <span>
-                          {hasRealVideo(activeLesson)
-                            ? `${activeLesson.durationMinutes}:00`
-                            : isAr
-                              ? "جاري رفع الفيديو"
-                              : "Uploading soon"}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Rounded Detail Sheet */}
-              <div className={cn("-mt-4 rounded-t-3xl px-4 pb-8 pt-5 space-y-5", frameBg)}>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <h1 className={cn("text-lg font-black leading-snug", isDark ? "text-white" : "text-[#071F49]")}>
-                      {isAr ? selectedCourse.title.ar : selectedCourse.title.en}
-                    </h1>
-                    <p className={cn("mt-1 text-xs", mutedText)}>
-                      {selectedCourseMetrics?.isLive
-                        ? `${selectedCourseMetrics.uploadedVideoCount} ${isAr ? "فيديو" : "videos"} · ${isAr ? selectedCourseMetrics.durationLabelAr : selectedCourseMetrics.durationLabelEn}`
-                        : isAr
-                          ? "قريباً · جاري رفع الفيديوهات (المنهج والبرومبتات جاهزة)"
-                          : "Coming Soon · Videos uploading (Prompts ready)"}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => toggleLessonDone(activeLesson.id)}
-                    className={cn(
-                      "shrink-0 cursor-pointer rounded-xl border px-3 py-2 text-[11px] font-bold transition",
-                      completedIds.includes(activeLesson.id)
-                        ? isDark
-                          ? "border-white bg-white text-[#071F49]"
-                          : "border-[#071F49] bg-[#071F49] text-white"
-                        : isDark
-                          ? "border-[#C8D4E6]/40 text-white"
-                          : "border-[#071F49] text-[#071F49]"
-                    )}
-                  >
-                    {completedIds.includes(activeLesson.id)
-                      ? isAr
-                        ? "مكتمل ✓"
-                        : "Done ✓"
-                      : isAr
-                        ? "إكمال الدرس"
-                        : "Mark Done"}
-                  </button>
-                </div>
-
-                {/* 4 Minimalist Feature Squares (inspired by Reference Image 1 & 2) */}
-                <div className="grid grid-cols-4 gap-2">
-                  {[
-                    { icon: Film, label: isAr ? "دروس 4K" : "4K Video" },
-                    { icon: Copy, label: isAr ? "برومبتات" : "Prompts" },
-                    { icon: CheckCircle2, label: isAr ? "تقدم حي" : "Sync" },
-                    { icon: ShieldCheck, label: isAr ? "مجاني" : "Free" },
-                  ].map((f) => {
-                    const Icon = f.icon;
-                    return (
-                      <div
-                        key={f.label}
-                        className={cn(
-                          "flex flex-col items-center gap-1.5 rounded-2xl border p-2.5 text-center",
-                          cardBg
-                        )}
-                      >
-                        <Icon className="h-4 w-4 text-[#60A5FA]" />
-                        <span className="text-[10px] font-bold">{f.label}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* Overview */}
-                <div>
-                  <h2 className={cn("text-sm font-black", isDark ? "text-white" : "text-[#071F49]")}>
-                    {isAr ? "ملخص الدرس" : "Lesson Overview"}
-                  </h2>
-                  <p className={cn("mt-1.5 text-xs leading-relaxed", mutedText)}>
-                    {isAr ? activeLesson.summary.ar : activeLesson.summary.en}
-                  </p>
-                </div>
-
-                {/* Chapters (Timestamps synced to video!) */}
-                {activeLesson.chapters.length > 0 && (
-                  <div className="space-y-2">
-                    <h2 className={cn("text-sm font-black", isDark ? "text-white" : "text-[#071F49]")}>
-                      {isAr ? "محاور وفصول الحلقة" : "Episode Chapters"}
-                    </h2>
-                    <div className="space-y-1.5">
-                      {activeLesson.chapters.map((ch) => (
-                        <div
-                          key={`${activeLesson.id}-${ch.time}`}
-                          className={cn("flex items-start gap-2.5 rounded-xl border px-3 py-2 text-xs", cardBg)}
+                return (
+                  <>
+                    <div
+                      className="sticky top-0 z-30 bg-[#04122B] text-white shadow-[0_12px_32px_-12px_rgba(4,18,43,0.65)]"
+                      style={{ paddingTop: "max(env(safe-area-inset-top), 6px)" }}
+                    >
+                      {/* Clean Top Navigation Bar (never overlaps video controls!) */}
+                      <div className="flex h-11 items-center justify-between gap-2 px-3">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            tapHaptic();
+                            setSelectedCourseSlug(null);
+                          }}
+                          aria-label={isAr ? "رجوع" : "Back"}
+                          className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
                         >
-                          <span
-                            dir="ltr"
+                          <BackIcon className="h-4 w-4" />
+                        </button>
+                        <p className="min-w-0 flex-1 truncate text-center text-xs font-extrabold text-white/95">
+                          {isAr ? selectedCourse.shortTitle.ar : selectedCourse.shortTitle.en}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => toggleCourseBookmark(selectedCourse.slug)}
+                          aria-label={isAr ? "حفظ" : "Bookmark"}
+                          className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+                        >
+                          <Bookmark
                             className={cn(
-                              "shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold",
-                              isDark ? "bg-[#04122B] text-[#60A5FA]" : "bg-[#F7F9FC] text-[#071F49]"
+                              "h-3.5 w-3.5",
+                              bookmarkedSlugs.includes(selectedCourse.slug)
+                                ? "fill-white text-white"
+                                : "text-white"
                             )}
-                          >
-                            {ch.time}
-                          </span>
-                          <span className="leading-snug">{isAr ? ch.label.ar : ch.label.en}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                          />
+                        </button>
+                      </div>
 
-                {/* Setup Checklist & Challenge */}
-                {activeLesson.setupChecklist.length > 0 && (
-                  <div className="space-y-2">
-                    <h2 className={cn("text-sm font-black", isDark ? "text-white" : "text-[#071F49]")}>
-                      {isAr ? "خطوات التطبيق وتحدي الحلقة" : "Setup Checklist & Challenge"}
-                    </h2>
-                    <div className="space-y-1.5">
-                      {activeLesson.setupChecklist.map((step, idx) => (
-                        <div
-                          key={`${activeLesson.id}-chk-${idx}`}
-                          className={cn("flex items-start gap-2.5 rounded-xl border px-3 py-2.5 text-xs", cardBg)}
-                        >
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
-                          <span className="leading-snug">{isAr ? step.ar : step.en}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Free Tools Links */}
-                {activeLesson.tools.length > 0 && (
-                  <div className="space-y-2">
-                    <h2 className={cn("text-sm font-black", isDark ? "text-white" : "text-[#071F49]")}>
-                      {isAr ? `روابط الأدوات المجانية (${activeLesson.tools.length})` : `Free Tool Links (${activeLesson.tools.length})`}
-                    </h2>
-                    <div className="grid grid-cols-2 gap-2">
-                      {activeLesson.tools.map((tool) => (
-                        <a
-                          key={tool.id}
-                          href={tool.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={cn("rounded-xl border p-2.5 transition", cardBg)}
-                        >
-                          <div className="flex items-start justify-between gap-1">
-                            <p className="text-[11px] font-bold leading-snug">{tool.name}</p>
-                            <ExternalLink className="h-3 w-3 shrink-0 opacity-70" />
-                          </div>
-                          <p className={cn("mt-0.5 text-[10px] leading-snug", mutedText)}>
-                            {isAr ? tool.freePlanNote.ar : tool.freePlanNote.en}
-                          </p>
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Syllabus Selector */}
-                <div className="space-y-2">
-                  <h2 className={cn("text-sm font-black", isDark ? "text-white" : "text-[#071F49]")}>
-                    {isAr ? "حلقات الكورس" : "Course Episodes"}
-                  </h2>
-                  {selectedCourse.lessons.map((lesson) => {
-                    const isCurrent = lesson.id === activeLesson.id;
-                    const done = completedIds.includes(lesson.id);
-                    return (
-                      <button
-                        key={lesson.id}
-                        type="button"
-                        onClick={() => {
-                          tapHaptic();
-                          setSelectedLessonId(lesson.id);
-                        }}
-                        className={cn(
-                          "flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border p-3.5 text-start transition",
-                          isCurrent
-                            ? isDark
-                              ? "border-white bg-white text-[#071F49]"
-                              : "border-[#071F49] bg-[#071F49] text-white"
-                            : cardBg
-                        )}
-                      >
-                        <div className="min-w-0">
-                          <p className="truncate text-xs font-bold">
-                            {isAr ? lesson.title.ar : lesson.title.en}
-                          </p>
-                          <p
-                            className={cn(
-                              "mt-0.5 text-[10px] font-semibold",
-                              isCurrent
-                                ? isDark
-                                  ? "text-[#2E4B7C]"
-                                  : "text-[#C8D4E6]"
-                                : mutedText
-                            )}
-                          >
-                            {hasRealVideo(lesson)
-                              ? `${lesson.durationMinutes} ${isAr ? "دقيقة" : "min"} · `
-                              : isAr
-                                ? "قريباً · "
-                                : "Coming Soon · "}
-                            {isAr ? "مجاني داخل التطبيق" : "Free in App"}
-                          </p>
-                        </div>
-                        <span className="shrink-0">
-                          {done ? (
-                            <CheckCircle2 className="h-4 w-4" />
+                      {/* 16:9 Cinema Video Player */}
+                      <div className="relative aspect-video w-full overflow-hidden bg-[#020B1C]">
+                        {activeLesson.videoUrl ? (
+                          isDirectVideoUrl(activeLesson.videoUrl) ? (
+                            <video
+                              ref={videoRef}
+                              key={activeLesson.videoUrl}
+                              src={activeLesson.videoUrl}
+                              poster={activePoster}
+                              controls
+                              playsInline
+                              preload="metadata"
+                              className="h-full w-full bg-[#020B1C] object-contain"
+                            />
                           ) : (
-                            <Play className="h-4 w-4" />
-                          )}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                            <iframe
+                              src={normalizeCourseVideoUrl(activeLesson.videoUrl)}
+                              title={isAr ? activeLesson.title.ar : activeLesson.title.en}
+                              className="h-full w-full"
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                              allowFullScreen
+                            />
+                          )
+                        ) : (
+                          <div className="flex h-full flex-col items-center justify-center gap-2.5 bg-gradient-to-br from-[#071F49] via-[#04122B] to-[#020B1C] px-6 text-center">
+                            <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#C8D4E6]/30 bg-white/10 text-white">
+                              <Clock className="h-5 w-5 text-[#60A5FA]" />
+                            </span>
+                            <p className="text-xs font-black text-white">
+                              {isAr ? "جاري تجهيز ورفع فيديو هذه الحلقة" : "Episode video is being produced"}
+                            </p>
+                            <p className="text-[11px] text-[#C8D4E6]">
+                              {isAr
+                                ? "يمكنك تصفح البرومبتات والأدوات والملخص بالأسفل الآن"
+                                : "Prompts, tools & syllabus are already available below"}
+                            </p>
+                          </div>
+                        )}
+                      </div>
 
-                {/* Lesson Prompts */}
-                {activeLesson.prompts.length > 0 && (
-                  <div className="space-y-2.5">
-                    <h2 className={cn("text-sm font-black", isDark ? "text-white" : "text-[#071F49]")}>
-                      {isAr ? "برومبتات الدرس (نسخ فوري)" : "Episode Prompt Vault"}
-                    </h2>
-                    {activeLesson.prompts.map((p) => {
-                      const copied = copiedId === p.id;
-                      return (
-                        <div key={p.id} className={cn("rounded-2xl border p-3.5 space-y-2", cardBg)}>
-                          <div className="flex items-start justify-between gap-2">
-                            <p className="text-xs font-bold">{isAr ? p.title.ar : p.title.en}</p>
+                      {/* Thin Course Progress Line */}
+                      <div className="h-1 w-full bg-white/10">
+                        <div
+                          className="h-full bg-[#60A5FA] transition-all duration-300"
+                          style={{ width: `${coursePct}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Course Meta + Active Episode Header + Controls */}
+                    <div className={cn("space-y-4 px-4 pb-8 pt-4", frameBg)}>
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={cn(
+                              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-extrabold",
+                              isDark ? "bg-[#0A2858] text-[#60A5FA]" : "bg-[#071F49] text-white"
+                            )}
+                          >
+                            <Film className="h-3 w-3" />
+                            <span>
+                              {isAr
+                                ? `الحلقة ${activeIdx + 1} من ${lessonsList.length}`
+                                : `Episode ${activeIdx + 1} of ${lessonsList.length}`}
+                            </span>
+                          </span>
+                          <span className={cn("text-[11px] font-bold", mutedText)}>
+                            {selectedCourseMetrics?.isLive
+                              ? `${selectedCourseMetrics.uploadedVideoCount} ${isAr ? "فيديو متاح" : "live"} · ${coursePct}% ${isAr ? "مكتمل" : "done"}`
+                              : `${coursePct}% ${isAr ? "مكتمل" : "done"}`}
+                          </span>
+                        </div>
+
+                        <h1 className={cn("text-base font-black leading-snug", isDark ? "text-white" : "text-[#071F49]")}>
+                          {isAr ? activeLesson.title.ar : activeLesson.title.en}
+                        </h1>
+
+                        {/* Quick Action Row: Prev / Next / Mark Done */}
+                        <div className="flex items-center gap-2 pt-0.5">
+                          <button
+                            type="button"
+                            onClick={() => toggleLessonDone(activeLesson.id)}
+                            className={cn(
+                              "inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-[11px] font-extrabold transition",
+                              completedIds.includes(activeLesson.id)
+                                ? isDark
+                                  ? "border-white bg-white text-[#071F49]"
+                                  : "border-[#071F49] bg-[#071F49] text-white"
+                                : cardBg
+                            )}
+                          >
+                            <CheckCircle2 className="h-3.5 w-3.5" />
+                            <span>
+                              {completedIds.includes(activeLesson.id)
+                                ? isAr
+                                  ? "تم إكمال الحلقة"
+                                  : "Completed"
+                                : isAr
+                                  ? "تحديد كمكتمل"
+                                  : "Mark Done"}
+                            </span>
+                          </button>
+
+                          <button
+                            type="button"
+                            disabled={!prevLesson}
+                            onClick={() => {
+                              if (!prevLesson) return;
+                              tapHaptic();
+                              setSelectedLessonId(prevLesson.id);
+                            }}
+                            className={cn(
+                              "inline-flex cursor-pointer items-center gap-1 rounded-xl border px-3 py-2 text-[11px] font-bold transition disabled:opacity-35",
+                              cardBg
+                            )}
+                          >
+                            <span>{isAr ? "السابقة" : "Prev"}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            disabled={!nextLesson}
+                            onClick={() => {
+                              if (!nextLesson) return;
+                              tapHaptic();
+                              setSelectedLessonId(nextLesson.id);
+                            }}
+                            className={cn(
+                              "inline-flex cursor-pointer items-center gap-1 rounded-xl border px-3 py-2 text-[11px] font-bold transition disabled:opacity-35",
+                              cardBg
+                            )}
+                          >
+                            <span>{isAr ? "التالية" : "Next"}</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Clean 3-Tab Segmented Switcher (Episodes FIRST!) */}
+                      <div
+                        className={cn(
+                          "grid grid-cols-3 gap-1 rounded-2xl border p-1",
+                          isDark ? "border-[#C8D4E6]/20 bg-[#04122B]" : "border-[#DCE4F0] bg-[#E8EEF6]"
+                        )}
+                      >
+                        {(
+                          [
+                            {
+                              id: "episodes",
+                              label: isAr ? `الحلقات (${lessonsList.length})` : `Episodes (${lessonsList.length})`,
+                            },
+                            {
+                              id: "prompts",
+                              label: isAr
+                                ? `البرومبتات (${activeLesson.prompts.length})`
+                                : `Prompts (${activeLesson.prompts.length})`,
+                            },
+                            {
+                              id: "overview",
+                              label: isAr ? "الفصول والملخص" : "Chapters",
+                            },
+                          ] as const
+                        ).map((t) => {
+                          const active = courseInnerTab === t.id;
+                          return (
                             <button
+                              key={t.id}
                               type="button"
-                              onClick={() => handleCopy(p.id, p.promptText)}
+                              onClick={() => {
+                                tapHaptic();
+                                setCourseInnerTab(t.id);
+                              }}
                               className={cn(
-                                "shrink-0 cursor-pointer rounded-lg px-2.5 py-1 text-[10px] font-bold",
-                                isDark ? "bg-white text-[#071F49]" : "bg-[#071F49] text-white"
+                                "cursor-pointer rounded-xl px-2 py-2 text-[11px] font-extrabold transition",
+                                active
+                                  ? isDark
+                                    ? "bg-white text-[#071F49] shadow-xs"
+                                    : "bg-[#071F49] text-white shadow-xs"
+                                  : mutedText
                               )}
                             >
-                              {copied ? (isAr ? "تم النسخ ✓" : "Copied ✓") : isAr ? "نسخ" : "Copy"}
+                              {t.label}
                             </button>
-                          </div>
-                          <pre
-                            dir="auto"
-                            className={cn(
-                              "max-h-32 overflow-auto rounded-xl p-2.5 font-mono text-[10px] leading-relaxed whitespace-pre-wrap",
-                              isDark ? "bg-[#04122B] text-[#DCE6F4]" : "bg-[#F7F9FC] text-[#17243A]"
-                            )}
-                          >
-                            {p.promptText}
-                          </pre>
+                          );
+                        })}
+                      </div>
+
+                      {/* TAB 1: STRUCTURED EPISODE PLAYLIST (Thumbnail + Episode # + Status + Duration) */}
+                      {courseInnerTab === "episodes" && (
+                        <div className="space-y-2.5">
+                          {lessonsList.map((lesson, idx) => {
+                            const isCurrent = lesson.id === activeLesson.id;
+                            const done = completedIds.includes(lesson.id);
+                            const live = hasRealVideo(lesson);
+                            const poster = getLessonPoster(lesson);
+                            const num = String(idx + 1).padStart(2, "0");
+
+                            return (
+                              <button
+                                key={lesson.id}
+                                type="button"
+                                onClick={() => {
+                                  tapHaptic();
+                                  setSelectedLessonId(lesson.id);
+                                }}
+                                className={cn(
+                                  "flex w-full cursor-pointer items-center gap-3 rounded-2xl border p-2.5 text-start transition active:scale-[0.99]",
+                                  isCurrent
+                                    ? isDark
+                                      ? "border-[#60A5FA] bg-[#0A2858] ring-1 ring-[#60A5FA]/50"
+                                      : "border-[#071F49] bg-[#EEF4FC] ring-1 ring-[#071F49]/20"
+                                    : cardBg
+                                )}
+                              >
+                                {/* 16:9 Mini Thumbnail / Episode Stage */}
+                                <div className="relative h-[62px] w-[108px] shrink-0 overflow-hidden rounded-xl bg-[#071F49]">
+                                  {poster ? (
+                                    <img
+                                      src={poster}
+                                      alt={isAr ? lesson.title.ar : lesson.title.en}
+                                      className="h-full w-full object-cover"
+                                    />
+                                  ) : (
+                                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0B2D6B] to-[#04122B] text-white">
+                                      <span className="font-mono text-base font-black text-[#60A5FA]">{num}</span>
+                                      <span className="text-[9px] font-bold text-[#C8D4E6]">
+                                        {live ? (isAr ? "فيديو" : "VIDEO") : isAr ? "قريباً" : "SOON"}
+                                      </span>
+                                    </div>
+                                  )}
+                                  {/* Play / Playing / Done Overlay */}
+                                  <div className="absolute inset-0 flex items-center justify-center bg-[#04122B]/30">
+                                    <span
+                                      className={cn(
+                                        "flex h-7 w-7 items-center justify-center rounded-full shadow-md",
+                                        done
+                                          ? "bg-emerald-500 text-white"
+                                          : isCurrent
+                                            ? "bg-[#60A5FA] text-[#04122B]"
+                                            : "bg-white/90 text-[#071F49]"
+                                      )}
+                                    >
+                                      {done ? (
+                                        <Check className="h-3.5 w-3.5" />
+                                      ) : (
+                                        <Play className="ms-0.5 h-3.5 w-3.5 fill-current" />
+                                      )}
+                                    </span>
+                                  </div>
+                                  {/* Duration Pill */}
+                                  <span
+                                    dir="ltr"
+                                    className="absolute bottom-1 end-1 rounded bg-[#04122B]/85 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white"
+                                  >
+                                    {live ? `${lesson.durationMinutes}:00` : isAr ? "قريباً" : "Soon"}
+                                  </span>
+                                </div>
+
+                                {/* Episode Details */}
+                                <div className="min-w-0 flex-1 space-y-1">
+                                  <div className="flex items-center gap-1.5">
+                                    <span
+                                      className={cn(
+                                        "rounded-md px-1.5 py-0.5 font-mono text-[9px] font-black",
+                                        isCurrent
+                                          ? "bg-[#071F49] text-white"
+                                          : isDark
+                                            ? "bg-[#04122B] text-[#60A5FA]"
+                                            : "bg-[#F0F4FA] text-[#071F49]"
+                                      )}
+                                    >
+                                      EP {num}
+                                    </span>
+                                    {isCurrent && (
+                                      <span className="text-[10px] font-extrabold text-[#3B82F6]">
+                                        {isAr ? "● قيد التشغيل" : "● Playing"}
+                                      </span>
+                                    )}
+                                    {!isCurrent && live && (
+                                      <span className="text-[10px] font-bold text-emerald-600">
+                                        {isAr ? "متاح الآن" : "Available"}
+                                      </span>
+                                    )}
+                                  </div>
+
+                                  <p
+                                    className={cn(
+                                      "line-clamp-2 text-xs font-extrabold leading-snug",
+                                      isDark ? "text-white" : "text-[#071F49]"
+                                    )}
+                                  >
+                                    {isAr ? lesson.title.ar : lesson.title.en}
+                                  </p>
+
+                                  <p className={cn("text-[10px] font-semibold", mutedText)}>
+                                    {lesson.chapters.length > 0
+                                      ? `${lesson.chapters.length} ${isAr ? "فصل" : "chapters"}`
+                                      : isAr
+                                        ? "مجاني"
+                                        : "Free"}
+                                    {lesson.prompts.length > 0
+                                      ? ` · ${lesson.prompts.length} ${isAr ? "برومبت" : "prompts"}`
+                                      : ""}
+                                  </p>
+                                </div>
+                              </button>
+                            );
+                          })}
                         </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
+                      )}
+
+                      {/* TAB 2: PROMPTS & FREE TOOLS */}
+                      {courseInnerTab === "prompts" && (
+                        <div className="space-y-4">
+                          {activeLesson.prompts.length > 0 ? (
+                            <div className="space-y-2.5">
+                              <h2 className={cn("text-xs font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                                {isAr ? "برومبتات هذه الحلقة (نسخ فوري)" : "Episode Prompt Vault"}
+                              </h2>
+                              {activeLesson.prompts.map((p) => {
+                                const copied = copiedId === p.id;
+                                return (
+                                  <div key={p.id} className={cn("rounded-2xl border p-3.5 space-y-2", cardBg)}>
+                                    <div className="flex items-start justify-between gap-2">
+                                      <p className="text-xs font-bold">{isAr ? p.title.ar : p.title.en}</p>
+                                      <button
+                                        type="button"
+                                        onClick={() => handleCopy(p.id, p.promptText)}
+                                        className={cn(
+                                          "shrink-0 cursor-pointer rounded-lg px-2.5 py-1 text-[10px] font-bold",
+                                          isDark ? "bg-white text-[#071F49]" : "bg-[#071F49] text-white"
+                                        )}
+                                      >
+                                        {copied ? (isAr ? "تم النسخ ✓" : "Copied ✓") : isAr ? "نسخ" : "Copy"}
+                                      </button>
+                                    </div>
+                                    <pre
+                                      dir="auto"
+                                      className={cn(
+                                        "max-h-36 overflow-auto rounded-xl p-2.5 font-mono text-[10px] leading-relaxed whitespace-pre-wrap",
+                                        isDark ? "bg-[#04122B] text-[#DCE6F4]" : "bg-[#F7F9FC] text-[#17243A]"
+                                      )}
+                                    >
+                                      {p.promptText}
+                                    </pre>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          ) : (
+                            <div className={cn("rounded-2xl border p-5 text-center text-xs", cardBg, mutedText)}>
+                              {isAr ? "لا توجد برومبتات مضافة لهذه الحلقة بعد." : "No prompts added for this episode yet."}
+                            </div>
+                          )}
+
+                          {activeLesson.tools.length > 0 && (
+                            <div className="space-y-2">
+                              <h2 className={cn("text-xs font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                                {isAr
+                                  ? `روابط الأدوات المجانية (${activeLesson.tools.length})`
+                                  : `Free Tool Links (${activeLesson.tools.length})`}
+                              </h2>
+                              <div className="grid grid-cols-2 gap-2">
+                                {activeLesson.tools.map((tool) => (
+                                  <a
+                                    key={tool.id}
+                                    href={tool.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={cn("rounded-xl border p-2.5 transition", cardBg)}
+                                  >
+                                    <div className="flex items-start justify-between gap-1">
+                                      <p className="text-[11px] font-bold leading-snug">{tool.name}</p>
+                                      <ExternalLink className="h-3 w-3 shrink-0 opacity-70" />
+                                    </div>
+                                    <p className={cn("mt-0.5 text-[10px] leading-snug", mutedText)}>
+                                      {isAr ? tool.freePlanNote.ar : tool.freePlanNote.en}
+                                    </p>
+                                  </a>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {/* TAB 3: INTERACTIVE CHAPTERS, OVERVIEW & CHECKLIST */}
+                      {courseInnerTab === "overview" && (
+                        <div className="space-y-4">
+                          <div className={cn("rounded-2xl border p-3.5 space-y-1.5", cardBg)}>
+                            <h2 className={cn("text-xs font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                              {isAr ? "ملخص الحلقة" : "Episode Overview"}
+                            </h2>
+                            <p className={cn("text-xs leading-relaxed", mutedText)}>
+                              {isAr ? activeLesson.summary.ar : activeLesson.summary.en}
+                            </p>
+                          </div>
+
+                          {activeLesson.chapters.length > 0 && (
+                            <div className="space-y-1.5">
+                              <h2 className={cn("text-xs font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                                {isAr
+                                  ? "فصول الحلقة (اضغط للانتقال داخل الفيديو)"
+                                  : "Interactive Chapters (Tap to jump)"}
+                              </h2>
+                              {activeLesson.chapters.map((ch) => (
+                                <button
+                                  key={`${activeLesson.id}-${ch.time}`}
+                                  type="button"
+                                  onClick={() => {
+                                    tapHaptic();
+                                    seekVideoTo(ch.time);
+                                  }}
+                                  className={cn(
+                                    "flex w-full cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2 text-start text-xs transition active:scale-[0.99]",
+                                    cardBg
+                                  )}
+                                >
+                                  <span
+                                    dir="ltr"
+                                    className={cn(
+                                      "shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold",
+                                      isDark ? "bg-[#04122B] text-[#60A5FA]" : "bg-[#EEF4FC] text-[#071F49]"
+                                    )}
+                                  >
+                                    {ch.time}
+                                  </span>
+                                  <span className="flex-1 leading-snug">{isAr ? ch.label.ar : ch.label.en}</span>
+                                  <Play className="h-3 w-3 shrink-0 opacity-60" />
+                                </button>
+                              ))}
+                            </div>
+                          )}
+
+                          {activeLesson.setupChecklist.length > 0 && (
+                            <div className="space-y-1.5">
+                              <h2 className={cn("text-xs font-black", isDark ? "text-white" : "text-[#071F49]")}>
+                                {isAr ? "خطوات التطبيق وتحدي الحلقة" : "Action Checklist"}
+                              </h2>
+                              {activeLesson.setupChecklist.map((step, idx) => (
+                                <div
+                                  key={`${activeLesson.id}-chk-${idx}`}
+                                  className={cn("flex items-start gap-2.5 rounded-xl border px-3 py-2.5 text-xs", cardBg)}
+                                >
+                                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
+                                  <span className="leading-snug">{isAr ? step.ar : step.en}</span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </>
+                );
+              })()}
             </div>
           ) : (
             <>
