@@ -142,11 +142,11 @@ const CORE_COURSES: CourseDetail[] = [
       "كورس ذكاء اصطناعي 2026",
     ],
     level: { ar: "مبتدئ إلى متقدم", en: "Beginner to Pro" },
-    totalDurationIso: "PT1H11M",
-    totalDurationLabel: { ar: "ساعة و11 دقيقة", en: "1h 11m" },
+    totalDurationIso: "PT23M",
+    totalDurationLabel: { ar: "23 دقيقة · 5 حلقات", en: "23m · 5 Episodes" },
     accessBadge: {
-      ar: "الحلقة الأولى مفتوحة · الباقي داخل التطبيق",
-      en: "Episode 1 Open · Full Track in App",
+      ar: "الكورس مكتمل بالكامل · 5 حلقات مجانية 100%",
+      en: "Complete Course · All 5 Episodes Free",
     },
     toolsHighlight: ["Remotion", "Google AI Studio", "ImageFX", "DaVinci Resolve"],
     aeoDirectAnswer: {
@@ -532,72 +532,159 @@ npx remotion render src/index.ts AcademyIntro out/intro.mp4`,
       {
         id: "vm-ep-03",
         slug: "cinematic-ai-ads",
-        access: "app_free",
-        durationMinutes: 16,
-        episodeLabel: { ar: "درس عملي", en: "Hands-On Lesson" },
+        access: "web_free",
+        durationMinutes: 4,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/free-ai-video-motion/ep3.mp4",
+        episodeLabel: { ar: "الحلقة الثالثة (3:24)", en: "Episode 3 (3:24)" },
         title: {
           ar: "صناعة إعلان فيديو تجاري كامل بالذكاء الاصطناعي المجاني والصوت الواقعي",
           en: "Produce a Full Commercial AI Video Ad for $0",
         },
         summary: {
-          ar: "تدوير الباقات المجانية بين ImageFX وKling وHailuo وPixVerse مع تعليق صوتي مصري احترافي.",
-          en: "Rotate free video tiers with realistic Arabic TTS voiceover to ship commercial ads.",
+          ar: "من ستوري بورد 4 مشاهد إلى إعلان تجاري 30 ثانية بتثبيت الهوية البصرية عبر ImageFX/Whisk، وتدوير الباقات المجانية (Kling وHailuo وPixVerse)، وتعليق صوتي مصري احترافي عبر Google AI Studio ومونتاج DaVinci Resolve.",
+          en: "From a 4-scene storyboard to a 30s commercial using ImageFX/Whisk visual consistency, Kling/Hailuo/PixVerse free tier rotation, Google AI Studio TTS, and DaVinci Resolve.",
         },
         outcome: {
-          ar: "إعلان فيديو مدته 30 ثانية جاهز للنشر على Reels وShorts وملف أعمالك.",
-          en: "A polished 30-second commercial ready for Reels, Shorts & client pitches.",
+          ar: "إعلان فيديو تجاري مدته 30 ثانية جاهز للنشر على Reels وShorts وملف أعمالك بتكلفة $0.",
+          en: "A polished 30-second commercial ready for Reels, Shorts & client pitches at $0 cost.",
         },
         chapters: [
-          {
-            time: "00:00",
-            label: { ar: "ستوري بورد قصير عالي التحويل", en: "High-converting 30s storyboard" },
-          },
-          {
-            time: "05:45",
-            label: { ar: "تثبيت الهوية البصرية عبر ImageFX", en: "Product consistency with ImageFX" },
-          },
-          {
-            time: "11:20",
-            label: { ar: "دمج الصوت والموسيقى في DaVinci", en: "Mixing TTS & pacing in DaVinci" },
-          },
+          { time: "00:00", label: { ar: "مقدمة الحلقة الثالثة: إعلان تجاري كامل بـ $0", en: "Episode 3 intro: Full $0 commercial" } },
+          { time: "00:26", label: { ar: "قاعدة الستوري بورد: 4 مشاهد ثابتة", en: "4-scene commercial storyboard" } },
+          { time: "01:02", label: { ar: "تثبيت الهوية البصرية عبر ImageFX و Whisk", en: "Visual consistency with ImageFX & Whisk" } },
+          { time: "01:30", label: { ar: "تدوير الباقات المجانية (Kling / Hailuo / PixVerse)", en: "Rotating free video tiers daily" } },
+          { time: "01:58", label: { ar: "التعليق الصوتي المصري وتنقيته مجاناً", en: "Egyptian Arabic TTS & studio enhance" } },
+          { time: "02:28", label: { ar: "الدمج النهائي في DaVinci Resolve + Remotion", en: "Final assembly in DaVinci Resolve" } },
+          { time: "03:00", label: { ar: "تحدي الحلقة الثالثة العملي", en: "Episode 3 action challenge" } },
         ],
         setupChecklist: [
-          { ar: "تقسيم الإعلان إلى 4 مشاهد واضحة", en: "Split script into 4 visual scenes" },
+          { ar: "تقسيم إعلان الـ 30 ثانية إلى 4 مشاهد واضحة (Hook، المنتج، الميزة، CTA)", en: "Split the 30s ad into 4 clear scenes" },
+          { ar: "توليد 4 صور متسقة الإضاءة والخلفية عبر Google ImageFX أو Whisk", en: "Generate 4 consistent studio stills in ImageFX/Whisk" },
+          { ar: "تحريك المشاهد بتدوير Kling / Hailuo / PixVerse + تسجيل الصوت في Google AI Studio", en: "Animate via free tier rotation + render TTS voiceover" },
         ],
         tools: FREE_CORE_TOOLS.filter((t) => ["google-ai-studio", "davinci", "obs"].includes(t.id)),
-        prompts: [],
+        prompts: [
+          {
+            id: "ep3-storyboard-prompt",
+            title: {
+              ar: "برومبت كتابة ستوري بورد إعلان 30 ثانية (4 مشاهد)",
+              en: "30-Second 4-Scene Commercial Storyboard Prompt",
+            },
+            targetTool: "Google AI Studio / OpenRouter :free",
+            usageNote: {
+              ar: "استبدل [اسم المنتج] بمنتجك أو خدمتك ليخرج لك ستوري بورد كامل جاهز للتنفيذ.",
+              en: "Replace [PRODUCT] with your product or service for a production-ready 4-scene ad script.",
+            },
+            promptText: `اكتب لي ستوري بورد إعلان فيديو تجاري مدته 30 ثانية باللهجة المصرية لـ [اسم المنتج/الخدمة] مقسّم إلى 4 مشاهد بالضبط:
+1. المشهد 1 (0-5 ثوانٍ): Hook بصري ونصي يوقف السكرول فوراً.
+2. المشهد 2 (5-14 ثانية): إبراز المنتج والحل بإضاءة استوديو فخمة.
+3. المشهد 3 (14-24 ثانية): الميزة التنافسية والنتيجة الرقمية لكارت موشن Remotion.
+4. المشهد 4 (24-30 ثانية): دعوة واضحة لاتخاذ إجراء CTA.
+اكتب مع كل مشهد: (النص الصوتي) + (وصف برومبت الصورة بالإنجليزية لـ ImageFX) + (حركة الكاميرا لـ Kling/Hailuo).`,
+          },
+        ],
       },
       {
         id: "vm-ep-04",
         slug: "client-motion-kit-vip",
-        access: "vip_exclusive",
-        durationMinutes: 22,
-        episodeLabel: { ar: "ماستر كلاس VIP", en: "VIP Masterclass" },
+        access: "web_free",
+        durationMinutes: 3,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/free-ai-video-motion/ep4.mp4",
+        episodeLabel: { ar: "الحلقة الرابعة (2:50)", en: "Episode 4 (2:50)" },
         title: {
-          ar: "بناء مكتبة موشن تجارية قابلة لإعادة البيع للشركات وأتمتة حلقات يوتيوب",
-          en: "Reusable Client Motion Kits & Automated Channel Templates",
+          ar: "بناء نظام موشن جرافيك تجاري للشركات وأتمتة الفيديوهات (JSON + 16:9 & 9:16)",
+          en: "Reusable Client Motion Kits & Automated Dual-Format Rendering",
         },
         summary: {
-          ar: "كيف تحول قوالب Remotion الجاهزة إلى باقات إنتاج فيديو سريعة للعملاء والشركات.",
-          en: "Turn dynamic Remotion templates into rapid-turnaround commercial video packages.",
+          ar: "فصل التصميم عن البيانات عبر ملف client-data.json داخل Remotion، والتصدير المزدوج لمقاس يوتيوب 16:9 ومقاس ريلز وتيك توك 9:16 بأمر واحد لتسليم فيديوهات الشركات في نفس اليوم.",
+          en: "Separate design from data using client-data.json in Remotion and batch-render both 16:9 YouTube and 9:16 Reels/TikTok formats with one command.",
         },
         outcome: {
-          ar: "نظام إنتاج موشن جرافيك قابل للتسليم في أقل من 24 ساعة لكل عميل.",
+          ar: "نظام إنتاج موشن جرافيك تجاري قابل لإعادة البيع والتسليم في أقل من 24 ساعة لكل عميل.",
           en: "A repeatable 24-hour commercial motion delivery system.",
         },
         chapters: [
+          { time: "00:00", label: { ar: "مقدمة: مصنع الموشن جرافيك الذكي بملف JSON", en: "Intro: Data-driven motion factory" } },
+          { time: "00:24", label: { ar: "فصل التصميم عن البيانات (client-data.json)", en: "Parameterizing colors & copy via JSON" } },
+          { time: "00:54", label: { ar: "ربط القوالب بـ defaultProps عبر الوكيل البرمجي", en: "Wiring defaultProps with AI agent" } },
+          { time: "01:20", label: { ar: "التصدير المزدوج التلقائي 16:9 و 9:16", en: "Batch rendering 16:9 & 9:16 formats" } },
+          { time: "01:50", label: { ar: "أتمتة حلقات اليوتيوب والتسليم في 24 ساعة", en: "Automating YouTube & 24h client delivery" } },
+          { time: "02:24", label: { ar: "تحدي الحلقة الرابعة العملي", en: "Episode 4 action challenge" } },
+        ],
+        setupChecklist: [
+          { ar: "إنشاء ملف client-data.json يحتوي على اسم العميل وألوانه وعناوينه", en: "Create client-data.json with brand colors & copy" },
+          { ar: "استخدام useVideoConfig() للتجاوب التلقائي بين 16:9 و 9:16", en: "Use useVideoConfig() for responsive 16:9 & 9:16 layouts" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "remotion", "davinci"].includes(t.id)),
+        prompts: [
           {
-            time: "00:00",
-            label: { ar: "تحويل الألوان والنصوص لمتغيرات JSON", en: "Parameterizing colors & copy via JSON" },
-          },
-          {
-            time: "11:30",
-            label: { ar: "تصدير حزم متعددة المقاسات 16:9 و 9:16", en: "Batch rendering 16:9 & 9:16 formats" },
+            id: "ep4-json-template-prompt",
+            title: {
+              ar: "برومبت تحويل قوالب Remotion لدعم JSON ومقاسين 16:9 و 9:16",
+              en: "Remotion JSON & Dual Aspect Ratio Refactor Prompt",
+            },
+            targetTool: "Kilo Code / Cline + Remotion",
+            usageNote: {
+              ar: "الصقه للوكيل البرمجي ليحوّل قوالبك إلى نظام ديناميكي جاهز لعملاء متعددين.",
+              en: "Paste into your AI coding agent to refactor templates for multi-client JSON + dual-format rendering.",
+            },
+            promptText: `Refactor my Remotion compositions so all brand strings, primary/accent colors, logo path, and CTA text are read from a typed client-data.json passed via defaultProps.
+Use useVideoConfig() so the layout automatically adapts between Landscape (1920x1080) and Vertical (1080x1920).
+Register both compositions in Root.tsx and give me a single npm script that batch-renders both 16:9 and 9:16 MP4 files into out/.`,
           },
         ],
-        setupChecklist: [],
-        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "remotion", "davinci"].includes(t.id)),
-        prompts: [],
+      },
+      {
+        id: "vm-ep-05",
+        slug: "media-buying-hooks-pricing",
+        access: "web_free",
+        durationMinutes: 3,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/free-ai-video-motion/ep5.mp4",
+        episodeLabel: { ar: "الحلقة الخامسة الختامية · Bonus (2:47)", en: "Episode 5 Finale · Bonus (2:47)" },
+        title: {
+          ar: "أسرار الميديا باينج: تحويل فيديو الموشن إلى إعلان يبيع فعلاً + تسعير الخدمة",
+          en: "Media Buying Secrets: High-Converting Motion Ads, A/B Hooks & Pricing",
+        },
+        summary: {
+          ar: "قانون أول 3 ثوانٍ (The 3-Second Hook Rule)، معادلة الإعلان الرابح (Hook → Proof → Offer → CTA)، إنتاج 3 نسخ A/B Testing في 5 دقائق عبر Remotion، وكيفية تسعير وبيع باقات الفيديو للشركات في مصر والخليج.",
+          en: "Master the 3-second hook rule, the winning Hook-Proof-Offer-CTA formula, 5-minute A/B hook variants in Remotion, and agency pricing packages for Egypt & GCC clients.",
+        },
+        outcome: {
+          ar: "خطة تسعير وبيع جاهزة لباقات الإعلانات المموّلة مع ميزة تنافسية لا يملكها المصمم التقليدي.",
+          en: "A high-margin commercial ad packaging & pricing playbook.",
+        },
+        chapters: [
+          { time: "00:00", label: { ar: "مقدمة: لماذا بعض الفيديوهات تحقق أضعاف المبيعات؟", en: "Why some videos outsell others" } },
+          { time: "00:26", label: { ar: "قانون أول 3 ثوانٍ (The 3-Second Hook Rule)", en: "The 3-Second Hook Rule" } },
+          { time: "00:56", label: { ar: "معادلة الإعلان الرابح: Hook → Proof → Offer → CTA", en: "Winning ad formula" } },
+          { time: "01:24", label: { ar: "صناعة 3 نسخ A/B Testing في 5 دقائق", en: "3 A/B Hook variants in 5 minutes" } },
+          { time: "01:50", label: { ar: "تسعير وبيع الباقات الإعلانية للشركات", en: "Agency packaging & pricing" } },
+          { time: "02:20", label: { ar: "مبروك إتمام الكورس + خطوتك القادمة", en: "Graduation & next course" } },
+        ],
+        setupChecklist: [
+          { ar: "تجهيز 3 نماذج قوية في مجالات مطلوبة (عقارات، متاجر، عيادات/مطاعم)", en: "Build 3 portfolio samples (Real Estate, E-Commerce, Clinics)" },
+          { ar: "عرض باقتين للعملاء: باقة أساسية + باقة احترافية بـ 3 نسخ A/B Hooks", en: "Offer 2 clear client packages including 3 A/B Hook variants" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "remotion", "google-ai-studio"].includes(t.id)),
+        prompts: [
+          {
+            id: "ep5-ab-hooks-prompt",
+            title: {
+              ar: "برومبت توليد 3 بدايات (Hooks) لاختبار A/B Testing في الميديا باينج",
+              en: "3-Hook A/B Testing Generator Prompt",
+            },
+            targetTool: "Google AI Studio / OpenRouter :free",
+            usageNote: {
+              ar: "استخدمه لتوليد 3 بدايات مختلفة لأول 3 ثوانٍ لكل عميل وزيادة قيمة باقتك فوراً.",
+              en: "Generate 3 distinct 3-second opening hooks per client ad to deliver instant A/B testing packs.",
+            },
+            promptText: `أنت خبير ميديا باينج وإعلانات مموّلة في مصر والخليج. اكتب لي 3 بدايات (Hooks) مختلفة لأول 3 ثوانٍ فقط لإعلان موشن جرافيك عن [المنتج/الخدمة]:
+- Hook A: زاوية توفير الوقت أو المال برقم واضح.
+- Hook B: زاوية نقطة ألم يومية وحلها الفوري.
+- Hook C: زاوية دليل اجتماعي أو نتيجة رقمية ملموسة.
+اجعل كل Hook في سطر واحد قصير (5 إلى 8 كلمات كحد أقصى) ليُقرأ بوضوح على الموبايل بدون صوت.`,
+          },
+        ],
       },
     ],
   },

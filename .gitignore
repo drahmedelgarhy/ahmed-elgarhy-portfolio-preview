@@ -46,3 +46,8 @@ next-env.d.ts
 
 # local large media exports
 *.mp4
+
+# Local store upload binaries & graphics
+/store-upload/
+
+/course-production/
