@@ -190,8 +190,9 @@ const DAYS = [
 const TIME_SLOTS = ["12:00 ظهراً", "02:30 ظهراً", "05:00 مساءً", "07:00 مساءً", "08:30 مساءً"];
 
 /**
- * Apple-Grade Liquid Morphing Curved-Notch Frosted-Glass Dock.
- * Zero artificial gradients — pure monochrome crystal glass & solid Apple carbon orb.
+ * 60fps GPU-Accelerated Liquid Curved-Notch Frosted-Glass Dock.
+ * Exact concave U-cradle with visible transparent air-gap around the active circular orb,
+ * sliding via pure GPU translate3d (zero layout thrash, zero unmasked blur layer).
  */
 function LiquidGlassBottomNav({
   activeIdx,
@@ -203,72 +204,101 @@ function LiquidGlassBottomNav({
   onSelect: (idx: number, sectionId: string) => void;
 }) {
   const count = NAV_TABS.length;
+  // In RTL, idx 0 is rightmost (90%), idx 4 is leftmost (10%)
   const slotCenterPct = ((count - 1 - activeIdx + 0.5) / count) * 100;
+  const glassFill = dark ? "rgba(24, 24, 27, 0.80)" : "rgba(255, 255, 255, 0.82)";
+  const glassStroke = dark ? "rgba(255, 255, 255, 0.16)" : "rgba(0, 0, 0, 0.08)";
 
   return (
     <nav
       aria-label="التنقل السريع في العيادة"
-      className="pointer-events-none fixed inset-x-0 bottom-4 z-50 mx-auto w-full max-w-[430px] px-3.5"
+      className="pointer-events-none fixed inset-x-0 bottom-4 z-50 mx-auto w-full max-w-[420px] px-3"
     >
-      <div className="pointer-events-auto relative h-[70px] w-full">
-        {/* Floating Solid Apple Carbon / White Orb */}
+      <div className="pointer-events-auto relative h-[68px] w-full">
+        {/* Floating Circular Orb nestled inside the visible concave cradle with crisp air-gap */}
         <div
-          className={`pointer-events-none absolute -top-5 z-20 flex h-[52px] w-[52px] -translate-x-1/2 items-center justify-center rounded-full border shadow-[0_10px_28px_rgba(0,0,0,0.22)] ${
-            dark
-              ? "border-white/20 bg-white text-[#1D1D1F]"
-              : "border-white bg-[#1D1D1F] text-white"
-          }`}
+          key={activeIdx}
+          className="pointer-events-none absolute -top-[18px] z-20 flex h-[50px] w-[50px] items-center justify-center rounded-full border shadow-[0_10px_24px_rgba(0,0,0,0.22)]"
           style={{
             left: `${slotCenterPct}%`,
-            transition: "left 460ms cubic-bezier(0.34, 1.48, 0.64, 1)",
+            marginLeft: "-25px",
+            backgroundColor: dark ? "#FFFFFF" : "#1D1D1F",
+            color: dark ? "#1D1D1F" : "#FFFFFF",
+            borderColor: dark ? "rgba(255,255,255,0.25)" : "rgba(255,255,255,0.9)",
+            transition: "left 260ms cubic-bezier(0.22, 1, 0.36, 1)",
+            animation: "liquidOrbPop 260ms cubic-bezier(0.34, 1.56, 0.64, 1)",
           }}
         >
           {(() => {
             const ActiveIcon = NAV_TABS[activeIdx].icon;
-            return <ActiveIcon className="h-5 w-5" />;
+            return <ActiveIcon className="h-[20px] w-[20px] stroke-[2.2]" />;
           })()}
         </div>
 
-        {/* Crystal Frosted Glass Bar with Smooth Liquid Concave Cutout */}
-        <div className="relative h-full w-full overflow-hidden rounded-[28px] shadow-[0_12px_36px_rgba(0,0,0,0.12)]">
-          <svg
-            viewBox="0 0 1000 100"
-            preserveAspectRatio="none"
-            className="absolute inset-0 h-full w-full"
-          >
-            <defs>
-              <mask id="apple-liquid-notch-mask">
-                <rect x="0" y="0" width="1000" height="100" fill="white" />
-                <g
-                  style={{
-                    transform: `translateX(${(slotCenterPct / 100) * 1000}px)`,
-                    transition: "transform 460ms cubic-bezier(0.34, 1.48, 0.64, 1)",
-                  }}
-                >
-                  <path
-                    d="M -112 0 C -70 0, -62 56, 0 56 C 62 56, 70 0, 112 0 Z"
-                    fill="black"
-                  />
-                </g>
-              </mask>
-            </defs>
-            <rect
-              x="0"
-              y="0"
-              width="1000"
-              height="100"
-              mask="url(#apple-liquid-notch-mask)"
-              fill={dark ? "rgba(29, 29, 31, 0.84)" : "rgba(255, 255, 255, 0.84)"}
-            />
-          </svg>
-
+        {/* True Carved Concave Frosted-Glass Bar (3-part GPU-sliding track so the cutout is 100% transparent!) */}
+        <div
+          className="relative h-full w-full overflow-hidden rounded-[26px]"
+          style={{
+            filter: dark
+              ? "drop-shadow(0 12px 28px rgba(0,0,0,0.45))"
+              : "drop-shadow(0 12px 28px rgba(0,0,0,0.12))",
+          }}
+        >
+          {/* GPU Sliding 3-Part Carved Glass Surface: [Left Wing 100%] [104px Concave Cradle] [Right Wing 100%] */}
           <div
-            className={`pointer-events-none absolute inset-0 rounded-[28px] border backdrop-blur-2xl ${
-              dark ? "border-white/12" : "border-black/[0.08]"
-            }`}
-            style={{ WebkitBackdropFilter: "blur(24px)" }}
-          />
+            className="pointer-events-none absolute inset-y-0 flex items-stretch will-change-transform"
+            style={{
+              left: `${slotCenterPct}%`,
+              width: "calc(200% + 104px)",
+              transform: "translate3d(-50%, 0, 0)",
+              transition: "left 280ms cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+          >
+            {/* Left Frosted Glass Wing */}
+            <div
+              className="flex-1 border-y"
+              style={{
+                background: glassFill,
+                borderColor: glassStroke,
+                backdropFilter: "blur(20px)",
+                WebkitBackdropFilter: "blur(20px)",
+              }}
+            />
 
+            {/* Center Carved Concave Liquid Cradle (104px wide x 68px tall — exact deep U-cutout!) */}
+            <svg
+              width="104"
+              height="68"
+              viewBox="0 0 104 68"
+              fill="none"
+              className="h-full w-[104px] shrink-0"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M0 0 H10 C22 0 25 38 52 38 C79 38 82 0 94 0 H104 V68 H0 Z"
+                fill={glassFill}
+              />
+              <path
+                d="M0 0.5 H10 C22 0.5 25 38.5 52 38.5 C79 38.5 82 0.5 94 0.5 H104"
+                stroke={glassStroke}
+                strokeWidth="1"
+              />
+              <path d="M0 67.5 H104" stroke={glassStroke} strokeWidth="1" />
+            </svg>
+
+            {/* Right Frosted Glass Wing */}
+            <div
+              className="flex-1 border-y"
+              style={{
+                background: glassFill,
+                borderColor: glassStroke,
+                backdropFilter: "blur(20px)",
+                WebkitBackdropFilter: "blur(20px)",
+              }}
+            />
+          </div>
+
+          {/* 5 Interactive Tab Buttons */}
           <div className="relative z-10 grid h-full grid-cols-5 items-center">
             {NAV_TABS.map((tab, idx) => {
               const Icon = tab.icon;
@@ -278,23 +308,23 @@ function LiquidGlassBottomNav({
                   key={tab.id}
                   type="button"
                   onClick={() => onSelect(idx, tab.id)}
-                  className="flex h-full cursor-pointer flex-col items-center justify-center gap-0.5 transition-all"
+                  className="flex h-full cursor-pointer flex-col items-center justify-center gap-0.5 active:scale-95"
                 >
                   <Icon
-                    className={`h-[19px] w-[19px] transition-all duration-300 ${
+                    className={`h-[19px] w-[19px] transition-all duration-200 ${
                       isActive
-                        ? "translate-y-2 scale-50 opacity-0"
+                        ? "translate-y-3 scale-0 opacity-0"
                         : dark
                           ? "text-neutral-400 hover:text-white"
                           : "text-[#6E6E73] hover:text-[#1D1D1F]"
                     }`}
                   />
                   <span
-                    className={`text-[10px] font-bold transition-all duration-300 ${
+                    className={`text-[10px] font-bold transition-all duration-200 ${
                       isActive
                         ? dark
-                          ? "translate-y-2 text-white"
-                          : "translate-y-2 text-[#1D1D1F]"
+                          ? "translate-y-2.5 text-white"
+                          : "translate-y-2.5 text-[#1D1D1F]"
                         : dark
                           ? "text-neutral-500"
                           : "text-[#86868B]"
@@ -308,6 +338,20 @@ function LiquidGlassBottomNav({
           </div>
         </div>
       </div>
+
+      <style jsx>{`
+        @keyframes liquidOrbPop {
+          0% {
+            transform: scale(0.72) translateY(8px);
+          }
+          65% {
+            transform: scale(1.06) translateY(-2px);
+          }
+          100% {
+            transform: scale(1) translateY(0);
+          }
+        }
+      `}</style>
     </nav>
   );
 }
@@ -330,9 +374,11 @@ export function ClinicDemoClient() {
 
   const sliderRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef(false);
+  const scrollLockUntilRef = useRef(0);
 
   useEffect(() => {
     const onScroll = () => {
+      if (Date.now() < scrollLockUntilRef.current) return;
       const y = window.scrollY + 260;
       let current = 0;
       NAV_TABS.forEach((tab, idx) => {
@@ -346,6 +392,7 @@ export function ClinicDemoClient() {
   }, []);
 
   const handleNavSelect = (idx: number, sectionId: string) => {
+    scrollLockUntilRef.current = Date.now() + 750;
     setActiveNav(idx);
     document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -380,18 +427,18 @@ export function ClinicDemoClient() {
     }):\nالاسم: ${patientName || "مريض جديد"}\nالخدمة: ${selectedService}\nدرجة البياض المفضلة: ${targetShade}\nالتاريخ: ${selectedDate} الساعة ${selectedTime}`
   )}`;
 
-  // Pure Apple Surface Tokens — Zero AI Gradients, Zero Colored Washes
-  const pageBg = dark ? "bg-[#000000] text-[#F5F5F7]" : "bg-[#FFFFFF] text-[#1D1D1F]";
+  // Pure Apple Surface Tokens — `!` important overrides make /demo/clinic 100% immune to global site .dark rules!
+  const pageBg = dark ? "!bg-[#000000] !text-[#F5F5F7]" : "!bg-[#FFFFFF] !text-[#1D1D1F]";
   const sectionSurface = dark
-    ? "bg-[#111113] border-white/10 text-[#F5F5F7]"
-    : "bg-[#F5F5F7] border-black/[0.06] text-[#1D1D1F]";
+    ? "!bg-[#111113] !border-white/10 !text-[#F5F5F7]"
+    : "!bg-[#F5F5F7] !border-black/[0.07] !text-[#1D1D1F]";
   const tileSurface = dark
-    ? "bg-[#1C1C1E] border-white/10 text-[#F5F5F7]"
-    : "bg-[#FFFFFF] border-black/[0.07] text-[#1D1D1F]";
-  const muted = dark ? "text-[#A1A1A6]" : "text-[#6E6E73]";
+    ? "!bg-[#1C1C1E] !border-white/12 !text-[#F5F5F7]"
+    : "!bg-[#FFFFFF] !border-black/[0.08] !text-[#1D1D1F]";
+  const muted = dark ? "!text-[#A1A1A6]" : "!text-[#6E6E73]";
   const primaryBtn = dark
-    ? "bg-[#FFFFFF] text-[#1D1D1F] hover:bg-[#E8E8ED]"
-    : "bg-[#1D1D1F] text-[#FFFFFF] hover:bg-[#000000]";
+    ? "!bg-[#FFFFFF] !text-[#1D1D1F] hover:!bg-[#E8E8ED]"
+    : "!bg-[#1D1D1F] !text-[#FFFFFF] hover:!bg-[#000000]";
 
   return (
     <div dir="rtl" className={`min-h-screen overflow-x-hidden pb-32 transition-colors duration-300 ${pageBg}`}>
@@ -731,8 +778,8 @@ export function ClinicDemoClient() {
                       className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3.5 text-start transition ${
                         active
                           ? dark
-                            ? "border-white bg-white text-[#1D1D1F]"
-                            : "border-[#1D1D1F] bg-[#1D1D1F] text-white"
+                            ? "!border-white !bg-white !text-[#1D1D1F]"
+                            : "!border-[#1D1D1F] !bg-[#1D1D1F] !text-white"
                           : tileSurface
                       }`}
                     >
