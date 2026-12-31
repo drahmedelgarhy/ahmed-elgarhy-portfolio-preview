@@ -735,63 +735,206 @@ export function ClinicDemoClient() {
               </div>
             </div>
 
-            {/* Concern Selector + Instant 3D Plan */}
-            <div className="space-y-5 lg:col-span-7">
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {(Object.entries(CONCERNS) as Array<[ConcernId, (typeof CONCERNS)[ConcernId]]>).map(
-                  ([id, item]) => (
+            {/* Concern Selector + Futuristic Diagnostic Cockpit Card */}
+            <div className="space-y-4 lg:col-span-7">
+              {/* 2x2 Tactile Glass Selector Grid with Icons & Micro-Tags */}
+              <div className="grid grid-cols-2 gap-2.5">
+                {(
+                  [
+                    ["whitening", "تبييض بالليزر", "45 دقيقة · فوري", Sun],
+                    ["veneers", "ابتسامة هوليود 3D", "عدسات E-Max ألمانية", Scan],
+                    ["aligners", "تقويم شفاف", "غير مرئي · مريح", SlidersHorizontal],
+                    ["implant", "زراعة فورية 3D", "بدون ألم · سويسري", ShieldCheck],
+                  ] as const
+                ).map(([id, shortTitle, microSub, Icon]) => {
+                  const active = concern === id;
+                  return (
                     <button
                       key={id}
                       type="button"
                       onClick={() => setConcern(id)}
-                      className={`cursor-pointer rounded-2xl border px-4 py-3.5 text-start text-xs font-extrabold transition ${
-                        concern === id
-                          ? "border-[#0D9488] bg-gradient-to-l from-[#0D9488] to-[#0284C7] text-white shadow-md"
-                          : glassCard
+                      className={`group flex cursor-pointer items-center gap-3 rounded-[22px] border p-3.5 text-start transition-all duration-300 ${
+                        active
+                          ? "border-[#0D9488] bg-gradient-to-l from-[#0D9488] to-[#0284C7] text-white shadow-[0_12px_28px_rgba(13,148,136,0.32)] -translate-y-0.5"
+                          : `${glassCard} hover:border-[#0D9488]/40`
                       }`}
                     >
-                      {item.label}
+                      <span
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl transition ${
+                          active
+                            ? "bg-white/20 text-white backdrop-blur-md"
+                            : "bg-[#0D9488]/12 text-[#0D9488] dark:text-teal-300"
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-black sm:text-[13px]">{shortTitle}</p>
+                        <p
+                          className={`mt-0.5 truncate text-[10px] font-semibold ${
+                            active ? "text-teal-50/90" : muted
+                          }`}
+                        >
+                          {microSub}
+                        </p>
+                      </div>
                     </button>
-                  )
-                )}
+                  );
+                })}
               </div>
 
-              <div className="rounded-[26px] border border-teal-400/25 bg-[#04181D] p-6 text-white shadow-xl">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <span className="font-mono text-[11px] font-bold text-teal-300">
-                    SMART TREATMENT BLUEPRINT
-                  </span>
-                  <span className="rounded-full bg-teal-500/20 px-3 py-0.5 font-mono text-[11px] font-bold text-teal-200">
-                    VITA {targetShade} · {activeShadeObj.label}
-                  </span>
-                </div>
-                <h3 className="mt-4 text-lg font-black">{activePlan.service}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-teal-100/80">{activePlan.summary}</p>
-                <div className="mt-4 grid gap-2.5 text-xs sm:grid-cols-3">
-                  <div className="rounded-xl bg-white/5 p-3">
-                    <p className="text-[10px] text-teal-200/70">التقنية</p>
-                    <p className="mt-1 font-bold">{activePlan.tech}</p>
-                  </div>
-                  <div className="rounded-xl bg-white/5 p-3">
-                    <p className="text-[10px] text-teal-200/70">المدة</p>
-                    <p className="mt-1 font-bold">{activePlan.sessions}</p>
-                  </div>
-                  <div className="rounded-xl bg-white/5 p-3">
-                    <p className="text-[10px] text-teal-200/70">التكلفة التقديرية</p>
-                    <p className="mt-1 font-extrabold text-teal-300">{activePlan.budget}</p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedService(activePlan.service);
-                    handleNavSelect(4, "booking");
+              {/* Futuristic 2026 Glass Diagnostic Blueprint Widget */}
+              <div className="relative overflow-hidden rounded-[28px] border border-teal-300/30 bg-gradient-to-br from-[#062229] via-[#04181E] to-[#031015] p-5 text-white shadow-[0_24px_60px_rgba(4,24,30,0.45)] sm:p-6">
+                {/* Ambient Glow + Subtle Medical Blueprint Grid */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-teal-400/20 blur-3xl"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-20"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(rgba(94,234,212,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(94,234,212,0.14) 1px, transparent 1px)",
+                    backgroundSize: "28px 28px",
                   }}
-                  className="mt-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#0D9488] to-[#0284C7] py-3.5 text-xs font-black text-white shadow-lg transition hover:opacity-95"
-                >
-                  <span>احجز بهذه الخطة الرقمية الآن</span>
-                  <ArrowLeft className="h-4 w-4" />
-                </button>
+                />
+
+                {/* Top Diagnostic Header with Circular SVG Match Ring */}
+                <div className="relative z-10 flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-300/30 bg-teal-400/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-teal-200">
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-300" />
+                        AI 3D BLUEPRINT
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-white backdrop-blur-md">
+                        <span
+                          className="h-3 w-3 rounded-full border border-white/70"
+                          style={{ backgroundColor: activeShadeObj.hex }}
+                        />
+                        <span>VITA {targetShade} · {activeShadeObj.label}</span>
+                      </span>
+                    </div>
+                    <h3 className="mt-2.5 text-lg font-black leading-snug text-white sm:text-xl">
+                      {activePlan.service}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-teal-100/75">
+                      {activePlan.summary}
+                    </p>
+                  </div>
+
+                  {/* Circular SVG Match Score Ring */}
+                  <div className="relative flex h-16 w-16 shrink-0 items-center justify-center">
+                    <svg className="h-16 w-16 -rotate-90" viewBox="0 0 64 64">
+                      <circle
+                        cx="32"
+                        cy="32"
+                        r="26"
+                        fill="none"
+                        stroke="rgba(255,255,255,0.12)"
+                        strokeWidth="5"
+                      />
+                      <circle
+                        cx="32"
+                        cy="32"
+                        r="26"
+                        fill="none"
+                        stroke="url(#scoreGrad)"
+                        strokeWidth="5"
+                        strokeLinecap="round"
+                        strokeDasharray={`${(activePlan.score / 100) * 163.36} 163.36`}
+                      />
+                      <defs>
+                        <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#2DD4BF" />
+                          <stop offset="100%" stopColor="#38BDF8" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                      <span dir="ltr" className="text-xs font-black text-white">
+                        {activePlan.score}%
+                      </span>
+                      <span className="text-[8px] font-bold text-teal-200/80">توافق</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Live 3-Column Bento Telemetry Metrics */}
+                <div className="relative z-10 mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-md">
+                    <div className="flex items-center gap-1.5 text-[10px] font-bold text-teal-300">
+                      <Scan className="h-3.5 w-3.5" />
+                      <span>التقنية الرقمية</span>
+                    </div>
+                    <p className="mt-1.5 text-xs font-extrabold leading-snug text-white">
+                      {activePlan.tech}
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-md">
+                    <div className="flex items-center gap-1.5 text-[10px] font-bold text-teal-300">
+                      <Clock className="h-3.5 w-3.5" />
+                      <span>مدة التنفيذ</span>
+                    </div>
+                    <p className="mt-1.5 text-xs font-extrabold leading-snug text-white">
+                      {activePlan.sessions}
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border border-teal-400/25 bg-teal-400/10 p-3 backdrop-blur-md">
+                    <div className="flex items-center gap-1.5 text-[10px] font-bold text-teal-200">
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      <span>التكلفة التقديرية</span>
+                    </div>
+                    <p className="mt-1.5 text-xs font-black leading-snug text-teal-200">
+                      {activePlan.budget}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Interactive Enamel Brightness Lift Meter */}
+                <div className="relative z-10 mt-4 rounded-2xl border border-white/10 bg-black/25 px-3.5 py-2.5">
+                  <div className="flex items-center justify-between text-[10px] font-bold">
+                    <span className="text-teal-200/80">مؤشر تفتيح درجة المينا المستهدف</span>
+                    <span dir="ltr" className="font-mono text-teal-300">
+                      A3 → {targetShade}
+                    </span>
+                  </div>
+                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-l from-white via-teal-300 to-sky-400 transition-all duration-500"
+                      style={{
+                        width: `${((SHADE_GUIDE.findIndex((s) => s.code === targetShade) + 1) / SHADE_GUIDE.length) * 100}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+
+                {/* Dual Action Bar: Book Plan + Instant WhatsApp */}
+                <div className="relative z-10 mt-5 flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedService(activePlan.service);
+                      handleNavSelect(4, "booking");
+                    }}
+                    className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#14B8A6] to-[#0284C7] py-3.5 text-xs font-black text-white shadow-[0_10px_28px_rgba(20,184,166,0.35)] transition hover:brightness-110"
+                  >
+                    <span>احجز بهذه الخطة الرقمية الآن</span>
+                    <ArrowLeft className="h-4 w-4" />
+                  </button>
+                  <a
+                    href={whatsappSummary}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="تأكيد الخطة عبر واتساب"
+                    className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-teal-200 backdrop-blur-md transition hover:bg-white/20 hover:text-white"
+                  >
+                    <Phone className="h-4 w-4" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
