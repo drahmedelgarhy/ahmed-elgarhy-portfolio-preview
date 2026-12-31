@@ -1082,94 +1082,131 @@ export function NativeAppShellClient() {
               {activeTab === "home" && (
                 <div className="space-y-4 px-4 pt-4">
 
-                  {/* Signature Executive Flagship Hero Widget (Mesh Gradient + Blueprint Grid + Integrated Live Metrics) */}
-                  <div
-                    className="relative overflow-hidden rounded-[28px] border border-[#C8D4E6]/30 p-5 text-white shadow-[0_24px_54px_-18px_rgba(4,18,43,0.65)]"
-                    style={{
-                      background:
-                        "radial-gradient(120% 90% at 15% 0%, #14438F 0%, #071F49 52%, #030E24 100%)",
-                    }}
-                  >
-                    {/* Top 1px Specular Platinum Rim */}
+                  {/* Signature Design #5 — Obsidian & Brushed Platinum Executive Card with Bespoke 3D AI Backdrop */}
+                  <div className="relative overflow-hidden rounded-[26px] border border-[#CBD5E1]/35 bg-[#071122] p-5 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.75)]">
+                    {/* Bespoke 3D AI Obsidian & Sapphire Glass Backdrop */}
+                    <img
+                      src={withBasePath("/brand/hero-ai-backdrop.jpg")}
+                      alt=""
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 h-full w-full object-cover object-left opacity-85"
+                    />
+                    {/* Directional Readability Veil + Diagonal Brushed Platinum Sheen */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        background:
+                          "linear-gradient(255deg, rgba(7,17,34,0.92) 0%, rgba(11,22,44,0.76) 55%, rgba(7,17,34,0.38) 100%)",
+                      }}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        background:
+                          "linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.08) 42%, rgba(255,255,255,0.02) 52%, transparent 70%)",
+                      }}
+                    />
+                    {/* Top 1px Platinum Specular Rim */}
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-x-8 top-0 h-px"
                       style={{
                         background:
-                          "linear-gradient(90deg, transparent, rgba(200,212,230,0.85), transparent)",
+                          "linear-gradient(90deg, transparent, rgba(226,232,240,0.75), transparent)",
                       }}
                     />
 
-                    {/* Subtle Architectural Blueprint Grid */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 opacity-[0.14]"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(rgba(200,212,230,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(200,212,230,0.5) 1px, transparent 1px)",
-                        backgroundSize: "26px 26px",
-                        maskImage:
-                          "radial-gradient(ellipse 90% 85% at 50% 25%, black 20%, transparent 100%)",
-                        WebkitMaskImage:
-                          "radial-gradient(ellipse 90% 85% at 50% 25%, black 20%, transparent 100%)",
-                      }}
-                    />
-
-                    {/* Ambient Sapphire Glow Orbs */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -end-12 -top-12 h-44 w-44 rounded-full bg-[#3B82F6]/30 blur-3xl"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -bottom-16 -start-10 h-36 w-36 rounded-full bg-[#60A5FA]/18 blur-3xl"
-                    />
-
-                    {/* Top Live Status & $0 Trust Badge */}
-                    <div className="relative flex items-center justify-between gap-2">
-                      <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.08] px-2.5 py-1 backdrop-blur-md">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
-                        <span className="text-[10px] font-bold tracking-wide text-[#DCE6F4]">
-                          {isAr ? "أكاديمية أحمد الجارحي · بث سحابي" : "AHMED ELGARHY · CLOUD ACADEMY"}
-                        </span>
+                    {/* Card Header Row */}
+                    <div className="relative flex items-center justify-between gap-2 border-b border-[#CBD5E1]/18 pb-3.5">
+                      <div className="flex items-center gap-2.5">
+                        <img
+                          src={withBasePath("/brand/ae-infinity.png")}
+                          alt="AE Emblem"
+                          className="h-7 w-7 shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(96,165,250,0.35)]"
+                        />
+                        <div>
+                          <p dir="ltr" className="text-[11px] font-black tracking-[0.06em] text-white">
+                            AHMED ELGARHY
+                          </p>
+                          <p dir="ltr" className="text-[9px] font-semibold tracking-[0.08em] text-[#94A3B8]">
+                            AI ACADEMY · FREE ACCESS
+                          </p>
+                        </div>
                       </div>
                       <span
                         dir="ltr"
-                        className="inline-flex items-center rounded-full border border-[#60A5FA]/45 bg-[#60A5FA]/15 px-2.5 py-1 font-mono text-[10px] font-black text-[#93C5FD]"
+                        className="rounded-lg border border-[#CBD5E1]/35 bg-[#071122]/60 px-2.5 py-1 font-mono text-[9.5px] font-extrabold tracking-[0.06em] text-[#E2E8F0] backdrop-blur-md"
                       >
-                        $0 FREE
+                        EDITION 2026
                       </span>
                     </div>
 
-                    {/* Bold Editorial Headline */}
-                    <div className="relative mt-4 space-y-2">
-                      <h1 className="text-[23px] font-black leading-[1.25] tracking-tight text-white">
+                    {/* Editorial Platinum Headline (AI + Marketing + Coding + Motion) */}
+                    <div className="relative py-4">
+                      <h1
+                        className="text-[21px] font-black leading-[1.3] tracking-tight"
+                        style={{
+                          background: "linear-gradient(90deg, #FFFFFF 0%, #CBD5E1 100%)",
+                          WebkitBackgroundClip: "text",
+                          WebkitTextFillColor: "transparent",
+                        }}
+                      >
                         {isAr ? (
                           <>
-                            تعلّم الذكاء الاصطناعي
-                            <span className="block text-[#7DD3FC]">
-                              مجاناً بأدوات{" "}
-                              <span dir="ltr" className="inline-block font-mono">
-                                $0
-                              </span>
-                            </span>
+                            كورسات الذكاء الاصطناعي
+                            <br />
+                            والتسويق والبرمجة مجاناً
                           </>
                         ) : (
                           <>
-                            Master AI Practically
-                            <span className="block text-[#7DD3FC]">With $0 Free Tools</span>
+                            Free AI, Marketing &amp; Coding
+                            <br />
+                            Practical Academy
                           </>
                         )}
                       </h1>
-                      <p className="text-[11.5px] leading-relaxed text-[#C8D4E6]">
+                      <p className="mt-1.5 text-[11px] leading-relaxed text-[#CBD5E1]/90">
                         {isAr
-                          ? "فيديو وموشن جرافيك 4K، برمجة مواقع وتطبيقات، متاجر إلكترونية وميديا باينج — خطوة بخطوة."
-                          : "4K motion video, apps, stores & media buying — practical step-by-step episodes."}
+                          ? "موشن جرافيك 4K، ميديا باينج، مشاريع حقيقية، وأدوات $0 بدون فيزا."
+                          : "4K motion graphics, media buying, real projects & $0 tools — no card."}
                       </p>
                     </div>
 
-                    {/* Primary + Secondary Action Buttons */}
-                    <div className="relative mt-4 flex items-center gap-2">
+                    {/* Bottom Metrics + Platinum CTA */}
+                    <div className="relative flex items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-3">
+                        <div>
+                          <p className="font-mono text-[15px] font-black text-white">
+                            {catalogMetrics.liveVideosCount}
+                          </p>
+                          <p className="text-[9.5px] font-semibold text-[#94A3B8]">
+                            {isAr ? "فيديو 4K" : "4K Videos"}
+                          </p>
+                        </div>
+                        <span className="h-7 w-px bg-[#CBD5E1]/20" />
+                        <div>
+                          <p className="text-[14px] font-black text-white">
+                            {isAr
+                              ? `${catalogMetrics.liveTotalMinutes} د`
+                              : `${catalogMetrics.liveTotalMinutes}m`}
+                          </p>
+                          <p className="text-[9.5px] font-semibold text-[#94A3B8]">
+                            {isAr ? "مدة عملية" : "Runtime"}
+                          </p>
+                        </div>
+                        <span className="h-7 w-px bg-[#CBD5E1]/20" />
+                        <div>
+                          <p className="font-mono text-[15px] font-black text-[#7DD3FC]">
+                            {courses.length}
+                          </p>
+                          <p className="text-[9.5px] font-semibold text-[#94A3B8]">
+                            {isAr ? "مسار" : "Tracks"}
+                          </p>
+                        </div>
+                      </div>
+
                       <button
                         type="button"
                         onClick={() => {
@@ -1180,83 +1217,14 @@ export function NativeAppShellClient() {
                             setActiveTab("courses");
                           }
                         }}
-                        className="ae-btn-primary inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-white px-4 py-3 text-xs font-black text-[#071F49] shadow-[0_12px_28px_-8px_rgba(255,255,255,0.45)] transition active:scale-[0.98]"
-                      >
-                        <Play className="h-3.5 w-3.5 fill-current" />
-                        <span>
-                          {firstLiveCourse
-                            ? isAr
-                              ? "ابدأ المشاهدة الآن"
-                              : "Start Watching"
-                            : isAr
-                              ? "استكشف الكورسات"
-                              : "Explore Courses"}
-                        </span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          tapHaptic();
-                          setActiveTab("prompts");
+                        className="ae-btn-primary inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-2xl px-4 py-2.5 text-xs font-black text-[#071F49] shadow-[0_10px_24px_rgba(0,0,0,0.4)] transition active:scale-[0.98]"
+                        style={{
+                          background: "linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%)",
                         }}
-                        className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-2xl border border-white/20 bg-white/[0.09] px-3.5 py-3 text-xs font-bold text-white backdrop-blur-md transition hover:bg-white/15 active:scale-[0.98]"
                       >
-                        <Terminal className="h-3.5 w-3.5 text-[#7DD3FC]" />
-                        <span>{isAr ? "البرومبتات" : "Prompts"}</span>
+                        <span>{isAr ? "ابدأ الآن" : "Start Now"}</span>
+                        <Play className="h-3.5 w-3.5 fill-current" />
                       </button>
-                    </div>
-
-                    {/* Integrated Frosted Glass Live Metrics Dock */}
-                    <div className="relative mt-4 rounded-2xl border border-white/14 bg-white/[0.07] p-3 backdrop-blur-md">
-                      <div className="grid grid-cols-3 text-center">
-                        <div>
-                          <p className="font-mono text-lg font-black text-white">
-                            {catalogMetrics.liveCoursesCount}
-                          </p>
-                          <p className="mt-0.5 text-[10px] font-semibold text-[#C8D4E6]">
-                            {isAr ? "كورس متاح" : "Live Courses"}
-                          </p>
-                        </div>
-                        <div className="border-x border-white/14">
-                          <p className="font-mono text-lg font-black text-[#7DD3FC]">
-                            {catalogMetrics.liveVideosCount}
-                          </p>
-                          <p className="mt-0.5 text-[10px] font-semibold text-[#C8D4E6]">
-                            {isAr ? "فيديو 4K" : "4K Videos"}
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-sm font-black leading-7 text-white">
-                            {isAr
-                              ? catalogMetrics.totalDurationLabelAr
-                              : catalogMetrics.totalDurationLabelEn}
-                          </p>
-                          <p className="mt-0.5 text-[10px] font-semibold text-[#C8D4E6]">
-                            {isAr ? "محتوى عملي" : "Runtime"}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Sleek Academy Progress Bar + Roadmap Counter */}
-                      <div className="mt-2.5 border-t border-white/12 pt-2.5">
-                        <div className="flex items-center justify-between text-[10px] font-semibold text-[#C8D4E6]">
-                          <span>
-                            {isAr
-                              ? `${courses.length} مساراً في الخطة · تحديث تلقائي`
-                              : `${courses.length} tracks · auto-updating`}
-                          </span>
-                          <span className="font-mono font-bold text-[#7DD3FC]">
-                            {overallProgress}% {isAr ? "مكتمل" : "done"}
-                          </span>
-                        </div>
-                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/12">
-                          <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#60A5FA] to-[#7DD3FC] transition-all duration-300"
-                            style={{ width: `${Math.max(4, overallProgress)}%` }}
-                          />
-                        </div>
-                      </div>
                     </div>
                   </div>
 
