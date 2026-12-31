@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLocale } from "@/i18n/LocaleContext";
 import { updateAnalyticsConsent } from "@/lib/analytics/tracking";
 import { Button } from "../ui/Button";
@@ -9,6 +10,7 @@ import { Button } from "../ui/Button";
 const CONSENT_KEY = "ae_cookie_consent";
 
 export function CookieBanner() {
+  const pathname = usePathname();
   const { locale, dict } = useLocale();
   const [visible, setVisible] = useState(false);
 
@@ -21,7 +23,7 @@ export function CookieBanner() {
     }
   }, []);
 
-  if (!visible) return null;
+  if (!visible || pathname?.startsWith("/demo")) return null;
 
   const accept = (choice: "accepted" | "essential") => {
     try {
