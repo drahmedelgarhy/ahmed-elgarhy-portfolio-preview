@@ -42,7 +42,7 @@ export function Navbar() {
   ];
 
   // Hide public header inside dedicated portal/admin shells
-  if (pathname?.startsWith("/admin") || pathname?.startsWith("/portal")) {
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/portal") || pathname?.startsWith("/demo")) {
     return null;
   }
 
