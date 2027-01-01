@@ -20,7 +20,7 @@ export function Footer() {
     getPublicSettings().then(setSettings).catch(() => undefined);
   }, []);
 
-  if (pathname?.startsWith("/admin") || pathname?.startsWith("/portal") || pathname?.startsWith("/demo")) {
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/portal") || pathname?.startsWith("/demo") || pathname?.startsWith("/stores/demo")) {
     return null;
   }
 

@@ -13,7 +13,7 @@ export function MobileBottomNav() {
   const { dict } = useLocale();
   const { user } = useAuth();
 
-  if (pathname?.startsWith("/admin") || pathname?.startsWith("/portal") || pathname?.startsWith("/demo")) {
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/portal") || pathname?.startsWith("/demo") || pathname?.startsWith("/stores/demo")) {
     return null;
   }
 

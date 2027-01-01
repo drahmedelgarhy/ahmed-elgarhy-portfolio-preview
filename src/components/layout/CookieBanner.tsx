@@ -23,7 +23,7 @@ export function CookieBanner() {
     }
   }, []);
 
-  if (!visible || pathname?.startsWith("/demo")) return null;
+  if (!visible || pathname?.startsWith("/demo") || pathname?.startsWith("/stores/demo")) return null;
 
   const accept = (choice: "accepted" | "essential") => {
     try {
