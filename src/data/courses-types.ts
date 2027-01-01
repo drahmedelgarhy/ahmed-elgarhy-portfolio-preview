@@ -41,6 +41,7 @@ export interface CourseLesson {
   summary: BilingualText;
   outcome: BilingualText;
   videoUrl?: string;
+  videoPoster?: string;
   episodeLabel: BilingualText;
   chapters: CourseLessonChapter[];
   setupChecklist: BilingualText[];

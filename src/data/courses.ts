@@ -725,204 +725,448 @@ Register both compositions in Root.tsx and give me a single npm script that batc
       "برمجة مواقع بالعربي",
     ],
     level: { ar: "مبتدئ إلى متوسط", en: "Beginner to Intermediate" },
-    totalDurationIso: "PT1H14M",
-    totalDurationLabel: { ar: "ساعة و14 دقيقة", en: "1h 14m" },
+    totalDurationIso: "PT22M",
+    totalDurationLabel: { ar: "22 دقيقة · 6 حلقات شاملة", en: "22 min · 6 Complete Episodes" },
     accessBadge: {
-      ar: "الحلقة الأولى مفتوحة · الباقي داخل التطبيق",
-      en: "Episode 1 Open · Full Track in App",
+      ar: "الكورس مكتمل بالكامل · 6 حلقات مجانية 100%",
+      en: "Complete Course · All 6 Episodes 100% Free",
     },
-    toolsHighlight: ["VS Code", "Kilo Code", "OpenRouter :free", "Gemini CLI"],
+    toolsHighlight: ["Next.js + Tailwind", "VS Code + AI Agents", "Firebase / Supabase", "SEO + GEO + AEO"],
     aeoDirectAnswer: {
-      ar: "يشرح كورس برمجة المواقع بالذكاء الاصطناعي المجاني من أحمد الجارحي استراتيجية الوضع الهجين لربط محرر VS Code بإضافة Kilo Code وموديلات OpenRouter المجانية (:free) مع Gemini CLI وTRAE IDE، لبناء صفحات هبوط عربية متجاوبة مهيأة لمحركات البحث ونشرها مجاناً بدون توقف بسبب حدود الاستخدام.",
-      en: "This course teaches the Hybrid AI Coding strategy combining VS Code, Kilo Code, OpenRouter :free models, Gemini CLI, and TRAE IDE to build fast, responsive, SEO-ready Arabic landing pages and websites deployed at zero cost.",
+      ar: "يشرح كورس برمجة وتصميم المواقع بالذكاء الاصطناعي المجاني من أحمد الجارحي كيفية بناء موقع متكامل بمستوى أبل (تطبيق حي على ahmedelgarhy.com/demo/clinic) بمجرد كتابة البرومبتات الاحترافية، شاملاً التصميم النظيف بدون ألوان الذكاء الاصطناعي المكررة، الميزات التفاعلية 3D، قاعدة البيانات ولوحة التحكم، تسجيل الدخول بجوجل وأبل والصلاحيات، خطة الأمان من 6 طبقات بدون ثغرات، والنشر المجاني والسيو الحديث (SEO/GEO/AEO).",
+      en: "This 6-episode masterclass teaches how to engineer a complete Apple-grade full-stack website (live demo at ahmedelgarhy.com/demo/clinic) using structured AI prompts: clean UI without AI-slop gradients, 3D interactive features, real-time database & admin dashboard, Email/Google/Apple Auth & RBAC, 6-layer Zero-Trust security & AI audit, and free deployment with SEO/GEO/AEO.",
     },
     geoFacts: [
       {
-        label: { ar: "الفئة المستهدفة", en: "Audience" },
-        value: { ar: "المبتدئين والمبرمجين وأصحاب المشاريع", en: "Beginners, devs & founders" },
+        label: { ar: "النموذج التطبيقي الحيّ", en: "Live Interactive Demo" },
+        value: { ar: "ahmedelgarhy.com/demo/clinic", en: "ahmedelgarhy.com/demo/clinic" },
       },
       {
-        label: { ar: "استراتيجية الكوتة", en: "Quota Strategy" },
-        value: { ar: "توفير 80% بالوضع الهجين", en: "Save 80% via Hybrid Routing" },
+        label: { ar: "محتوى الكورس", en: "Course Scope" },
+        value: { ar: "تصميم + 3D + قاعدة بيانات + دخول + أمان + سيو", en: "UI + 3D + DB + Auth + Security + SEO" },
       },
       {
-        label: { ar: "المخرج العملي", en: "Deliverable" },
-        value: { ar: "موقع حي متجاوب ومهيأ للسيو", en: "Live responsive SEO-ready site" },
+        label: { ar: "عدد الحلقات", en: "Episodes" },
+        value: { ar: "6 حلقات كاملة 1080p مجاناً 100%", en: "6 Complete 1080p Episodes · 100% Free" },
       },
       {
-        label: { ar: "طريقة الوصول", en: "Access" },
-        value: { ar: "الدرس الأول بالويب · الباقي بالتطبيق", en: "Lesson 1 on Web · Rest in App" },
+        label: { ar: "التكلفة الإجمالية", en: "Total Cost" },
+        value: { ar: "$0 (أدوات واستضافة مجانية)", en: "$0 (Free Stack & Hosting)" },
       },
     ],
     teaches: [
       {
-        ar: "تبديل الموديلات المجانية داخل Kilo Code وCline بدون نفاد الرصيد",
-        en: "Routing free models inside Kilo Code & Cline without stalling",
+        ar: "كتابة البرومبت المعماري لتصميم مواقع فاخرة بمستوى أبل بدون تدرجات AI المفضوحة",
+        en: "Writing architectural prompts for Apple-minimal UI with zero AI-slop gradients",
       },
       {
-        ar: "تصميم صفحات هبوط عربية RTL متجاوبة بنسبة 100% على الهاتف",
-        en: "Designing mobile-first RTL Arabic landing pages with zero overflow",
+        ar: "بناء ميزات تفاعلية تبيع للعميل (قبل وبعد + محاكي 3D + نافبار زجاجي 60fps)",
+        en: "Building conversion features (Before/After slider, 3D simulator, 60fps glass navbar)",
       },
       {
-        ar: "تهيئة البيانات المنظمة JSON-LD وخريطة الموقع وMeta Tags",
-        en: "Wiring technical SEO, JSON-LD schemas & XML sitemaps",
+        ar: "ربط قاعدة بيانات حقيقية (Firebase / Supabase) وبناء لوحة تحكم /admin ونظام دخول بجوجل وأبل",
+        en: "Connecting Firestore/Supabase, Admin Dashboard, and Email/Google/Apple Auth + RBAC",
       },
       {
-        ar: "النشر المجاني السريع على Cloudflare Pages أو Vercel",
-        en: "Zero-cost production deployment on Cloudflare Pages / Vercel",
+        ar: "تأمين الموقع بـ 6 طبقات حماية Zero-Trust ونشره لايف مع سيو جوجل وChatGPT (GEO/AEO)",
+        en: "6-layer Zero-Trust security hardening, AI audit, free deployment & SEO/GEO/AEO",
       },
     ],
     faqs: [
       {
         question: {
-          ar: "ما هي استراتيجية الوضع الهجين (Hybrid Quota) في البرمجة بالذكاء الاصطناعي؟",
-          en: "What is the Hybrid Quota strategy in AI coding?",
+          ar: "ما هو الموقع الحيّ الذي نتعلم بناء مثله في هذا الكورس؟",
+          en: "What live website do we build in this course?",
         },
         answer: {
-          ar: "تعتمد على استخدام الموديلات المجانية السريعة (مثل Gemini Flash وموديلات OpenRouter المجانية) لتعديل الملفات والمهام الروتينية، والاحتفاظ بالموديلات الأقوى أو الرصيد المحدود للمشاكل المعمارية المعقدة فقط، مما يخفض استهلاك الكوتة بنسبة تصل إلى 80%.",
-          en: "It routes routine edits and CSS/copy changes to fast free models while reserving scarce frontier quota strictly for complex architecture and debugging.",
+          ar: "المشروع التطبيقي الحيّ متاح للتجربة الآن على الرابط ahmedelgarhy.com/demo/clinic وهو موقع «عيادة نُخبة للأسنان الرقمية» بتصميم أبل النظيف (نهاري وليلي)، ومقارنة قبل وبعد حقيقية، ومحاكي فك 3D ودرجات البياض Vita Shade، ونافبار زجاجي متحرك 60fps، ونظام حجز ذكي.",
+          en: "The live interactive demo is available at ahmedelgarhy.com/demo/clinic — a complete Digital Dental Clinic with Apple-minimal Light/Dark themes, real Before/After slider, 3D Dental Arch & Vita Shade simulator, 60fps curved glass navbar, and smart booking.",
         },
       },
       {
         question: {
-          ar: "هل أحتاج خبرة برمجية مسبقة لبناء صفحة هبوط احترافية؟",
-          en: "Do I need prior coding experience?",
+          ar: "هل يشرح الكورس قاعدة البيانات وتسجيل الدخول والأمان ضد الاختراق؟",
+          en: "Does the course cover databases, authentication, and security?",
         },
         answer: {
-          ar: "لا، الكورس يبدأ معك من تثبيت VS Code وكتابة الأوامر الواضحة بالعربية للوكيل البرمجي، مع تعليمك كيفية فحص النتيجة على الموبايل والديسك توب قبل النشر.",
-          en: "No. It walks you from installing VS Code to prompting clearly in Arabic and verifying mobile responsiveness before shipping.",
+          ar: "نعم، خُصصت الحلقة 3 لقاعدة البيانات ولوحة التحكم /admin، والحلقة 4 لتسجيل الدخول (إيميل + جوجل + أبل) ونظام الصلاحيات RBAC وبوابة العميل /portal، والحلقة 5 لخطة الأمان الكاملة من 6 طبقات (حماية .env، قواعد Zero-Trust، منع السبام والحقن، ترويسات الأمان، والمراجعة الأمنية بالذكاء الاصطناعي).",
+          en: "Yes. Episode 3 covers Database & /admin Dashboard, Episode 4 covers Email/Google/Apple Auth + RBAC + /portal, and Episode 5 covers the complete 6-layer security plan including Zero-Trust rules, anti-spam/XSS, security headers, and AI Security Audit.",
         },
       },
       {
         question: {
-          ar: "أين يتم نشر الموقع مجاناً بعد الانتهاء منه؟",
-          en: "Where do we host the website for free?",
+          ar: "هل أحتاج خبرة برمجية مسبقة أو اشتراكات مدفوعة؟",
+          en: "Do I need prior coding experience or paid subscriptions?",
         },
         answer: {
-          ar: "يتم شرح النشر المباشر والسريع عبر Cloudflare Pages أو Vercel مع شهادة SSL مجانية ودعم ربط الدومين الخاص بك لاحقاً.",
-          en: "We deploy via Cloudflare Pages or Vercel with free SSL and custom domain support.",
+          ar: "لا، الكورس مصمم لتبني موقعاً متكاملاً بمجرد كتابة البرومبتات الجاهزة المرفقة أسفل كل حلقة، وبأدوات واستضافة وقواعد بيانات مجانية بالكامل ($0).",
+          en: "No. Every episode includes copy-ready prompts and uses 100% free tools, databases, and hosting ($0).",
         },
       },
       {
         question: {
-          ar: "هل تشمل الدروس ملفات وبرومبتات جاهزة للنسخ؟",
-          en: "Are copy-paste prompts included?",
+          ar: "هل الكورس متاح بالكامل مجاناً على الموقع والتطبيق؟",
+          en: "Are all 6 episodes completely free?",
         },
         answer: {
-          ar: "نعم، كل درس يحتوي على برومبت النظام الجاهز وقائمة فحص التحقق قبل التسليم للعميل.",
-          en: "Yes. Every lesson ships with ready-to-copy system prompts and a QA checklist.",
+          ar: "نعم، جميع الحلقات الست مع خزنة البرومبتات الكاملة والنموذج التطبيقي الحيّ مفتوحة مجاناً 100% على الموقع وتطبيقات iOS وAndroid وHuawei.",
+          en: "Yes, all 6 episodes, the full prompt vault, and the live demo are 100% free on Web, iOS, Android, and Huawei.",
         },
       },
     ],
     lessons: [
       {
         id: "web-ep-01",
-        slug: "hybrid-coding-setup",
+        slug: "apple-grade-architecture-prompt",
         access: "web_free",
-        durationMinutes: 16,
-        episodeLabel: { ar: "الدرس الافتتاحي", en: "Opening Lesson" },
+        durationMinutes: 4,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/free-ai-coding-websites/ep1.mp4",
+        videoPoster: "https://media.ahmedelgarhy.com/courses/free-ai-coding-websites/ep1-poster.jpg",
+        episodeLabel: { ar: "الحلقة الأولى (3:58)", en: "Episode 1 (3:58)" },
         title: {
-          ar: "البرمجة بالذكاء الاصطناعي بدون نفاد الكوتة عبر الوضع الهجين",
-          en: "Never Hit AI Rate Limits: Hybrid Coding Architecture",
+          ar: "التخطيط الاحترافي وبرومبت التصميم العالمي (من الفكرة لموقع بمستوى أبل)",
+          en: "Architectural Planning & Apple-Grade Design Prompting",
         },
         summary: {
-          ar: "إعداد Kilo Code مع OpenRouter (:free) وGoogle AI Studio وGemini CLI لتوزيع المهام بذكاء.",
-          en: "Connect Kilo Code, OpenRouter :free, Google AI Studio & Gemini CLI seamlessly.",
+          ar: "تعرّف على النموذج الحيّ ahmedelgarhy.com/demo/clinic، ولماذا تبدو 99% من مواقع الذكاء الاصطناعي مفضوحة، وكيف تكتب البرومبت المعماري من 5 عناصر لبناء واجهة نظيفة بمستوى أبل بتكلفة $0.",
+          en: "Explore the live clinic demo, learn why 99% of AI sites look generic, and write the 5-part architectural prompt for an Apple-minimal Next.js site at $0.",
         },
         outcome: {
-          ar: "وكيل برمجي مستمر يعمل معك طوال اليوم بدون رسائل انتهاء الرصيد.",
-          en: "A resilient AI coding setup running all day without hitting rate walls.",
+          ar: "مشروع Next.js عربي RTL نظيف بهوية أبل (نهاري/ليلي) جاهز لإضافة الميزات التفاعلية.",
+          en: "A clean Arabic RTL Next.js foundation with Apple-minimal Light/Dark themes.",
         },
         chapters: [
-          { time: "00:00", label: { ar: "لماذا يتوقف المبتدئون عند أول Limit", en: "Why beginners hit quota walls" } },
-          { time: "06:20", label: { ar: "إعداد OpenRouter وGemini Flash", en: "Setting up OpenRouter & Gemini Flash" } },
-          { time: "11:40", label: { ar: "تطبيق الوضع الهجين على مشروع حي", en: "Live hybrid routing demo" } },
+          { time: "00:00", label: { ar: "جولة في النموذج الحيّ (عيادة نُخبة الرقمية)", en: "Live demo walkthrough" } },
+          { time: "00:40", label: { ar: "الفرق بين البرومبت العشوائي والبرومبت المعماري", en: "Generic vs architectural prompts" } },
+          { time: "01:16", label: { ar: "قاعدة فصل المهام وتوفير الكوتة المجانية", en: "Free quota routing strategy" } },
+          { time: "01:50", label: { ar: "البرومبت المعماري الكامل (العناصر الـ 5)", en: "The 5-part master prompt" } },
         ],
         setupChecklist: [
-          { ar: "إضافة 3 موديلات :free كبدائل احتياطية داخل الإضافة", en: "Add 3 backup :free models inside Kilo Code" },
-          { ar: "لصق برومبت النظام الهجين في Custom Instructions", en: "Save Hybrid System Prompt in Custom Instructions" },
+          { ar: "افتح النموذج الحيّ للمقارنة: https://ahmedelgarhy.com/demo/clinic", en: "Open live demo: https://ahmedelgarhy.com/demo/clinic" },
+          { ar: "ثبّت VS Code مع وكيل برمجي (Cline / Kilo Code / Antigravity)", en: "Install VS Code with an AI coding agent" },
+          { ar: "انسخ برومبت التأسيس المعماري من الأسفل ونفّذه في مشروعك", en: "Run the architectural prompt below" },
         ],
         tools: FREE_CORE_TOOLS.filter((t) =>
-          ["vscode", "kilo-code", "openrouter", "google-ai-studio", "trae", "gemini-cli"].includes(t.id)
+          ["vscode", "kilo-code", "openrouter", "google-ai-studio", "gemini-cli"].includes(t.id)
         ),
-        prompts: [HYBRID_CODING_PROMPT],
+        prompts: [
+          {
+            id: "web-ep1-architecture-prompt",
+            title: {
+              ar: "برومبت الحلقة 1: التأسيس المعماري وتصميم أبل النظيف (جاهز للنسخ)",
+              en: "Episode 1 Prompt: Apple-Minimal Architecture & Hero",
+            },
+            targetTool: "VS Code + Cline / Kilo Code / Antigravity",
+            usageNote: {
+              ar: "الصق هذا البرومبت في بداية مشروع Next.js جديد لتحصل على تصميم عالمي خالٍ من تدرجات الذكاء الاصطناعي المكررة.",
+              en: "Paste at the start of a new Next.js project for a pure Apple-minimal UI.",
+            },
+            promptText: `Build a production Arabic RTL website in Next.js (App Router) + Tailwind CSS + TypeScript for a luxury Digital Dental Clinic ("عيادة نُخبة للأسنان الرقمية").
+Strict Design Rules (Apple Minimal Aesthetic):
+- ZERO AI-slop gradients, ZERO neon purple/blue washes, ZERO cluttered decorative badges.
+- Light Mode: Pure White (#FFFFFF) canvas, Apple Mist (#F5F5F7) cards, Charcoal (#1D1D1F) text.
+- Dark Mode: Pure Black (#000000) canvas, Deep Surface (#111113 / #1C1C1E) cards, Crisp White (#F5F5F7) text.
+- Single Brand Accent: Solid Medical Pine-Teal (#0F4C4C) for primary CTAs.
+- Arabic font: Readex Pro / Cairo with dir="rtl".
+Structure:
+1. Clean sticky header with logo, Light/Dark toggle, and primary booking button.
+2. High-trust Hero section with direct headline, service search bar, 4 quick-action tiles, and photorealistic clinic visual showing the next available slot today.
+QA Gate: After editing, run TypeScript build check and verify zero horizontal overflow on 390px mobile in both Light and Dark modes.`,
+          },
+          HYBRID_CODING_PROMPT,
+        ],
       },
       {
         id: "web-ep-02",
-        slug: "landing-page-build",
-        access: "app_free",
-        durationMinutes: 20,
-        episodeLabel: { ar: "درس عملي", en: "Hands-On Lesson" },
+        slug: "interactive-3d-and-glass-navbar",
+        access: "web_free",
+        durationMinutes: 4,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/free-ai-coding-websites/ep2.mp4",
+        videoPoster: "https://media.ahmedelgarhy.com/courses/free-ai-coding-websites/ep2-poster.jpg",
+        episodeLabel: { ar: "الحلقة الثانية (3:26)", en: "Episode 2 (3:26)" },
         title: {
-          ar: "تصميم وبرمجة صفحة هبوط بيعية عربية متجاوبة للموبايل",
-          en: "Design & Build a Mobile-First Arabic Landing Page",
+          ar: "الميزات التفاعلية وتجربة المستخدم العالمية (قبل وبعد + محاكي 3D + النافبار الزجاجي)",
+          en: "Interactive 3D Features, Before/After Slider & 60fps Glass Navbar",
         },
         summary: {
-          ar: "هيكلة الهيرو، عرض المزايا، نموذج الطلبات، وزر واتساب المتوافق مع الإعلانات الممولة.",
-          en: "Hero conversion flow, offer clarity, lead form & WhatsApp CTA built for ad traffic.",
+          ar: "كيف تطلب من الذكاء الاصطناعي بناء ميزات تفاعلية تضاعف قيمة الموقع: سلايدر قبل وبعد للأسنان بـ CSS clip-path، محاكي الفك 3D ودرجات البياض Vita Shade، والنافبار الزجاجي المحفور 60fps على الموبايل.",
+          en: "Prompt AI to build conversion-driving features: CSS clip-path Before/After teeth slider, 3D Dental Arch & Vita Shade planner, and a 60fps curved-notch frosted glass mobile navbar.",
         },
         outcome: {
-          ar: "صفحة هبوط جاهزة للربط مع حملات Meta وGoogle وTikTok.",
-          en: "An ad-ready landing page wired for conversions.",
+          ar: "موقع تفاعلي بمستوى تطبيقات iOS الأصلية مع فحص كامل للعربي RTL وشاشات الموبايل.",
+          en: "An iOS-grade interactive web experience verified across Arabic RTL and mobile viewports.",
         },
         chapters: [
-          { time: "00:00", label: { ar: "تسلسل الإقناع البصري في صفحة الهبوط", en: "Conversion section hierarchy" } },
-          { time: "10:15", label: { ar: "فحص الموبايل 390px وصفر تمرير أفقي", en: "390px mobile zero-overflow QA" } },
+          { time: "00:00", label: { ar: "لماذا تضاعف الميزات التفاعلية سعر الموقع؟", en: "Why interactivity doubles project value" } },
+          { time: "00:26", label: { ar: "بناء مقارنة قبل وبعد (Before/After Slider)", en: "Before/After CSS clip-path slider" } },
+          { time: "01:08", label: { ar: "محاكي الفك 3D ودرجات البياض Vita Shade", en: "3D Dental Arch & Vita Shade simulator" } },
+          { time: "01:54", label: { ar: "النافبار الزجاجي المحفور 60fps وفحص RTL", en: "60fps curved-notch navbar & RTL QA" } },
         ],
-        setupChecklist: [],
-        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "openrouter"].includes(t.id)),
-        prompts: [],
+        setupChecklist: [
+          { ar: "اختبر السلايدر باللمس على الموبايل وتأكد من عدم تداخل الشارات", en: "Test Before/After slider on mobile touch" },
+          { ar: "تأكد من استبدال سهم القائمة المنسدلة الافتراضي بسهم ChevronDown متناسق في RTL", en: "Verify RTL custom select chevron" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "openrouter", "google-ai-studio"].includes(t.id)),
+        prompts: [
+          {
+            id: "web-ep2-interactive-prompt",
+            title: {
+              ar: "برومبت الحلقة 2: قبل وبعد + محاكي 3D + النافبار الزجاجي 60fps",
+              en: "Episode 2 Prompt: Before/After + 3D Simulator + Glass Navbar",
+            },
+            targetTool: "VS Code + Cline / Kilo Code / Antigravity",
+            usageNote: {
+              ar: "يضيف الثلاث ميزات التفاعلية مع ربط ذكي بنموذج الحجز وفحص كامل للعربي RTL.",
+              en: "Adds all 3 interactive widgets with smart booking auto-fill and RTL polish.",
+            },
+            promptText: `Add three interactive luxury features to the clinic page:
+1. Real Before/After Teeth Comparison Slider using CSS clip-path (touch + mouse drag) comparing yellowed teeth (A3) to natural white (BL2), with compact non-overlapping mobile badges ("قبل (A3)" / "بعد (BL2)").
+2. Interactive 3D Dental Arch & Vita Shade Guide (BL1, BL2, B1, A1, A3) + 4 patient concerns that calculate a live compatibility score, display a tailored treatment blueprint (tech, sessions, estimated cost), and feature a primary CTA button that smoothly scrolls to the booking form and auto-selects the matched service.
+3. Mobile-only Floating Curved-Notch Frosted Glass Bottom Navbar (5 tabs) using a 3-part GPU-accelerated sliding track (translate3d, 260ms cubic-bezier) with a true transparent concave U-cutout cradling the elevated active circle, plus a 750ms scroll-spy lock on tap.
+4. Style all RTL <select> elements with appearance-none and a custom positioned ChevronDown icon.`,
+          },
+        ],
       },
       {
         id: "web-ep-03",
-        slug: "deploy-and-seo",
-        access: "app_free",
-        durationMinutes: 18,
-        episodeLabel: { ar: "درس عملي", en: "Hands-On Lesson" },
+        slug: "database-and-admin-dashboard",
+        access: "web_free",
+        durationMinutes: 4,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/free-ai-coding-websites/ep3.mp4",
+        videoPoster: "https://media.ahmedelgarhy.com/courses/free-ai-coding-websites/ep3-poster.jpg",
+        episodeLabel: { ar: "الحلقة الثالثة (3:34)", en: "Episode 3 (3:34)" },
         title: {
-          ar: "النشر المجاني وتهيئة SEO و GEO و AEO لمحركات البحث والذكاء الاصطناعي",
-          en: "Free Deployment plus Technical SEO, GEO & AEO Setup",
+          ar: "بناء قاعدة البيانات وإدارة العملاء ولوحة التحكم (Database & Admin Dashboard)",
+          en: "Real-Time Database, Customer Management & Admin Dashboard",
         },
         summary: {
-          ar: "ربط النطاق، إضافة JSON-LD وSitemap وrobots.txt لتحقيق ظهور قوي في Google وChatGPT Search.",
-          en: "Connect domain, JSON-LD, XML sitemap & robots.txt for Google and AI answer engines.",
+          ar: "ربط الموقع بقاعدة بيانات حقيقية مجانية (Firebase Firestore أو Supabase)، تصميم الجداول الأربعة الأساسية، ربط نموذج الحجز مع واتساب، وبناء لوحة تحكم /admin كاملة لإدارة الحجوزات والخدمات والأسعار والرسائل.",
+          en: "Wire up Firebase Firestore or Supabase with 4 clean collections/tables, live booking + WhatsApp confirmation, and a complete /admin dashboard for bookings, services, pricing, and messages.",
         },
         outcome: {
-          ar: "موقع حي سريع ومفهرس بشكل سليم على Google وBing.",
-          en: "A live indexed site ready for search and AI citations.",
+          ar: "موقع ديناميكي حيّ بقاعدة بيانات فورية ولوحة تحكم يديرها صاحب المشروع بدون لمس الكود.",
+          en: "A live full-stack app with real-time database and a client-ready /admin dashboard.",
         },
         chapters: [
-          { time: "00:00", label: { ar: "النشر على Cloudflare Pages وVercel", en: "Deploying to Cloudflare / Vercel" } },
-          { time: "09:30", label: { ar: "بناء Schema JSON-LD وخريطة الموقع", en: "Adding JSON-LD & sitemap" } },
+          { time: "00:00", label: { ar: "اختيار قاعدة البيانات المجانية (Firestore vs Supabase)", en: "Choosing Firestore vs Supabase" } },
+          { time: "00:32", label: { ar: "تصميم الـ 4 جداول الأساسية للمشروع", en: "Designing the 4 core tables" } },
+          { time: "01:22", label: { ar: "ربط نموذج الحجز بقاعدة البيانات وواتساب", en: "Wiring booking form + WhatsApp" } },
+          { time: "02:16", label: { ar: "بناء لوحة التحكم الإدارية (/admin)", en: "Building the /admin dashboard" } },
         ],
-        setupChecklist: [],
-        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "gemini-cli"].includes(t.id)),
-        prompts: [],
+        setupChecklist: [
+          { ar: "أنشئ مشروعاً مجانياً على Firebase أو Supabase وانسخ المفاتيح إلى .env.local", en: "Create a free Firebase or Supabase project and add keys to .env.local" },
+          { ar: "اختبر إرسال حجز جديد وتأكد من ظهوره فورياً في /admin", en: "Test submitting a booking and verify it appears live in /admin" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "openrouter", "gemini-cli"].includes(t.id)),
+        prompts: [
+          {
+            id: "web-ep3-db-admin-prompt",
+            title: {
+              ar: "برومبت الحلقة 3: قاعدة البيانات + ربط الحجوزات + لوحة التحكم /admin",
+              en: "Episode 3 Prompt: Database Schema + Bookings + /admin Dashboard",
+            },
+            targetTool: "VS Code + Cline / Kilo Code / Antigravity",
+            usageNote: {
+              ar: "ينشئ الجداول الأربعة، يربط نموذج الحجز بقاعدة البيانات وواتساب، ويبني لوحة تحكم متكاملة.",
+              en: "Creates the 4 collections, connects the booking form + WhatsApp, and builds /admin.",
+            },
+            promptText: `Connect this Next.js app to Firebase Firestore (or Supabase) reading all credentials strictly from .env.local.
+1. Define 4 clean collections/tables:
+   - users (uid, name, phone, email, role: 'user' | 'admin', createdAt)
+   - appointments (id, userId, name, phone, service, visitMode: 'clinic' | 'video', date, time, status: 'pending' | 'confirmed' | 'completed' | 'cancelled', createdAt)
+   - services (id, title, category, duration, price, desc, active)
+   - messages (id, name, phone, text, status, createdAt)
+2. Wire the booking form: validate phone & required fields, save to "appointments" with status "pending", return a reference booking code, and show an instant WhatsApp confirmation button pre-filled with the patient's details.
+3. Build a clean Arabic RTL Admin Dashboard at /admin matching the site's Apple Minimal aesthetic with 4 tabs:
+   - Live KPI overview (today's bookings, confirmed count, new clients)
+   - Bookings table with search by name/phone, 1-click status switcher, and direct WhatsApp button
+   - Services & pricing manager (add, edit, hide services live)
+   - Client messages & reviews inbox.`,
+          },
+        ],
       },
       {
         id: "web-ep-04",
-        slug: "handover-vip",
-        access: "vip_exclusive",
-        durationMinutes: 20,
-        episodeLabel: { ar: "ماستر كلاس VIP", en: "VIP Masterclass" },
+        slug: "authentication-and-user-roles",
+        access: "web_free",
+        durationMinutes: 3,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/free-ai-coding-websites/ep4.mp4",
+        videoPoster: "https://media.ahmedelgarhy.com/courses/free-ai-coding-websites/ep4-poster.jpg",
+        episodeLabel: { ar: "الحلقة الرابعة (3:05)", en: "Episode 4 (3:05)" },
         title: {
-          ar: "تحسين السرعة وتسليم مواقع الشركات كخدمة مدفوعة",
-          en: "Core Web Vitals Polish & Client Site Handover",
+          ar: "نظام تسجيل الدخول وحسابات العملاء والصلاحيات (Authentication & Roles)",
+          en: "Email, Google & Apple Auth, Client Portal & RBAC Roles",
         },
         summary: {
-          ar: "فحص الأداء الاحترافي، توثيق التسليم، وتسعير باقات المواقع في السوق المصري والخليجي.",
-          en: "Speed tuning, QA documentation, and pricing client web builds across Egypt & GCC.",
+          ar: "إضافة تسجيل الدخول بالبريد الإلكتروني وجوجل وأبل بأزرارهم الرسمية، بناء AuthContext مع رسائل خطأ عربية، فصل صلاحيات العميل (user) عن المدير (admin)، وحماية مسارات /admin وبوابة العميل /portal.",
+          en: "Implement Email, Google, and Apple Sign-In with official buttons, centralized AuthContext with Arabic error messages, user vs admin RBAC, and route guards for /admin and /portal.",
         },
         outcome: {
-          ar: "قائمة فحص وتسليم احترافية ترفع قيمة مشاريعك عند العملاء.",
-          en: "An agency-grade handover kit that commands higher project fees.",
+          ar: "نظام حسابات كامل يحمي لوحة التحكم ويمنح كل عميل بوابة شخصية لمتابعة مواعيده.",
+          en: "Complete authentication protecting /admin and giving every customer a personal /portal.",
         },
         chapters: [
-          { time: "00:00", label: { ar: "تحقيق درجات عالية في الأداء وتجربة المستخدم", en: "Core Web Vitals checklist" } },
+          { time: "00:00", label: { ar: "لماذا نحتاج تسجيل الدخول وبوابة العميل؟", en: "Why Auth & Client Portal matter" } },
+          { time: "00:36", label: { ar: "برومبت بناء Auth بجوجل وأبل والإيميل", en: "Email, Google & Apple Auth prompt" } },
+          { time: "01:30", label: { ar: "نظام الصلاحيات RBAC (عميل vs مدير)", en: "RBAC roles: user vs admin" } },
+          { time: "02:22", label: { ar: "حماية المسارات (/admin و /portal)", en: "Route protection for /admin & /portal" } },
         ],
-        setupChecklist: [],
-        tools: [],
-        prompts: [],
+        setupChecklist: [
+          { ar: "فعّل Email/Password وGoogle وApple داخل لوحة Firebase Auth أو Supabase Auth", en: "Enable Email, Google & Apple providers in Firebase/Supabase Auth" },
+          { ar: "اختبر فتح /admin بحساب عميل عادي وتأكد من منعه فوراً", en: "Verify regular user accounts are blocked from /admin" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "openrouter", "google-ai-studio"].includes(t.id)),
+        prompts: [
+          {
+            id: "web-ep4-auth-rbac-prompt",
+            title: {
+              ar: "برومبت الحلقة 4: تسجيل الدخول (إيميل + جوجل + أبل) والصلاحيات وبوابة العميل",
+              en: "Episode 4 Prompt: Auth + Official OAuth Buttons + RBAC + /portal",
+            },
+            targetTool: "VS Code + Cline / Kilo Code / Antigravity",
+            usageNote: {
+              ar: "يبني نظام الدخول الكامل مع فصل الصلاحيات وبوابة العميل الشخصية.",
+              en: "Builds full Auth, official Google/Apple buttons, RBAC guards, and /portal.",
+            },
+            promptText: `Implement full Authentication & Role-Based Access Control (RBAC) using Firebase Auth (or Supabase Auth):
+1. Create a centralized AuthContext tracking current user, loading state, and role ('user' | 'admin').
+2. Build a clean Arabic RTL Login/Register modal supporting:
+   - Email & Password (with password reset)
+   - Official Google Sign-In button (crisp #FFFFFF background, #DADCE0 border, 4-color Google G icon)
+   - Official Sign in with Apple button (pure #000000 background, white Apple logo)
+   - Map all Auth error codes into clear, friendly Arabic messages.
+3. On new registration, create the user profile strictly with role: 'user' (never allow client-side role elevation).
+4. Add Route Guards: /admin is accessible ONLY to role === 'admin'; non-admins are redirected immediately.
+5. Build a Client Portal at /portal where signed-in patients view only their own appointments, status updates, and treatment plan.`,
+          },
+        ],
+      },
+      {
+        id: "web-ep-05",
+        slug: "six-layer-security-and-ai-audit",
+        access: "web_free",
+        durationMinutes: 4,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/free-ai-coding-websites/ep5.mp4",
+        videoPoster: "https://media.ahmedelgarhy.com/courses/free-ai-coding-websites/ep5-poster.jpg",
+        episodeLabel: { ar: "الحلقة الخامسة (4:10)", en: "Episode 5 (4:10)" },
+        title: {
+          ar: "الأمان والحماية القصوى للموقع بدون ثغرات (6 طبقات + مراجعة اختراق بالـ AI)",
+          en: "6-Layer Zero-Trust Website Security & AI Penetration Audit",
+        },
+        summary: {
+          ar: "أهم حلقة لحماية موقعك وبيانات عملائك: حماية المفاتيح في .env، قواعد Zero-Trust لقاعدة البيانات، منع السبام وهجمات الحقن XSS/Path Traversal، ترويسات الأمان Security Headers، التحقق على السيرفر، وبرومبت المراجعة الأمنية الشاملة.",
+          en: "The most critical episode: .env secret isolation, Zero-Trust Firestore Rules / Supabase RLS, anti-spam & XSS/path-traversal protection, Next.js Security Headers, server-side token checks, and running an AI Security Audit.",
+        },
+        outcome: {
+          ar: "موقع مؤمّن بالكامل بـ 6 طبقات حماية جاهز لتسليمه للعيادات والشركات بثقة 100%.",
+          en: "A hardened, production-safe website backed by 6 security layers.",
+        },
+        chapters: [
+          { time: "00:00", label: { ar: "لماذا تخترق مواقع المبتدئين وكيف نحميها بـ 6 طبقات؟", en: "6-layer defense architecture" } },
+          { time: "00:34", label: { ar: "حماية المفاتيح (.env) وقواعد Zero-Trust لقاعدة البيانات", en: ".env & Zero-Trust DB rules" } },
+          { time: "01:42", label: { ar: "منع السبام والحقن + Security Headers + التحقق على السيرفر", en: "Anti-spam, headers & server auth" } },
+          { time: "02:40", label: { ar: "برومبت تحويل الذكاء الاصطناعي إلى مختبر اختراق", en: "AI Security Audit prompt" } },
+        ],
+        setupChecklist: [
+          { ar: "تأكد من وجود .env.local داخل .gitignore وعدم رفع أي مفتاح سري على GitHub", en: "Verify .env.local is in .gitignore" },
+          { ar: "انشر قواعد Firestore Rules / Supabase RLS وأغلق Test Mode تماماً", en: "Deploy Zero-Trust DB rules (never leave Test Mode on)" },
+          { ar: "نفّذ برومبت المراجعة الأمنية Security Audit في شات جديد قبل النشر", en: "Run the AI Security Audit prompt before launch" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "openrouter", "gemini-cli"].includes(t.id)),
+        prompts: [
+          {
+            id: "web-ep5-security-hardening-prompt",
+            title: {
+              ar: "برومبت الحلقة 5 (الجزء 1): تطبيق الـ 6 طبقات الأمنية كاملة",
+              en: "Episode 5 Prompt (Part 1): 6-Layer Security Hardening",
+            },
+            targetTool: "VS Code + Cline / Kilo Code / Antigravity",
+            usageNote: {
+              ar: "يطبق قواعد Zero-Trust وترويسات الأمان ومنع السبام والتحقق على السيرفر دفعة واحدة.",
+              en: "Applies Zero-Trust DB rules, Next.js security headers, validation, and server checks.",
+            },
+            promptText: `Harden this entire Next.js application with 6 production security layers:
+1. Secrets: Ensure all private keys live ONLY in .env.local (listed in .gitignore) and NEVER use NEXT_PUBLIC_ for sensitive secrets.
+2. Database Zero-Trust Rules (Firestore Rules / Supabase RLS):
+   - services: public read, admin-only write.
+   - appointments: validated create allowed; read ONLY by admin or owning user (uid match); update/delete admin-only.
+   - users: user reads own profile only and can NEVER modify their own 'role' field.
+3. Forms & APIs: Add strict schema validation, sanitize inputs against XSS/injection, add a hidden Honeypot field against bots, and apply IP rate limiting.
+4. next.config.ts Security Headers: Set poweredByHeader: false and add Strict-Transport-Security, X-Frame-Options: SAMEORIGIN, X-Content-Type-Options: nosniff, Referrer-Policy, and Permissions-Policy.
+5. Server-Side Auth: Every admin API route must verify the Firebase/Supabase ID token and admin role on the server before executing.`,
+          },
+          {
+            id: "web-ep5-ai-audit-prompt",
+            title: {
+              ar: "برومبت الحلقة 5 (الجزء 2): مراجعة الاختراق والأمان الشاملة (AI Security Audit)",
+              en: "Episode 5 Prompt (Part 2): AI Cybersecurity Audit",
+            },
+            targetTool: "New Chat in VS Code / Antigravity / Cline",
+            usageNote: {
+              ar: "افتح شات جديداً قبل الإطلاق والصق هذا البرومبت ليفحص الذكاء الاصطناعي مشروعك كمهندس أمن سيبراني.",
+              en: "Run in a fresh chat before launch to catch and patch any vulnerability.",
+            },
+            promptText: `Act as a Senior Application Security Engineer. Perform a thorough Security Audit across all files in this repository:
+1. Scan for hardcoded secrets, API keys, or exposed private env vars.
+2. Audit Firestore Rules / Supabase RLS for unauthorized read/write or role escalation.
+3. Verify every API route enforces server-side authentication, authorization, input validation, and path-traversal protection.
+4. Check next.config headers and form anti-spam defenses.
+Output a prioritized vulnerability report and immediately patch every issue found.`,
+          },
+        ],
+      },
+      {
+        id: "web-ep-06",
+        slug: "deploy-seo-geo-aeo-and-pricing",
+        access: "web_free",
+        durationMinutes: 4,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/free-ai-coding-websites/ep6.mp4",
+        videoPoster: "https://media.ahmedelgarhy.com/courses/free-ai-coding-websites/ep6-poster.jpg",
+        episodeLabel: { ar: "الحلقة السادسة والختامية (3:57)", en: "Episode 6 Finale (3:57)" },
+        title: {
+          ar: "النشر الاحترافي والسيو الحديث (SEO + GEO + AEO) وكيف تسعّر وتبيع للعملاء",
+          en: "Free Deployment, Modern SEO/GEO/AEO & Selling Websites to Clients",
+        },
+        summary: {
+          ar: "رفع الموقع لايف مجاناً مع HTTPS وربط الدومين، تهيئة الموقع لتصدر بحث جوجل وإجابات ChatGPT وPerplexity (Metadata + JSON-LD + sitemap.xml + robots.txt + llms.txt)، فحص PageSpeed +90%، وخطة الباقات الـ 3 لبيع المواقع للعيادات والشركات.",
+          en: "Deploy live for $0 with HTTPS & custom domain, wire complete SEO/GEO/AEO (Metadata, JSON-LD, sitemap, robots, llms.txt), pass PageSpeed 90+, and package 3 profitable client tiers.",
+        },
+        outcome: {
+          ar: "موقع حيّ متصدر لجوجل ومحركات الذكاء الاصطناعي + خطة تسعير وبيع جاهزة لبدء دخلك فوراً.",
+          en: "A live, search- & AI-indexed site plus a 3-tier agency pricing model.",
+        },
+        chapters: [
+          { time: "00:00", label: { ar: "النشر المجاني على Vercel / Cloudflare وربط الدومين", en: "Free deployment & DNS domain" } },
+          { time: "00:44", label: { ar: "السيو الحديث (SEO + GEO + AEO + llms.txt)", en: "SEO + GEO + AEO + llms.txt" } },
+          { time: "01:52", label: { ar: "فحص PageSpeed +90% والتجربة الحقيقية على الموبايل", en: "PageSpeed 90+ & live mobile QA" } },
+          { time: "02:28", label: { ar: "الباقات الـ 3 لتسعير وبيع المواقع للعملاء", en: "3-tier client pricing & sales" } },
+        ],
+        setupChecklist: [
+          { ar: "ارفع الكود على مستودع Private في GitHub وأضف متغيرات .env في الاستضافة", en: "Push to private GitHub repo and add .env vars on hosting" },
+          { ar: "افحص رابط الموقع على PageSpeed Insights وتأكد من درجات خضراء +90%", en: "Verify 90+ scores on Google PageSpeed Insights" },
+          { ar: "تحقق من فتح /sitemap.xml و /robots.txt و /llms.txt بـ HTTP 200", en: "Verify /sitemap.xml, /robots.txt, and /llms.txt return HTTP 200" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "gemini-cli"].includes(t.id)),
+        prompts: [
+          {
+            id: "web-ep6-seo-geo-aeo-prompt",
+            title: {
+              ar: "برومبت الحلقة 6: تهيئة السيو الحديث ومحركات الذكاء الاصطناعي (SEO + GEO + AEO)",
+              en: "Episode 6 Prompt: Complete SEO + GEO + AEO + llms.txt Setup",
+            },
+            targetTool: "VS Code + Cline / Kilo Code / Antigravity",
+            usageNote: {
+              ar: "يهيّئ موقعك بالكامل للظهور في نتائج Google الأولى وفي إجابات ChatGPT وPerplexity وGemini.",
+              en: "Optimizes your site for Google Search and AI answer engines (ChatGPT, Perplexity, Gemini).",
+            },
+            promptText: `Configure complete modern SEO, GEO (Generative Engine Optimization), and AEO (Answer Engine Optimization) for this Next.js site:
+1. Metadata & Open Graph: Add crisp Arabic titles, meta descriptions, canonical URLs, and Open Graph share images on every public page.
+2. JSON-LD Structured Data: Embed valid MedicalClinic / LocalBusiness, Service, and FAQPage schemas with clear pricing, location, and booking links.
+3. Dynamic src/app/sitemap.ts listing all public pages with clean priorities and lastModified timestamps.
+4. src/app/robots.ts explicitly welcoming Googlebot, Bingbot, GPTBot, ChatGPT-User, OAI-SearchBot, PerplexityBot, ClaudeBot, and Google-Extended while disallowing /admin, /portal, /auth, and /api.
+5. public/llms.txt providing a concise, authoritative Markdown summary of the business, services, pricing, and direct booking URLs for AI crawlers.`,
+          },
+        ],
       },
     ],
   },
