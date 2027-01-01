@@ -298,10 +298,12 @@ const NAV_TABS = [
 export function AuraFashionStoreClient() {
   const [dark, setDark] = useState(false);
   const [currency, setCurrency] = useState<CurrencyCode>("EGP");
+  const [currencyMenuOpen, setCurrencyMenuOpen] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [activeDepartment, setActiveDepartment] = useState<DepartmentId>("all");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
+  const [sortMenuOpen, setSortMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [wishlist, setWishlist] = useState<string[]>(["aura-obsidian-overcoat"]);
@@ -664,28 +666,56 @@ export function AuraFashionStoreClient() {
               <Search className="h-4 w-4" />
             </button>
 
-            {/* Currency Selector (RTL clean custom arrow) */}
+            {/* Custom Apple-Style Currency Dropdown (Zero native select arrows!) */}
             <div className="relative">
-              <select
+              <button
+                type="button"
                 aria-label="العملة"
-                value={currency}
-                onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-                style={{ appearance: "none", WebkitAppearance: "none", MozAppearance: "none" }}
-                className={`h-9 !appearance-none rounded-full pr-3 pl-7 text-[12px] font-bold cursor-pointer focus:outline-none ${secondaryBtn}`}
+                onClick={() => setCurrencyMenuOpen((v) => !v)}
+                className={`h-9 px-3 rounded-full inline-flex items-center gap-1.5 text-[12px] font-bold transition-colors ${secondaryBtn}`}
               >
-                {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
-                  <option
-                    key={code}
-                    value={code}
-                    className={dark ? "!bg-[#1C1C1E] !text-white" : "!bg-white !text-[#1D1D1F]"}
+                <span>{CURRENCIES[currency].label}</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${mutedText} ${
+                    currencyMenuOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              {currencyMenuOpen && (
+                <>
+                  <div
+                    className="fixed inset-0 z-40"
+                    onClick={() => setCurrencyMenuOpen(false)}
+                  />
+                  <div
+                    className={`absolute left-0 mt-2 z-50 w-28 rounded-2xl p-1.5 border shadow-2xl ${elevatedBg} ${borderCol}`}
                   >
-                    {CURRENCIES[code].label}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                className={`pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 ${mutedText}`}
-              />
+                    {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => {
+                      const active = currency === code;
+                      return (
+                        <button
+                          key={code}
+                          type="button"
+                          onClick={() => {
+                            setCurrency(code);
+                            setCurrencyMenuOpen(false);
+                          }}
+                          className={`w-full h-8 px-3 rounded-xl text-[12px] font-bold flex items-center justify-between transition-colors ${
+                            active
+                              ? primaryBtn
+                              : dark
+                                ? "!text-[#F5F5F7] hover:!bg-white/10"
+                                : "!text-[#1D1D1F] hover:!bg-black/5"
+                          }`}
+                        >
+                          <span>{CURRENCIES[code].label}</span>
+                          {active && <Check className="h-3.5 w-3.5" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Light / Dark Toggle */}
@@ -894,32 +924,63 @@ export function AuraFashionStoreClient() {
           </div>
         </div>
 
-        {/* 4-Column Apple Trust & Service Strip */}
-        <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {/* 4-Column Radiant Photo-Backed Luxury E-Commerce Feature Cards */}
+        <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[
-            { icon: Truck, title: "توصيل سريع 48 ساعة", sub: "لمصر والسعودية والإمارات" },
-            { icon: RotateCcw, title: "استبدال مجاني 14 يوماً", sub: "تجربة مقاس بدون قلق" },
-            { icon: ShieldCheck, title: "خامات طبيعية معتمدة", sub: "صوف كشمير وجلد إيطالي" },
-            { icon: CreditCard, title: "دفع مرن وآمن 100%", sub: "عند الاستلام أو بطاقة" },
-          ].map((item, idx) => {
-            const Icon = item.icon;
-            return (
+            {
+              tag: "EXPRESS 48H",
+              title: "توصيل سريع خلال 48 ساعة",
+              sub: "تغليف فاخر لمصر والسعودية والإمارات",
+              image: "/demo/fashion/feat-delivery.jpg",
+            },
+            {
+              tag: "14-DAY FIT",
+              title: "استبدال مجاني خلال 14 يوماً",
+              sub: "تجربة مقاس مريحة بدون أي قلق",
+              image: "/demo/fashion/feat-exchange.jpg",
+            },
+            {
+              tag: "PURE CRAFT",
+              title: "خامات طبيعية معتمدة 100%",
+              sub: "صوف كشمير أسترالي وجلد إيطالي",
+              image: "/demo/fashion/feat-materials.jpg",
+            },
+            {
+              tag: "SECURE PAY",
+              title: "دفع مرن ومشفّر بالكامل",
+              sub: "عند الاستلام أو بطاقة أو تقسيط",
+              image: "/demo/fashion/feat-payment.jpg",
+            },
+          ].map((item, idx) => (
+            <div
+              key={idx}
+              className={`group relative overflow-hidden rounded-[22px] sm:rounded-[26px] min-h-[155px] sm:min-h-[175px] border flex items-end ${borderCol}`}
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+              />
               <div
-                key={idx}
-                className={`rounded-2xl p-4 border flex items-center gap-3 ${surfaceBg} ${borderCol}`}
-              >
-                <div
-                  className={`h-10 w-10 rounded-xl shrink-0 flex items-center justify-center ${elevatedBg} border ${borderCol}`}
-                >
-                  <Icon className={`h-4 w-4 ${accentText}`} />
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(10,10,12,0.10) 0%, rgba(10,10,12,0.55) 55%, rgba(10,10,12,0.88) 100%)",
+                }}
+              />
+              <div className="relative z-10 p-3.5 sm:p-4 text-white w-full">
+                <span className="inline-block rounded-full bg-white/18 backdrop-blur-md border border-white/20 px-2.5 py-0.5 text-[9px] font-bold tracking-[0.14em] uppercase text-white/95">
+                  {item.tag}
+                </span>
+                <div className="mt-1.5 text-[13px] sm:text-[14px] font-black leading-snug text-white">
+                  {item.title}
                 </div>
-                <div className="min-w-0">
-                  <div className="text-[13px] font-bold truncate">{item.title}</div>
-                  <div className={`text-[11px] truncate ${mutedText}`}>{item.sub}</div>
+                <div className="mt-0.5 text-[11px] leading-snug text-white/85">
+                  {item.sub}
                 </div>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </section>
 
@@ -970,7 +1031,7 @@ export function AuraFashionStoreClient() {
                   }}
                 />
                 <div className="absolute top-4 right-4">
-                  <span className="rounded-full bg-white/88 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-[#1D1D1F]">
+                  <span className="rounded-full !bg-white/92 backdrop-blur-md px-3 py-1 text-[11px] font-bold !text-[#1D1D1F]">
                     {dept.countLabel}
                   </span>
                 </div>
@@ -1030,43 +1091,72 @@ export function AuraFashionStoreClient() {
               );
             })}
 
-            {/* Sort Dropdown (RTL custom chevron) */}
+            {/* Custom Apple Sort Dropdown (Zero native select arrows!) */}
             <div className="relative mr-auto sm:mr-0">
-              <select
+              <button
+                type="button"
                 aria-label="ترتيب المنتجات"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                style={{ appearance: "none", WebkitAppearance: "none", MozAppearance: "none" }}
-                className={`h-9 !appearance-none rounded-full pr-4 pl-9 text-[12px] font-bold cursor-pointer focus:outline-none ${secondaryBtn}`}
+                onClick={() => setSortMenuOpen((v) => !v)}
+                className={`h-9 px-3.5 rounded-full inline-flex items-center gap-2 text-[12px] font-bold transition-colors ${secondaryBtn}`}
               >
-                <option
-                  value="featured"
-                  className={dark ? "!bg-[#1C1C1E] !text-white" : "!bg-white !text-[#1D1D1F]"}
-                >
-                  الأكثر تميزاً
-                </option>
-                <option
-                  value="newest"
-                  className={dark ? "!bg-[#1C1C1E] !text-white" : "!bg-white !text-[#1D1D1F]"}
-                >
-                  الأحدث وصولاً
-                </option>
-                <option
-                  value="price-asc"
-                  className={dark ? "!bg-[#1C1C1E] !text-white" : "!bg-white !text-[#1D1D1F]"}
-                >
-                  السعر: من الأقل للأعلى
-                </option>
-                <option
-                  value="price-desc"
-                  className={dark ? "!bg-[#1C1C1E] !text-white" : "!bg-white !text-[#1D1D1F]"}
-                >
-                  السعر: من الأعلى للأقل
-                </option>
-              </select>
-              <SlidersHorizontal
-                className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 ${mutedText}`}
-              />
+                <SlidersHorizontal className={`h-3.5 w-3.5 ${mutedText}`} />
+                <span>
+                  {sortBy === "featured"
+                    ? "الأكثر تميزاً"
+                    : sortBy === "newest"
+                      ? "الأحدث وصولاً"
+                      : sortBy === "price-asc"
+                        ? "الأقل سعراً"
+                        : "الأعلى سعراً"}
+                </span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${mutedText} ${
+                    sortMenuOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              {sortMenuOpen && (
+                <>
+                  <div
+                    className="fixed inset-0 z-40"
+                    onClick={() => setSortMenuOpen(false)}
+                  />
+                  <div
+                    className={`absolute left-0 mt-2 z-50 w-44 rounded-2xl p-1.5 border shadow-2xl ${elevatedBg} ${borderCol}`}
+                  >
+                    {(
+                      [
+                        { id: "featured", label: "الأكثر تميزاً" },
+                        { id: "newest", label: "الأحدث وصولاً" },
+                        { id: "price-asc", label: "السعر: من الأقل للأعلى" },
+                        { id: "price-desc", label: "السعر: من الأعلى للأقل" },
+                      ] as Array<{ id: SortOption; label: string }>
+                    ).map((opt) => {
+                      const active = sortBy === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => {
+                            setSortBy(opt.id);
+                            setSortMenuOpen(false);
+                          }}
+                          className={`w-full h-9 px-3 rounded-xl text-[12px] font-bold flex items-center justify-between transition-colors ${
+                            active
+                              ? primaryBtn
+                              : dark
+                                ? "!text-[#F5F5F7] hover:!bg-white/10"
+                                : "!text-[#1D1D1F] hover:!bg-black/5"
+                          }`}
+                        >
+                          <span>{opt.label}</span>
+                          {active && <Check className="h-3.5 w-3.5" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -1130,16 +1220,26 @@ export function AuraFashionStoreClient() {
                       </button>
                     </div>
 
-                    {/* Hover/Touch Quick-Add Size Bar */}
-                    <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-white/92 dark:bg-black/80 backdrop-blur-xl p-2.5 shadow-lg border border-black/[0.06] translate-y-2 opacity-95 sm:opacity-0 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 transition-all duration-300">
+                    {/* Hover/Touch Quick-Add Size Bar (100% immune to parent dark CSS) */}
+                    <div
+                      className={`absolute inset-x-3 bottom-3 rounded-2xl backdrop-blur-xl p-2.5 shadow-lg border translate-y-0 sm:translate-y-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 transition-all duration-300 ${
+                        dark
+                          ? "!bg-[#1C1C1E]/95 !border-white/15"
+                          : "!bg-white/95 !border-black/[0.08]"
+                      }`}
+                    >
                       <div className="flex items-center justify-between px-1 mb-1.5">
-                        <span className="text-[11px] font-bold text-[#1D1D1F]">
+                        <span
+                          className={`text-[11px] font-bold ${
+                            dark ? "!text-[#F5F5F7]" : "!text-[#1D1D1F]"
+                          }`}
+                        >
                           إضافة سريعة بالمقاس:
                         </span>
                         <button
                           type="button"
                           onClick={() => openQuickView(product)}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F4C4C] hover:underline"
+                          className={`inline-flex items-center gap-1 text-[11px] font-bold hover:underline ${accentText}`}
                         >
                           <Eye className="h-3 w-3" />
                           <span>تفاصيل</span>
@@ -1151,7 +1251,11 @@ export function AuraFashionStoreClient() {
                             key={size}
                             type="button"
                             onClick={() => addToCart(product, selectedColor, size, 1)}
-                            className="flex-1 min-w-[38px] h-8 rounded-xl !bg-[#F5F5F7] !text-[#1D1D1F] hover:!bg-[#1D1D1F] hover:!text-white text-[12px] font-bold transition-colors"
+                            className={`flex-1 min-w-[38px] h-8 rounded-xl text-[12px] font-bold transition-colors ${
+                              dark
+                                ? "!bg-[#2C2C2E] !text-[#F5F5F7] hover:!bg-[#F5F5F7] hover:!text-[#000000]"
+                                : "!bg-[#F5F5F7] !text-[#1D1D1F] hover:!bg-[#1D1D1F] hover:!text-[#FFFFFF]"
+                            }`}
                           >
                             {size}
                           </button>
@@ -1275,7 +1379,7 @@ export function AuraFashionStoreClient() {
                 type="button"
                 aria-label="إغلاق"
                 onClick={() => setQuickViewProduct(null)}
-                className="absolute top-4 left-4 h-9 w-9 rounded-full bg-white/90 text-[#1D1D1F] flex items-center justify-center shadow-md md:hidden"
+                className="absolute top-4 left-4 h-9 w-9 rounded-full !bg-white/95 !text-[#1D1D1F] flex items-center justify-center shadow-md md:hidden"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1484,7 +1588,7 @@ export function AuraFashionStoreClient() {
                   </span>
                   <span className={accentText}>{shippingProgress}%</span>
                 </div>
-                <div className="h-1.5 w-full rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                <div className={`h-1.5 w-full rounded-full overflow-hidden ${dark ? "!bg-white/15" : "!bg-black/10"}`}>
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${dark ? "!bg-[#5EEAD4]" : "!bg-[#0F4C4C]"}`}
                     style={{ width: `${shippingProgress}%` }}
