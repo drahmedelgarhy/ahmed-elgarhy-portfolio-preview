@@ -544,6 +544,7 @@ export function AuraFashionStoreClient() {
   const elevatedBg = dark ? "!bg-[#1C1C1E]" : "!bg-[#FFFFFF]";
   const borderCol = dark ? "!border-white/10" : "!border-black/[0.08]";
   const mutedText = dark ? "!text-[#98989D]" : "!text-[#6E6E73]";
+  const accentText = dark ? "!text-[#5EEAD4]" : "!text-[#0F4C4C]";
   const primaryBtn = dark
     ? "!bg-[#F5F5F7] !text-[#000000] hover:!bg-white"
     : "!bg-[#1D1D1F] !text-[#FFFFFF] hover:!bg-[#000000]";
@@ -669,7 +670,8 @@ export function AuraFashionStoreClient() {
                 aria-label="العملة"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-                className={`h-9 appearance-none rounded-full pr-3 pl-7 text-[12px] font-bold cursor-pointer focus:outline-none ${secondaryBtn}`}
+                style={{ appearance: "none", WebkitAppearance: "none", MozAppearance: "none" }}
+                className={`h-9 !appearance-none rounded-full pr-3 pl-7 text-[12px] font-bold cursor-pointer focus:outline-none ${secondaryBtn}`}
               >
                 {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
                   <option
@@ -868,7 +870,7 @@ export function AuraFashionStoreClient() {
                     const p = PRODUCTS.find((item) => item.id === currentSlide.featuredProductId);
                     if (p) openQuickView(p);
                   }}
-                  className="h-12 px-5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-[14px] font-bold hover:bg-white/25 transition-all"
+                  className="h-12 px-5 rounded-full !bg-white/15 backdrop-blur-md !border !border-white/25 !text-white text-[14px] font-bold hover:!bg-white/25 transition-all"
                 >
                   {currentSlide.secondaryLabel}
                 </button>
@@ -884,7 +886,7 @@ export function AuraFashionStoreClient() {
                   aria-label={`عرض ${s.eyebrow}`}
                   onClick={() => setActiveSlide(idx)}
                   className={`h-1.5 rounded-full transition-all duration-500 ${
-                    idx === activeSlide ? "w-12 bg-white" : "w-5 bg-white/40 hover:bg-white/70"
+                    idx === activeSlide ? "w-12 !bg-white" : "w-5 !bg-white/40 hover:!bg-white/70"
                   }`}
                 />
               ))}
@@ -909,7 +911,7 @@ export function AuraFashionStoreClient() {
                 <div
                   className={`h-10 w-10 rounded-xl shrink-0 flex items-center justify-center ${elevatedBg} border ${borderCol}`}
                 >
-                  <Icon className="h-4 w-4 text-[#0F4C4C]" />
+                  <Icon className={`h-4 w-4 ${accentText}`} />
                 </div>
                 <div className="min-w-0">
                   <div className="text-[13px] font-bold truncate">{item.title}</div>
@@ -925,7 +927,7 @@ export function AuraFashionStoreClient() {
       <section id="store-departments" className="mx-auto max-w-[1280px] px-4 sm:px-6 py-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
           <div>
-            <p className="text-[12px] font-bold tracking-[0.14em] uppercase text-[#0F4C4C]">
+            <p className={`text-[12px] font-bold tracking-[0.14em] uppercase ${accentText}`}>
               CURATED DEPARTMENTS
             </p>
             <h2 className="mt-1 text-[28px] sm:text-[36px] font-black tracking-tight">
@@ -977,7 +979,7 @@ export function AuraFashionStoreClient() {
                     <h3 className="text-[20px] font-black leading-tight">{dept.title}</h3>
                     <p className="mt-1 text-[12px] text-white/80 line-clamp-2">{dept.subtitle}</p>
                   </div>
-                  <span className="h-9 w-9 shrink-0 rounded-full bg-white text-[#1D1D1F] flex items-center justify-center transition-transform group-hover:-translate-x-1">
+                  <span className="h-9 w-9 shrink-0 rounded-full !bg-white !text-[#1D1D1F] flex items-center justify-center transition-transform group-hover:-translate-x-1">
                     <ArrowLeft className="h-4 w-4" />
                   </span>
                 </div>
@@ -991,7 +993,7 @@ export function AuraFashionStoreClient() {
       <section id="store-catalog" className="mx-auto max-w-[1280px] px-4 sm:px-6 py-10 pb-28 sm:pb-20">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
           <div>
-            <p className="text-[12px] font-bold tracking-[0.14em] uppercase text-[#0F4C4C]">
+            <p className={`text-[12px] font-bold tracking-[0.14em] uppercase ${accentText}`}>
               {showWishlistOnly ? "SAVED WISHLIST" : "THE COLLECTION"}
             </p>
             <h2 className="mt-1 text-[28px] sm:text-[36px] font-black tracking-tight">
@@ -1034,7 +1036,8 @@ export function AuraFashionStoreClient() {
                 aria-label="ترتيب المنتجات"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className={`h-9 appearance-none rounded-full pr-4 pl-9 text-[12px] font-bold cursor-pointer focus:outline-none ${secondaryBtn}`}
+                style={{ appearance: "none", WebkitAppearance: "none", MozAppearance: "none" }}
+                className={`h-9 !appearance-none rounded-full pr-4 pl-9 text-[12px] font-bold cursor-pointer focus:outline-none ${secondaryBtn}`}
               >
                 <option
                   value="featured"
@@ -1282,7 +1285,7 @@ export function AuraFashionStoreClient() {
             <div className="p-6 sm:p-8 flex flex-col">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="text-[11px] font-bold tracking-wider uppercase text-[#0F4C4C]">
+                  <span className={`text-[11px] font-bold tracking-wider uppercase ${accentText}`}>
                     {quickViewProduct.departmentLabel} · {quickViewProduct.sku}
                   </span>
                   <h3 className="mt-1 text-[22px] font-black leading-snug">
@@ -1349,7 +1352,7 @@ export function AuraFashionStoreClient() {
                   <button
                     type="button"
                     onClick={() => setSizeGuideOpen((v) => !v)}
-                    className="inline-flex items-center gap-1 text-[12px] font-bold text-[#0F4C4C] hover:underline"
+                    className={`inline-flex items-center gap-1 text-[12px] font-bold hover:underline ${accentText}`}
                   >
                     <Ruler className="h-3.5 w-3.5" />
                     <span>دليل المقاسات</span>
@@ -1474,16 +1477,16 @@ export function AuraFashionStoreClient() {
               <div className={`px-5 py-3 border-b ${borderCol} ${surfaceBg}`}>
                 <div className="flex items-center justify-between text-[12px] font-bold mb-1.5">
                   <span className="inline-flex items-center gap-1.5">
-                    <Truck className="h-3.5 w-3.5 text-[#0F4C4C]" />
+                    <Truck className={`h-3.5 w-3.5 ${accentText}`} />
                     {remainingForFreeShipping === 0
                       ? "مبروك! حصلت على شحن سريع مجاني"
                       : `أضف ${formatPrice(remainingForFreeShipping, currency)} للشحن المجاني`}
                   </span>
-                  <span className="text-[#0F4C4C]">{shippingProgress}%</span>
+                  <span className={accentText}>{shippingProgress}%</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#0F4C4C] transition-all duration-500"
+                    className={`h-full rounded-full transition-all duration-500 ${dark ? "!bg-[#5EEAD4]" : "!bg-[#0F4C4C]"}`}
                     style={{ width: `${shippingProgress}%` }}
                   />
                 </div>
@@ -1693,7 +1696,7 @@ export function AuraFashionStoreClient() {
                         value={promoInput}
                         onChange={(e) => setPromoInput(e.target.value)}
                         placeholder="كود الخصم (جرّب ELGARHY10)"
-                        className={`flex-1 bg-transparent text-[13px] font-semibold focus:outline-none ${
+                        className={`flex-1 !bg-transparent !border-0 !shadow-none text-[13px] font-semibold focus:outline-none ${
                           dark ? "!text-white placeholder:!text-[#98989D]" : "!text-[#1D1D1F] placeholder:!text-[#6E6E73]"
                         }`}
                       />
@@ -1706,7 +1709,7 @@ export function AuraFashionStoreClient() {
                       </button>
                     </div>
                     {promoApplied && (
-                      <p className="mt-1.5 text-[11px] font-bold text-[#0F4C4C]">
+                      <p className={`mt-1.5 text-[11px] font-bold ${accentText}`}>
                         ✓ تم تطبيق خصم 10% (ELGARHY10)
                       </p>
                     )}
@@ -1727,14 +1730,14 @@ export function AuraFashionStoreClient() {
                     <span className="font-bold">{formatPrice(subtotalUsd, currency)}</span>
                   </div>
                   {promoApplied && (
-                    <div className="flex justify-between text-[#0F4C4C] font-bold">
+                    <div className={`flex justify-between font-bold ${accentText}`}>
                       <span>خصم كود ELGARHY10 (10%)</span>
                       <span>− {formatPrice(discountUsd, currency)}</span>
                     </div>
                   )}
                   <div className="flex justify-between">
                     <span className={mutedText}>الشحن السريع</span>
-                    <span className="font-bold text-[#0F4C4C]">
+                    <span className={`font-bold ${accentText}`}>
                       {shippingUsd === 0 ? "مجاني" : formatPrice(shippingUsd, currency)}
                     </span>
                   </div>
@@ -1751,7 +1754,7 @@ export function AuraFashionStoreClient() {
                     className="w-full h-12 rounded-full !bg-[#0F4C4C] !text-white text-[14px] font-extrabold flex items-center justify-between px-5 hover:!bg-[#0B3B3B] transition-colors"
                   >
                     <span>المتابعة لإتمام الطلب</span>
-                    <span className="h-7 w-7 rounded-full bg-white text-[#0F4C4C] flex items-center justify-center">
+                    <span className="h-7 w-7 rounded-full !bg-white !text-[#0F4C4C] flex items-center justify-center">
                       <ArrowLeft className="h-4 w-4" />
                     </span>
                   </button>
