@@ -1207,205 +1207,361 @@ Output a prioritized vulnerability report and immediately patch every issue foun
       "متجر الكتروني مصر والسعودية",
     ],
     level: { ar: "متوسط إلى متقدم", en: "Intermediate to Advanced" },
-    totalDurationIso: "PT1H22M",
-    totalDurationLabel: { ar: "ساعة و22 دقيقة", en: "1h 22m" },
+    totalDurationIso: "PT21M",
+    totalDurationLabel: { ar: "21 دقيقة · 6 حلقات شاملة", en: "21 min · 6 Complete Episodes" },
     accessBadge: {
-      ar: "الحلقة الأولى مفتوحة · الباقي داخل التطبيق",
-      en: "Episode 1 Open · Full Track in App",
+      ar: "الكورس مكتمل بالكامل · 6 حلقات مجانية 100%",
+      en: "Complete Course · All 6 Episodes 100% Free",
     },
-    toolsHighlight: ["Next.js", "Meta Pixel & CAPI", "GA4 / GTM", "COD & WhatsApp"],
+    toolsHighlight: ["Next.js + Tailwind", "Apple Bag & 4 Currencies", "Paymob / Stripe / Tabby", "Meta Pixel & CAPI"],
     aeoDirectAnswer: {
-      ar: "يركّز كورس المتاجر الإلكترونية الجاهزة من أحمد الجارحي على بناء متجر تجاري سريع بعمولة مبيعات صفر بالمئة، مهيأ لإعلانات مصر والخليج عبر الدفع عند الاستلام وطلبات واتساب، وربط التتبع الدقيق Meta Pixel وConversions API وGA4، مع خطة تسعير لإعادة بيع المتجر للعملاء بقيمة تتراوح بين 200 و500 دولار.",
-      en: "This course covers building fast zero-commission e-commerce storefronts tailored for Egypt & GCC paid ads—including COD, WhatsApp orders, deduplicated Meta Pixel/CAPI + GA4 tracking, and how to sell turnkey stores for $200–$500.",
+      ar: "يشرح كورس بناء المتاجر الإلكترونية الجاهزة بالذكاء الاصطناعي من أحمد الجارحي (تطبيق حي على متجر دار أورا ahmedelgarhy.com/stores/demo/fashion) كيفية بناء وبيع متجر احترافي بمستوى Apple Store بدون عمولات شهرية: متوسط الأسعار والأرباح في مصر والخليج، العرض التلقائي وبطاقات 8K والمعاينة السريعة ودليل المقاسات، سلة المشتريات الذكية بشريط الشحن المجاني وكود ELGARHY10، قاعدة بيانات المخزون ولوحة التاجر، بوابات الدفع الإلكتروني مع حماية 6 طبقات، وتتبع Meta Pixel وCAPI وGA4.",
+      en: "This 6-episode masterclass teaches how to engineer and sell zero-commission Apple-grade online stores (live demo at ahmedelgarhy.com/stores/demo/fashion): Egypt & GCC market pricing, auto-playing hero & 8K feature cards, Quick View & size guide, Apple Bag Drawer with free-shipping bar & promo codes, real-time inventory DB & /admin merchant dashboard, Paymob/Stripe/Tabby payments with 6-layer security, and deduplicated Meta Pixel/CAPI + GA4.",
     },
     geoFacts: [
       {
-        label: { ar: "الأسواق المستهدفة", en: "Markets" },
-        value: { ar: "مصر، السعودية، الإمارات، قطر، الكويت", en: "Egypt, KSA, UAE, Qatar & Kuwait" },
+        label: { ar: "المتجر التطبيقي الحيّ", en: "Live Interactive Store" },
+        value: { ar: "ahmedelgarhy.com/stores/demo/fashion", en: "ahmedelgarhy.com/stores/demo/fashion" },
       },
       {
-        label: { ar: "عمولة المنصة", en: "Platform Fee" },
-        value: { ar: "0% ملكية كاملة للمتجر", en: "0% · Full code ownership" },
+        label: { ar: "متوسط سعر البيع", en: "Client Market Price" },
+        value: { ar: "15–45 ألف ج.م | 3.5–12 ألف ر.س", en: "15–45K EGP | 3.5–12K SAR" },
       },
       {
-        label: { ar: "التتبع الإعلاني", en: "Tracking Stack" },
-        value: { ar: "Meta Pixel + CAPI + GA4 + GTM", en: "Pixel + CAPI + GA4 + GTM" },
+        label: { ar: "عدد الحلقات", en: "Episodes" },
+        value: { ar: "6 حلقات كاملة 1080p مجاناً 100%", en: "6 Complete 1080p Episodes · 100% Free" },
       },
       {
-        label: { ar: "فرصة الدخل", en: "Client Value" },
-        value: { ar: "تسليم متاجر بـ $200 إلى $500", en: "$200–$500 per store package" },
+        label: { ar: "عمولة المبيعات", en: "Platform Commission" },
+        value: { ar: "0% ملكية كاملة للمتجر", en: "0% · Full Ownership" },
       },
     ],
     teaches: [
       {
-        ar: "تصميم واجهة متجر وتجربة منتج وسلة شراء ترفع معدل التحويل",
-        en: "High-converting product cards, quick checkout & cart UX",
+        ar: "بناء متجر إلكتروني فاخر بمستوى Apple Store بـ 4 عملات وعرض تلقائي 8K وQuick View",
+        en: "Building an Apple-grade store with 4 currencies, auto-hero, 8K cards & Quick View",
       },
       {
-        ar: "تهيئة الدفع عند الاستلام، طلبات واتساب، وبوابات الدفع الإقليمية",
-        en: "Configuring COD, WhatsApp checkout & regional gateways",
+        ar: "سلة مشتريات جانبية ذكية بشريط الشحن المجاني وأكواد الخصم وإتمام الطلب في 30 ثانية",
+        en: "Slide-over Apple Bag Drawer with free-shipping progress bar, promo codes & 30s checkout",
       },
       {
-        ar: "ربط Meta Pixel + Server-Side CAPI مع منع تكرار الأحداث",
-        en: "Deduplicated Meta Pixel & CAPI event architecture",
+        ar: "قاعدة بيانات المنتجات والمخزون التلقائي لكل مقاس + لوحة تحكم التاجر /admin",
+        en: "5-table inventory DB with atomic stock decrement & full /admin merchant dashboard",
       },
       {
-        ar: "تغليف المتجر كباقة جاهزة وتسليمها للعملاء خلال 48–72 ساعة",
-        en: "Packaging turnkey stores delivered in 48–72 hours",
+        ar: "ربط بوابات الدفع (Paymob / Stripe / Tabby) + أمان 6 طبقات + Meta Pixel وCAPI وGA4",
+        en: "Payment gateways (Paymob/Stripe/Tabby), 6-layer security & Meta Pixel/CAPI + GA4",
       },
     ],
     faqs: [
       {
         question: {
-          ar: "ما ميزة بناء متجر خاص مقارنة بالمنصات الشهرية ذات العمولات؟",
-          en: "Why build a custom store instead of monthly-fee SaaS platforms?",
+          ar: "كم متوسط سعر بيع المتجر الإلكتروني في مصر والخليج بعد إتمام الكورس؟",
+          en: "What is the average price to sell a custom store in Egypt & GCC?",
         },
         answer: {
-          ar: "تمنحك المتاجر الخاصة سرعة تحميل أعلى، تحكماً كاملاً في تصميم وتجربة الشراء والتتبع، وعمولة 0% على المبيعات مع ملكية كاملة للمشروع والبيانات.",
-          en: "Custom storefronts deliver faster loads, full tracking and CRO control, 0% transaction fees, and complete ownership of code and customer data.",
+          ar: "في مصر يتراوح سعر المتجر المخصص بين 15,000 و45,000 جنيه مصري (بالإضافة لـ 3,000–8,000 ج.م شهرياً للصيانة والسيو)، وفي السعودية والإمارات بين 3,500 و12,000 ريال/درهم حسب الباقة وبوابات الدفع ولوحة التاجر.",
+          en: "In Egypt custom stores sell for 15,000–45,000 EGP (+ 3,000–8,000 EGP/mo retainer), and in KSA/UAE for 3,500–12,000 SAR/AED depending on scope.",
         },
       },
       {
         question: {
-          ar: "هل يغطي الكورس ربط Meta Pixel وConversions API بشكل صحيح؟",
-          en: "Does the course cover Meta Pixel and Conversions API?",
+          ar: "هل يمكن تجربة المتجر الحيّ الذي يُبنى خلال الكورس؟",
+          en: "Can I preview the live fashion store built in this course?",
         },
         answer: {
-          ar: "نعم، في قسم الماستر كلاس نشرح إرسال نفس `event_id` من المتصفح والسيرفر لمنع تكرار القياس وتحسين دقة استهداف الإعلانات.",
-          en: "Yes. The masterclass walks through matching `event_id` values across browser Pixel and server CAPI for accurate attribution.",
+          ar: "نعم، متجر «دار أورا للأزياء» متاح للتجربة الحية الآن على ahmedelgarhy.com/stores/demo/fashion في الوضعين النهاري والليلي مع السلة التفاعلية وكود الخصم التجريبي ELGARHY10.",
+          en: "Yes, Aura Atelier is live at ahmedelgarhy.com/stores/demo/fashion with Light/Dark modes, interactive Bag Drawer, and promo code ELGARHY10.",
         },
       },
       {
         question: {
-          ar: "كيف يمكنني بيع المتجر كخدمة للعملاء بعد إتمام الكورس؟",
-          en: "How can I sell stores to clients after completing this course?",
+          ar: "كيف يحمي الكورس المتجر من التلاعب في الأسعار واختراق الطلبات؟",
+          en: "How does the course prevent price tampering and data leaks?",
         },
         answer: {
-          ar: "نوفر نموذج تقسيم الباقات (تسليم خلال 48–72 ساعة مع 15 منتجاً جاهزاً) لتقديم عروض واضحة ومربحة لأصحاب البراندات والمتاجر في مصر والخليج.",
-          en: "You get a turnkey delivery blueprint (48–72h launch with 15 ready products) to pitch brands across Egypt and GCC.",
+          ar: "تخصص الحلقة 5 بالكامل لحساب الأسعار والخصومات على السيرفر فقط، التحقق من توقيع Webhook الرقمي لبوابات الدفع، وتطبيق 6 طبقات أمان Zero-Trust ومراجعة اختراق بالذكاء الاصطناعي.",
+          en: "Episode 5 covers server-side price calculation, HMAC webhook verification, 6-layer Zero-Trust security, and AI Security Audit.",
         },
       },
       {
         question: {
-          ar: "هل يمكن معاينة نموذج حي لمتجر مبني بنفس المنهج؟",
-          en: "Can I preview a live demo store built with this approach?",
+          ar: "هل جميع الحلقات الـ 6 والبرومبتات مجانية بالكامل؟",
+          en: "Are all 6 episodes and prompts 100% free?",
         },
         answer: {
-          ar: "نعم، يمكنك استعراض صفحة المتاجر الجاهزة على موقع أحمد الجارحي عبر قسم /stores لمشاهدة تفاصيل الباقات والعروض.",
-          en: "Yes, visit /stores on ahmedelgarhy.com to explore the turnkey store packages and live demos.",
+          ar: "نعم، الكورس بالكامل بحلقاته الـ 6 وخزنة البرومبتات الجاهزة للنسخ مفتوح مجاناً 100% على الموقع وتطبيقات iOS وAndroid وHuawei.",
+          en: "Yes, all 6 episodes and the full copy-ready prompt vault are 100% free on Web, iOS, Android, and Huawei.",
         },
       },
     ],
     lessons: [
       {
         id: "ec-ep-01",
-        slug: "store-cro-architecture",
+        slug: "ecommerce-income-and-apple-setup",
         access: "web_free",
-        durationMinutes: 18,
-        episodeLabel: { ar: "الدرس الافتتاحي", en: "Opening Lesson" },
+        durationMinutes: 4,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/turnkey-ecommerce-stores/ep1.mp4",
+        videoPoster: "https://media.ahmedelgarhy.com/courses/turnkey-ecommerce-stores/ep1-poster.jpg",
+        episodeLabel: { ar: "الحلقة الأولى (4:04)", en: "Episode 1 (4:04)" },
         title: {
-          ar: "معمارية المتجر الإلكتروني عالي التحويل لصفحات الإعلانات",
-          en: "High-Converting E-Commerce Storefront Architecture",
+          ar: "لماذا المتاجر الإلكترونية هي أعلى مهارة ربحاً (الأسعار والأرباح) + التأسيس بمستوى أبل",
+          en: "Why E-Commerce Pays Most (Egypt & GCC Pricing) + Apple-Grade Architecture",
         },
         summary: {
-          ar: "كيف تصمم رحلة المشتري من الضغط على الإعلان حتى إتمام الطلب في أقل عدد من الخطوات.",
-          en: "Design the buyer flow from ad click to confirmed order in minimal taps.",
+          ar: "أرقام السوق الحقيقية لبيع المتاجر في مصر والخليج (15–45 ألف ج.م | 3.5–12 ألف ريال)، جولة في المتجر الحيّ «دار أورا»، وبرومبت التأسيس المعماري بـ Next.js و4 عملات.",
+          en: "Real Egypt & GCC store pricing, live tour of Aura Atelier, and the 5-part Next.js Apple-Minimal store architecture prompt with 4 currencies.",
         },
         outcome: {
-          ar: "مخطط عملي لصفحة المنتج والسلة يقلل هجر الشراء على الهاتف.",
-          en: "A mobile checkout blueprint that reduces cart abandonment.",
+          ar: "تأسيس متجر عربي RTL سريع (< 1 ثانية) بهوية أبل وهيدر احترافي بـ 4 عملات.",
+          en: "A sub-1s Arabic RTL Apple-minimal store foundation with 4-currency header.",
         },
         chapters: [
-          { time: "00:00", label: { ar: "أخطاء المتاجر التقليدية التي تحرق ميزانية الإعلانات", en: "UX flaws that waste ad spend" } },
-          { time: "09:15", label: { ar: "هيكلة صفحة المنتج والسلة السريعة", en: "Product page & quick-cart structure" } },
+          { time: "00:00", label: { ar: "متوسط أسعار وأرباح بيع المتاجر في مصر والخليج", en: "Egypt & GCC store market pricing" } },
+          { time: "00:58", label: { ar: "جولة في متجر دار أورا الحيّ (/stores/demo/fashion)", en: "Live Aura Atelier tour" } },
+          { time: "02:30", label: { ar: "برومبت التأسيس المعماري من 5 عناصر", en: "5-part store architecture prompt" } },
         ],
         setupChecklist: [
-          { ar: "رسم رحلة العميل في 3 خطوات فقط من المنتج إلى التأكيد", en: "Map a 3-tap journey from product to order confirmation" },
+          { ar: "تصفّح المتجر الحيّ على موبايلك: https://ahmedelgarhy.com/stores/demo/fashion", en: "Preview live store: https://ahmedelgarhy.com/stores/demo/fashion" },
+          { ar: "انسخ برومبت التأسيس المعماري للمتجر ونفّذه في VS Code", en: "Run the store architecture prompt in VS Code" },
         ],
-        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "kilo-code", "openrouter"].includes(t.id)),
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "kilo-code", "openrouter", "google-ai-studio"].includes(t.id)),
         prompts: [
           {
-            id: "ec-cro-prompt",
-            title: { ar: "برومبت تصميم بطاقة منتج عالية التحويل", en: "High-Converting Product Card Prompt" },
-            targetTool: "VS Code + AI Agent",
-            usageNote: { ar: "استخدمه لتوليد كارت منتج سريع متجاوب باللغة العربية.", en: "Generates a clean RTL mobile-first product card." },
-            promptText: `Build a fast RTL Arabic e-commerce product card component with crisp image aspect ratio, clear title, concise price & compare-at price, size/variant selector, and instant "اطلب الآن" button wired to a slide-over cart drawer. Ensure zero layout shift and accessible contrast.`,
+            id: "ec-ep1-architecture-prompt",
+            title: { ar: "برومبت الحلقة 1: تأسيس متجر ملابس بمستوى Apple Store (4 عملات + نهاري وليلي)", en: "Episode 1 Prompt: Apple-Grade E-Commerce Store Foundation" },
+            targetTool: "VS Code + Cline / Kilo Code / Antigravity",
+            usageNote: { ar: "يبني هيكل المتجر والهيدر وقائمة العملات المخصصة وهيكل بيانات المنتجات.", en: "Scaffolds the store, custom 4-currency popover, Light/Dark themes & product schema." },
+            promptText: `Build a luxury Arabic RTL fashion e-commerce store ("دار أورا للأزياء — AURA ATELIER") in Next.js App Router + Tailwind CSS + TypeScript.
+Strict Apple Minimal Design:
+- ZERO AI gradients or neon washes.
+- Light Mode: #FFFFFF canvas, #F5F5F7 cards, #1D1D1F text. Dark Mode: #000000 canvas, #111113/#1C1C1E cards, #F5F5F7 text.
+- Sticky minimal header: Brand logo, Department links, Instant search toggle, Custom 4-Currency popover button (EGP, SAR, AED, USD — no native <select> arrows), Light/Dark toggle, Wishlist badge, and Shopping Bag button.
+- Product data model: id, sku, department, title, subtitle, description, fabric, care, priceUsd, compareAtUsd, badge, 8K studio image, colors[], sizes[].`,
           },
         ],
       },
       {
         id: "ec-ep-02",
-        slug: "cod-whatsapp-gateways",
-        access: "app_free",
-        durationMinutes: 20,
-        episodeLabel: { ar: "درس عملي", en: "Hands-On Lesson" },
+        slug: "auto-hero-departments-quickview",
+        access: "web_free",
+        durationMinutes: 3,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/turnkey-ecommerce-stores/ep2.mp4",
+        videoPoster: "https://media.ahmedelgarhy.com/courses/turnkey-ecommerce-stores/ep2-poster.jpg",
+        episodeLabel: { ar: "الحلقة الثانية (3:13)", en: "Episode 2 (3:13)" },
         title: {
-          ar: "الدفع عند الاستلام وطلبات واتساب وبوابات الدفع في مصر والخليج",
-          en: "COD, WhatsApp Orders & Egypt/GCC Payment Gateways",
+          ar: "هندسة عرض المنتجات والتجربة البيعية (الهيرو التلقائي + بطاقات 8K + Quick View + الموبايل)",
+          en: "Auto-Playing Hero, 8K Feature Cards, Quick View & 60fps Mobile UX",
         },
         summary: {
-          ar: "ربط تدفق الطلبات المباشر على واتساب وتهيئة الدفع عبر Paymob ومدى وApple Pay وتابي وتمارا.",
-          en: "Wire instant WhatsApp order messages alongside COD and regional payment gateways.",
+          ar: "بناء الهيرو المتحرك تلقائياً، 4 بطاقات مميزات مصوّرة 8K، تقسيم الأقسام، شريط الإضافة السريعة بالمقاس، نافذة المعاينة السريعة بدليل المقاسات، والنافبار الزجاجي 60fps.",
+          en: "Auto-playing editorial hero, 4 photo-backed 8K feature cards, visual department bento, 1-tap Quick-Add size bar, Quick View with size guide, and 60fps glass navbar.",
         },
         outcome: {
-          ar: "تجربة شراء تناسب سلوك المشتري المصري والخليجي بنسبة 100%.",
-          en: "Checkout matched to local Egypt & GCC buying habits.",
+          ar: "تجربة تسوق احترافية عالية التحويل بتباين مثالي في النهاري والليلي على الموبايل.",
+          en: "A high-converting mobile-first shopping experience verified in Light & Dark modes.",
         },
         chapters: [
-          { time: "00:00", label: { ar: "صياغة رسالة الطلب المنظمة للواتساب", en: "Structured WhatsApp order payloads" } },
-          { time: "10:40", label: { ar: "معايير ربط الدفع الإلكتروني بأمان", en: "Secure gateway integration basics" } },
+          { time: "00:00", label: { ar: "الهيرو التلقائي + 4 بطاقات مميزات 8K", en: "Auto-hero & 8K feature cards" } },
+          { time: "00:46", label: { ar: "تقسيم الأقسام المصوّرة والفلترة والترتيب", en: "Departments & instant filtering" } },
+          { time: "01:30", label: { ar: "الإضافة السريعة بالمقاس + Quick View + دليل المقاسات", en: "Quick-Add, Quick View & size guide" } },
         ],
-        setupChecklist: [],
-        tools: [],
-        prompts: [],
+        setupChecklist: [
+          { ar: "افحص شريط المقاسات السريع في النهاري والليلي للتأكد من وضوح التباين 100%", en: "Verify Quick-Add bar contrast in both Light and Dark modes" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "openrouter"].includes(t.id)),
+        prompts: [
+          {
+            id: "ec-ep2-ux-prompt",
+            title: { ar: "برومبت الحلقة 2: الهيرو التلقائي + بطاقات 8K + Quick View + النافبار الزجاجي", en: "Episode 2 Prompt: Auto-Hero + 8K Features + Quick View + Glass Nav" },
+            targetTool: "VS Code + Cline / Kilo Code / Antigravity",
+            usageNote: { ar: "يضيف جميع عناصر العرض التفاعلي والتنقل السلس في المتجر.", en: "Adds auto-hero, 8K cards, department grid, Quick View & 60fps mobile navbar." },
+            promptText: `Add luxury storefront merchandising UX:
+1. Auto-playing Editorial Hero (5.5s cross-fade, Play/Pause, Prev/Next, progress bars, clean dark legibility scrim, Shop + Quick View CTAs).
+2. 4 photo-backed 8K feature cards (2x2 mobile, 4x1 desktop) with zero text truncation: 48h Express Delivery, 14-Day Free Exchange, Certified Natural Fabrics, Encrypted Checkout.
+3. 4 visual Department cards scrolling smoothly to filter the catalog + custom Sort popover.
+4. Product cards with color swatches, 1-tap Quick-Add Size Bar (crisp contrast in both Light and Dark modes), and a Quick View modal with fabric/care specs + Arabic Size Guide table.
+5. 60fps Curved-Notch Frosted Glass Mobile Bottom Navbar (Home, Departments, Store, Wishlist, Bag).`,
+          },
+        ],
       },
       {
         id: "ec-ep-03",
-        slug: "pixel-capi-ga4",
-        access: "vip_exclusive",
-        durationMinutes: 24,
-        episodeLabel: { ar: "ماستر كلاس VIP", en: "VIP Masterclass" },
+        slug: "apple-bag-and-express-checkout",
+        access: "web_free",
+        durationMinutes: 3,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/turnkey-ecommerce-stores/ep3.mp4",
+        videoPoster: "https://media.ahmedelgarhy.com/courses/turnkey-ecommerce-stores/ep3-poster.jpg",
+        episodeLabel: { ar: "الحلقة الثالثة (3:08)", en: "Episode 3 (3:08)" },
         title: {
-          ar: "ربط Meta Pixel + CAPI + GA4 + GTM بدون تكرار الأحداث",
-          en: "Deduplicated Meta Pixel, CAPI, GA4 & GTM Tracking",
+          ar: "سلة المشتريات الذكية ومضاعفة قيمة الطلب (Apple Bag + الشحن المجاني + أكواد الخصم + واتساب)",
+          en: "Slide-Over Apple Bag, Free Shipping Bar, Promo Codes & 30s Checkout",
         },
         summary: {
-          ar: "تنفيذ التتبع المزدوج من المتصفح والسيرفر لتغذية خوارزميات الإعلانات ببيانات شراء دقيقة.",
-          en: "Server-side deduplication feeding ad algorithms accurate conversion signals.",
+          ar: "بناء درج السلة المنزلق مع شريط تقدم الشحن المجاني لرفع قيمة الفاتورة 30%، كود الخصم الفوري ELGARHY10، إتمام الطلب في 4 حقول فقط بدون تسجيل إجباري، وتأكيد واتساب فوري.",
+          en: "Slide-over Bag Drawer with interactive free-shipping progress bar (+30% AOV), promo code ELGARHY10, 4-field guest Express Checkout, and instant WhatsApp order confirmation.",
         },
         outcome: {
-          ar: "نظام قياس احترافي يرفع كفاءة حملات المبيعات وإعادة الاستهداف.",
-          en: "Reliable attribution across browser and server events.",
+          ar: "تجربة سلة ودفع سريعة تقلل هجر السلة وتضاعف متوسط قيمة الطلب.",
+          en: "Frictionless checkout drawer engineered to maximize conversion and AOV.",
         },
         chapters: [
-          { time: "00:00", label: { ar: "توحيد event_id بين المتصفح والسيرفر", en: "Matching event_id deduplication" } },
+          { time: "00:00", label: { ar: "شريط الشحن المجاني ومضاعفة قيمة الطلب", en: "Free shipping bar & AOV lift" } },
+          { time: "01:30", label: { ar: "أكواد الخصم وExpress Checkout في 30 ثانية", en: "Promo codes & 30s checkout" } },
         ],
-        setupChecklist: [],
-        tools: [],
-        prompts: [],
+        setupChecklist: [
+          { ar: "جرّب كود الخصم ELGARHY10 داخل السلة وتحقق من تحديث الإجمالي بالعملات الـ 4", en: "Test ELGARHY10 promo code across all 4 currencies" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "openrouter"].includes(t.id)),
+        prompts: [
+          {
+            id: "ec-ep3-bag-prompt",
+            title: { ar: "برومبت الحلقة 3: سلة المشتريات الذكية وExpress Checkout وواتساب", en: "Episode 3 Prompt: Slide-Over Apple Bag & Express Checkout" },
+            targetTool: "VS Code + Cline / Kilo Code / Antigravity",
+            usageNote: { ar: "يبني السلة الجانبية بالكامل مع شريط الشحن المجاني وأكواد الخصم وتأكيد واتساب.", en: "Builds the complete Bag Drawer, shipping bar, promo engine & WhatsApp confirmation." },
+            promptText: `Build a Slide-Over Apple Shopping Bag Drawer supporting Light & Dark modes:
+1. Live Free Shipping progress bar showing exact remaining amount and percentage in the selected currency.
+2. Cart item rows with photo, color/size badges, +/- quantity, and remove button.
+3. Promo code box validating "ELGARHY10" for instant 10% discount with live subtotal/discount/shipping/total calculation.
+4. In-drawer 4-field Express Checkout (Name, Phone/WhatsApp, City/Address, Payment: COD / Card & Apple Pay / Installments).
+5. Order confirmation view generating a unique #AURA-XXXX reference ID with a pre-filled 1-click WhatsApp confirmation link.`,
+          },
+        ],
       },
       {
         id: "ec-ep-04",
-        slug: "sell-stores-clients",
-        access: "vip_exclusive",
-        durationMinutes: 20,
-        episodeLabel: { ar: "ماستر كلاس VIP", en: "VIP Masterclass" },
+        slug: "inventory-database-and-merchant-admin",
+        access: "web_free",
+        durationMinutes: 4,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/turnkey-ecommerce-stores/ep4.mp4",
+        videoPoster: "https://media.ahmedelgarhy.com/courses/turnkey-ecommerce-stores/ep4-poster.jpg",
+        episodeLabel: { ar: "الحلقة الرابعة (3:33)", en: "Episode 4 (3:33)" },
         title: {
-          ar: "تسعير وبيع المتاجر الجاهزة للعملاء بقيمة $200 إلى $500",
-          en: "Packaging & Selling Turnkey Stores for $200–$500",
+          ar: "قاعدة بيانات المنتجات والمخزون والطلبات + لوحة تحكم التاجر (/admin)",
+          en: "5-Table Inventory Database, Atomic Stock Decrement & Merchant /admin",
         },
         summary: {
-          ar: "عرض القيمة التجارية، شروط الاستضافة السنوية، وخطة التسليم السريع خلال يومين إلى ثلاثة أيام.",
-          en: "Commercial offer structuring, annual hosting add-ons & 48–72h delivery workflow.",
+          ar: "هيكلة 5 جداول أساسية في Firestore أو Supabase، تطبيق الخصم التلقائي الفوري من المخزون لكل مقاس (Atomic Transaction)، وبناء لوحة تحكم التاجر من 4 شاشات لإدارة المبيعات والطلبات والمنتجات والكوبونات.",
+          en: "Design 5 core tables in Firestore/Supabase, implement atomic per-size stock decrement, and build a 4-tab /admin Merchant Dashboard for analytics, orders, catalog, and coupons.",
         },
         outcome: {
-          ar: "عرض باقات واضح جاهز للاستخدام في حملاتك البيعية.",
-          en: "Ready-to-launch service packages for client acquisition.",
+          ar: "متجر تجاري حيّ بمخزون لحظي ولوحة تحكم تاجر جاهزة للتسليم للعملاء.",
+          en: "A real-time inventory-backed store with a complete merchant admin dashboard.",
         },
-        chapters: [],
-        setupChecklist: [],
-        tools: [],
-        prompts: [],
+        chapters: [
+          { time: "00:00", label: { ar: "الـ 5 جداول الأساسية لقاعدة بيانات المتجر", en: "5 core e-commerce tables" } },
+          { time: "01:08", label: { ar: "الخصم التلقائي من المخزون (Atomic Stock Decrement)", en: "Atomic stock decrement" } },
+          { time: "01:54", label: { ar: "بناء لوحة تحكم التاجر /admin (4 شاشات)", en: "4-tab /admin merchant dashboard" } },
+        ],
+        setupChecklist: [
+          { ar: "اختبر شراء آخر قطعة من مقاس معين وتأكد من تحوله إلى «غير متوفر» تلقائياً", en: "Verify last-unit purchase marks the size out of stock atomically" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "openrouter", "gemini-cli"].includes(t.id)),
+        prompts: [
+          {
+            id: "ec-ep4-db-merchant-prompt",
+            title: { ar: "برومبت الحلقة 4: قاعدة بيانات المتجر (5 جداول) + المخزون التلقائي + لوحة التاجر", en: "Episode 4 Prompt: 5-Table DB + Atomic Inventory + /admin Merchant Panel" },
+            targetTool: "VS Code + Cline / Kilo Code / Antigravity",
+            usageNote: { ar: "ينشئ قاعدة البيانات والخصم التلقائي للمخزون ولوحة تحكم التاجر الكاملة.", en: "Wires Firestore/Supabase, atomic stock transactions & /admin dashboard." },
+            promptText: `Connect this e-commerce store to Firebase Firestore (or Supabase) via .env.local with 5 collections:
+1. products (title, department, images, priceUsd, compareAtUsd, colors, stockBySize: Record<string, number>, active)
+2. orders (orderId, customer, items, couponCode, paymentMethod, total, status: 'new'|'processing'|'shipped'|'delivered'|'cancelled', createdAt)
+3. coupons (code, percentOff, expiresAt, active)
+4. customers (uid, name, phone, city, orderCount)
+5. store_settings (freeShippingThresholdUsd, shippingRatesByCity)
+Use an Atomic Transaction on order creation to verify and decrement stockBySize[size] safely.
+Build an Arabic RTL Merchant Dashboard at /admin with 4 views: Sales & Low-Stock KPIs, Orders Manager (status switcher + invoice print + WhatsApp CTA), Products & Stock Editor, and Coupons & Shipping Settings.`,
+          },
+        ],
+      },
+      {
+        id: "ec-ep-05",
+        slug: "payment-gateways-and-six-layer-security",
+        access: "web_free",
+        durationMinutes: 4,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/turnkey-ecommerce-stores/ep5.mp4",
+        videoPoster: "https://media.ahmedelgarhy.com/courses/turnkey-ecommerce-stores/ep5-poster.jpg",
+        episodeLabel: { ar: "الحلقة الخامسة (3:27)", en: "Episode 5 (3:27)" },
+        title: {
+          ar: "ربط بوابات الدفع الإلكتروني وتأمين المتجر بـ 6 طبقات ضد الاختراق والتلاعب",
+          en: "Egypt & GCC Payment Gateways + 6-Layer Zero-Trust Store Security",
+        },
+        summary: {
+          ar: "ربط Paymob وFawry وMoyasar وTap وStripe وApple Pay وتابي وتمارا بأمان، حساب الأسعار على السيرفر فقط، التحقق من توقيع Webhook الرقمي، وتأمين المتجر بـ 6 طبقات حماية ومراجعة أمنية بالـ AI.",
+          en: "Integrate Paymob, Fawry, Moyasar, Tap, Stripe, Apple Pay & Tabby/Tamara with server-side pricing, HMAC webhook verification, 6-layer Zero-Trust rules, and AI Security Audit.",
+        },
+        outcome: {
+          ar: "متجر إلكتروني محصّن 100% ضد التلاعب بالأسعار وبوتات الطلبات الوهمية وتسريب البيانات.",
+          en: "A tamper-proof, enterprise-secured e-commerce backend ready for real transactions.",
+        },
+        chapters: [
+          { time: "00:00", label: { ar: "بوابات الدفع في مصر والخليج (Paymob / Tap / Tabby)", en: "Egypt & GCC payment gateways" } },
+          { time: "00:44", label: { ar: "حساب الأسعار على السيرفر + التحقق من HMAC Webhook", en: "Server-side pricing & HMAC webhooks" } },
+          { time: "01:44", label: { ar: "خطة الأمان من 6 طبقات + AI Security Audit", en: "6-layer security & AI audit" } },
+        ],
+        setupChecklist: [
+          { ar: "تأكد أن السيرفر يحسب السعر الإجمالي من قاعدة البيانات ولا يثق أبداً بسعر المتصفح", en: "Verify server computes prices strictly from DB" },
+          { ar: "شغّل مراجعة الأمان AI Security Audit في شات جديد قبل ربط الدفع الحقيقي", en: "Run AI Security Audit before enabling live payments" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "openrouter", "gemini-cli"].includes(t.id)),
+        prompts: [
+          {
+            id: "ec-ep5-payments-security-prompt",
+            title: { ar: "برومبت الحلقة 5: بوابات الدفع الآمنة (Server Pricing) + الـ 6 طبقات الأمنية", en: "Episode 5 Prompt: Server-Side Checkout + HMAC Webhook + 6-Layer Security" },
+            targetTool: "VS Code + Cline / Kilo Code / Antigravity",
+            usageNote: { ar: "يمنع التلاعب في الأسعار ويحصّن قاعدة البيانات ونماذج الطلبات بالكامل.", en: "Secures payments, webhooks, Zero-Trust DB rules, rate limiting & headers." },
+            promptText: `Implement secure server-side payment checkout and 6-layer e-commerce security:
+1. Create POST /api/checkout accepting ONLY { items: [{ productId, size, qty }], couponCode, customer }. Fetch official prices from DB on the server, compute total/discount/shipping server-side, and create the Paymob/Stripe/Tap session using secret keys in .env.local only.
+2. Create POST /api/webhooks/payment verifying the gateway HMAC signature BEFORE marking an order as "paid".
+3. Enforce Zero-Trust Firestore Rules / Supabase RLS: products public read / admin write; orders validated create, read only by admin or owning user, update/delete admin-only.
+4. Add Honeypot + IP Rate Limiting on checkout & coupon endpoints to block fake-order bots.
+5. Add Next.js Security Headers (poweredByHeader: false, HSTS, X-Frame-Options, nosniff, Referrer-Policy) and run a full AI Security Audit.`,
+          },
+        ],
+      },
+      {
+        id: "ec-ep-06",
+        slug: "pixel-capi-seo-and-client-pricing",
+        access: "web_free",
+        durationMinutes: 4,
+        videoUrl: "https://media.ahmedelgarhy.com/courses/turnkey-ecommerce-stores/ep6.mp4",
+        videoPoster: "https://media.ahmedelgarhy.com/courses/turnkey-ecommerce-stores/ep6-poster.jpg",
+        episodeLabel: { ar: "الحلقة السادسة والختامية (3:28)", en: "Episode 6 Finale (3:28)" },
+        title: {
+          ar: "ربط التتبع والإعلانات (Pixel + CAPI + GA4) + سيو المنتجات + خطة البيع والتسعير",
+          en: "Meta Pixel + CAPI + GA4, Product SEO/GEO & 3-Tier Client Sales Plan",
+        },
+        summary: {
+          ar: "ربط أحداث التجارة الإلكترونية الـ 4 (ViewContent / AddToCart / InitiateCheckout / Purchase) عبر المتصفح والسيرفر، إضافة Product JSON-LD وllms.txt، وخطة الـ 3 باقات لبيع المتاجر للبراندات في مصر والخليج.",
+          en: "Wire all 4 e-commerce events across Pixel, CAPI & GA4, add Product JSON-LD & llms.txt, and pitch 3 profitable store packages to Egypt & GCC brands.",
+        },
+        outcome: {
+          ar: "متجر جاهز للإعلانات الممولة والسيو + خطة تسعير وبيع عملية لبدء دخلك فوراً.",
+          en: "An ad-ready, AI-indexed store plus a proven 3-tier agency sales blueprint.",
+        },
+        chapters: [
+          { time: "00:00", label: { ar: "ربط Meta Pixel + Server CAPI + GA4 + TikTok", en: "Meta Pixel, CAPI & GA4 events" } },
+          { time: "00:54", label: { ar: "سيو المنتجات (Product Schema + GEO/AEO + llms.txt)", en: "Product JSON-LD & GEO/AEO" } },
+          { time: "01:38", label: { ar: "الباقات الـ 3 لتسعير وبيع المتاجر للعملاء", en: "3-tier client pricing & outreach" } },
+        ],
+        setupChecklist: [
+          { ar: "تحقق من وصول أحداث ViewContent وAddToCart وPurchase في Meta Events Manager", en: "Verify ViewContent, AddToCart & Purchase in Meta Events Manager" },
+          { ar: "جهّز 3 متاجر تجريبية حية (ملابس، عطور، إلكترونيات) لعرضها على البراندات", en: "Prepare 3 live demo stores to pitch Instagram & TikTok brands" },
+        ],
+        tools: FREE_CORE_TOOLS.filter((t) => ["vscode", "gemini-cli"].includes(t.id)),
+        prompts: [
+          {
+            id: "ec-ep6-tracking-seo-prompt",
+            title: { ar: "برومبت الحلقة 6: التتبع الإعلاني (Pixel + CAPI + GA4) + سيو المنتجات (Product Schema)", en: "Episode 6 Prompt: Deduplicated Pixel/CAPI/GA4 + Product JSON-LD & llms.txt" },
+            targetTool: "VS Code + Cline / Kilo Code / Antigravity",
+            usageNote: { ar: "يربط أحداث الإعلانات الممولة بدقة ويهيّئ منتجات المتجر للظهور في جوجل وChatGPT.", en: "Wires ad conversion tracking and Product SEO/GEO/AEO schemas." },
+            promptText: `Add production e-commerce conversion tracking and modern Product SEO/GEO/AEO:
+1. Fire ViewContent, AddToCart, InitiateCheckout, and Purchase events with matching event_id across Meta Pixel (browser), Meta Conversions API (server route /api/meta-capi), GA4, and TikTok Pixel.
+2. Embed valid JSON-LD Product & Offer schema (price, currency, availability, image, SKU) for every product.
+3. Configure dynamic sitemap.xml, robots.txt (welcoming Googlebot, GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot; blocking /admin and /api), and public/llms.txt listing all store departments, flagship products, and direct checkout links.`,
+          },
+        ],
       },
     ],
   },
